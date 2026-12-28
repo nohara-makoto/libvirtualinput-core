@@ -10,16 +10,17 @@ Built for containerized desktops, cloud gaming, remote access, application
 testing, and custom input producers — independent of any specific desktop
 environment or streaming protocol.
 
-- **Core v0.1.0**: public Core release target (broker, C ABI, preload/udev
-  shims, CLI, amd64/i386, standard/wayland tarballs).
+- **Core v0.1.0**: public Core release (broker, C ABI, preload/udev
+  shims, CLI, amd64/i386, prebuilt `public-core` tarball on the GitHub Release;
+  a wayland-bridge variant can be built locally with `make_dist.sh`).
 - **Xorg desktop**: reference/evaluation only (not a product guarantee).
 - **Wayland/Labwc desktop**: RC3/preview; human Moonlight acceptance required
   before stable promotion. The Core wayland variant is separate from the OCI
   desktop image maturity.
 - **Steam/gaming experimental layer**: experimental only; no formal
   Steam/Proton/Sunshine compatibility claim.
-- **Status**: Core v0.1.0 is ready for public distribution; the repository's
-  Visibility/Draft publication is pending the maintainer's final confirmation.
+- **Status**: Core v0.1.0 is publicly released (repository is public; the
+  v0.1.0 GitHub Release provides the prebuilt tarball and notices).
   OCI registry push is out of scope.
 
 ## What it is / is not
@@ -81,11 +82,14 @@ compatibility for the glibc shared libraries.
 
 ## Quick Start (prebuilt tarball)
 
-Download the standard or wayland amd64 tarball, then install as a normal user:
+Download the prebuilt Core v0.1.0 amd64 tarball from the
+[GitHub Release](https://github.com/nohara-makoto/libvirtualinput-core/releases/tag/v0.1.0)
+(`libvirtualinput-0.1.0-linux-amd64-public-core.tar.gz`), verify it against the
+published SHA256, then install as a normal user:
 
 ```sh
-tar xf libvirtualinput-0.1.0-linux-amd64.tar.gz
-cd libvirtualinput-0.1.0-linux-amd64
+tar xf libvirtualinput-0.1.0-linux-amd64-public-core.tar.gz
+cd libvirtualinput-0.1.0-linux-amd64-public-core
 sha256sum -c MANIFEST.txt
 ./scripts/install.sh --user --link-current
 ```
@@ -146,8 +150,8 @@ load the preload/udev shims even when the static broker/CLI run. The default
 include internal-environment docs/scripts and unstripped binary build paths. A
 local public-safe variant sanitizes/excludes those, rebuilds/strips the
 executables from a neutral build path, and regenerates MANIFEST; see
-`docs/distribution.md`. Official public release remains pending the
-maintainer's final confirmation.
+`docs/distribution.md`. The published v0.1.0 Release asset was produced with
+that public-safe process.
 
 ## Non-privileged OCI
 

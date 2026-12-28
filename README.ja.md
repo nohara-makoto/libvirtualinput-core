@@ -78,11 +78,14 @@ bash/coreutils/libc が不足する場合があります。glibc 共有ライブ
 
 ## クイックスタート (prebuilt tarball)
 
-amd64 の standard/wayland tarball を取得し、通常ユーザーとして導入します。
+[GitHub Release](https://github.com/nohara-makoto/libvirtualinput-core/releases/tag/v0.1.0)
+から Core v0.1.0 amd64 tarball
+(`libvirtualinput-0.1.0-linux-amd64-public-core.tar.gz`) を取得し、
+公開の SHA256 で検証してから通常ユーザーとして導入します。
 
 ```sh
-tar xf libvirtualinput-0.1.0-linux-amd64.tar.gz
-cd libvirtualinput-0.1.0-linux-amd64
+tar xf libvirtualinput-0.1.0-linux-amd64-public-core.tar.gz
+cd libvirtualinput-0.1.0-linux-amd64-public-core
 sha256sum -c MANIFEST.txt
 ./scripts/install.sh --user --link-current
 ```

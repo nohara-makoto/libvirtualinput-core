@@ -124,8 +124,8 @@ The following runtime libraries are statically linked into the `vinputd` and
 
 | Component | Version | Source | License | License text |
 |-----------|---------|--------|---------|--------------|
-| musl | 1.2.5-3.1~deb13u1 | Debian `musl-dev` package, upstream https://musl.libc.org/releases/ | MIT | `licenses/rust/libc-0.2.191/LICENSE-MIT` (libc crate) + Debian `/usr/share/doc/musl/copyright` |
-| Rust standard library | 1.100.1 | rustup `stable-x86_64-unknown-linux-gnu` toolchain | MIT OR Apache-2.0 | `/home/makoto/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/share/doc/rust/COPYRIGHT-library.html` |
+| musl (libc + CRT, x86_64-linux-musl target) | 1.2.5-3.1~deb13u1 | Debian `musl`/`musl-dev` (amd64) packages, upstream https://musl.libc.org/releases/ | MIT (main), per-file exceptions in the copyright file | `licenses/runtime/musl-1.2.5/copyright` |
+| Rust standard library | 1.100.1 | rustup `stable-x86_64-unknown-linux-gnu` toolchain (rustc 1.100.1) | MIT OR Apache-2.0 | `licenses/runtime/rust-1.100.1/COPYRIGHT-library.html` |
 
 - Build toolchains (GCC/Clang, CMake, Rust compiler, binutils) are build-time tools,
   not bundled runtime components. Their licenses apply to the toolchains; the
