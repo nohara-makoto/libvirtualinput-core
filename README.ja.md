@@ -8,17 +8,16 @@
 ゲーミング、リモートアクセス、アプリケーション試験、独自入力プロデューサー向けで、
 特定のデスクトップ環境やストリーミングプロトコルに依存しません。
 
-- **Core v0.1.0**: 公開 Core リリース対象（ブローカー、C ABI、preload/udev shim、
-  CLI、amd64/i386、standard/wayland tarball）。
+- **Core v0.1.0**: 公開 Core リリース（ブローカー、C ABI、preload/udev shim、
+  CLI、amd64/i386、公開 `public-core` tarball。wayland はローカルビルド可）。
 - **Xorg デスクトップ**: 参照/評価限定（製品保証なし）。
 - **Wayland/Labwc デスクトップ**: RC3/プレビュー。人間の Moonlight 実機受入完了まで
   安定版として宣言しません。Core の wayland variant と OCI デスクトップイメージの
   成熟度は別です。
 - **Steam/ゲーミング実験層**: 実験用途のみ。Steam/Proton/Sunshine の完全互換は
   宣言しません。
-- **状態**: Core v0.1.0 は公開配布可能な状態ですが、リポジトリの Visibility/Draft
-  公開は、メンテナーによる最終的な公開範囲監査・履歴/成果物のクリーンアップ・
-  確認待ちです（`docs/public-release-audit.md`）。OCI レジストリ push は対象外。
+- **状態**: Core v0.1.0 は公開済み（リポジトリ public、v0.1.0 Release に
+  prebuilt tarball と notices）。OCI レジストリ push は対象外。
 
 ## できること / できないこと
 
@@ -46,7 +45,7 @@ Core は Sunshine、Moonlight、Labwc、特定の GPU、特定デスクトップ
   FF/モーション/IMU。
 - evdev/uinput/udev/libudev 互換 shim、SDL2/SDL3 試験経路。
 - 安定 C ABI v1、amd64/i386 クライアント、musl static の `vinputd`/`vinputctl`、
-  standard/wayland 配布 variant。
+  公開 `public-core` tarball（wayland はローカルビルド可）。
 - 永続論理デバイス、アプリケーション/セッションの明示スコープ、実入力拒否、
   永続デバイスの複数 producer リース。
 - 任意の `vinput-wayland` ブリッジ（永続 evdev → virtual-keyboard/
@@ -55,7 +54,8 @@ Core は Sunshine、Moonlight、Labwc、特定の GPU、特定デスクトップ
 
 **実験 / プレビュー**
 
-- Wayland/Labwc デスクトップ RC3（プレビュー、人間の Moonlight 受入待ち）。
+- Wayland/Labwc デスクトップ RC3（プレビュー、安定版宣言前に人間の Moonlight
+  受入が必要）。
 - パッチ版 Sunshine/Switch Pro 振動オプション（P13a/P13b）、P13c 試験専用プローブ、
   P14 DualSense/DualShock4 プロファイル（LED 未検証）、hidraw/hidapi 統合、
   Steam/ゲーミング実験層。
@@ -89,6 +89,12 @@ cd libvirtualinput-0.1.0-linux-amd64-public-core
 sha256sum -c MANIFEST.txt
 ./scripts/install.sh --user --link-current
 ```
+
+Release を取得する際は
+`libvirtualinput-0.1.0-linux-amd64-public-core.tar.gz.sha256`,
+`libvirtualinput-0.1.0-third-party-notices.tar.gz`,
+`libvirtualinput-0.1.0-runtime-notices.tar.gz` も併せて取得し、
+バイナリと通知一式の対応を保ってください。
 
 ブローカー/消費者の実行:
 
@@ -161,8 +167,8 @@ Sunshine/Moonlight はアプリケーション/プレビュー統合で、Core �
 | C. Wayland/Labwc Desktop RC3 | RC3/プレビューとして条件付き GO。人間の Moonlight 受入待ち、安定版ではない |
 | D. Steam/ゲーミング実験 | 実験用途のみの条件付き GO。正式互換の宣言なし、P13c L4/Moonlight 実通信 BLOCKED、P14 LED 未検証 |
 
-Core の公開を B/C/D で不必要に遅延させません。ただし Visibility/Draft 公開には
-最終的な公開範囲監査・履歴/成果物のクリーンアップと確認が必要です。
+Core v0.1.0 は公開済み。B/C/D は条件付き/プレビューのままで、公開を遅らせません。
+OCI レジストリ push は対象外。
 
 ## 既知の制限
 

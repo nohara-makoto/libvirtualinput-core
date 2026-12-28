@@ -49,7 +49,8 @@ desktop and Steam/gaming layer are separately matured/preview/experimental.
   where profiles/tests support them.
 - evdev/uinput/udev/libudev compatibility shims; SDL2/SDL3 test paths.
 - Stable C ABI v1; amd64/i386 client libraries; musl-static `vinputd`/
-  `vinputctl`; standard/wayland distribution variants.
+  `vinputctl`; the published `public-core` distribution tarball (a
+  wayland-bridge variant can be built locally with `make_dist.sh`).
 - Persistent logical devices, explicit application/session scopes, real-input
   denial, multi-producer leases for persistent devices.
 - Optional `vinput-wayland` bridge (persistent evdev → virtual-keyboard/
@@ -58,7 +59,8 @@ desktop and Steam/gaming layer are separately matured/preview/experimental.
 
 **Experimental / preview**
 
-- Wayland/Labwc desktop RC3 (preview; human Moonlight acceptance pending).
+- Wayland/Labwc desktop RC3 (preview; human Moonlight acceptance required
+  before stable promotion).
 - Patched Sunshine/Switch Pro rumble options (P13a/P13b), P13c test-only probe,
   P14 DualSense/DualShock4 profiles (LED output unverified), hidraw/hidapi
   integration, and Steam/gaming experimental layers.
@@ -93,6 +95,12 @@ cd libvirtualinput-0.1.0-linux-amd64-public-core
 sha256sum -c MANIFEST.txt
 ./scripts/install.sh --user --link-current
 ```
+
+Download the release together with
+`libvirtualinput-0.1.0-linux-amd64-public-core.tar.gz.sha256`,
+`libvirtualinput-0.1.0-third-party-notices.tar.gz`, and
+`libvirtualinput-0.1.0-runtime-notices.tar.gz` so the binary and its notice set
+stay consistent.
 
 Run the broker/consumers:
 
@@ -179,8 +187,8 @@ all MANUAL TEST REQUIRED until human results are recorded).
 | C. Wayland/Labwc Desktop RC3 | Conditional GO as RC3/preview; human Moonlight acceptance pending; not stable |
 | D. Steam/Gaming Experimental | Conditional GO (experimental only); no formal Steam/Proton/Sunshine compatibility; P13c L4/Moonlight real comms BLOCKED, P14 LED unverified |
 
-Core publication is not deliberately delayed by B/C/D. The public Visibility/
-Draft publication requires the maintainer's final confirmation.
+Core v0.1.0 is publicly released; B/C/D remain conditional or preview and do
+not delay it. OCI registry push is out of scope.
 
 ## Known constraints / limitations
 
