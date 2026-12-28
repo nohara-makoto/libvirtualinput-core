@@ -1,0 +1,14 @@
+[package]
+name = "vinputctl"
+version = "0.1.0"
+edition = "2021"
+license = "MPL-2.0"
+description = "libvirtualinput validation and management CLI"
+
+[[bin]]
+name = "vinputctl"
+path = "src/main.rs"
+
+[dependencies]
+libc = "0.2"
+serde_json = { workspace = true }

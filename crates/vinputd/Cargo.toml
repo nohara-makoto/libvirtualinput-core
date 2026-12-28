@@ -1,0 +1,15 @@
+[package]
+name = "vinputd"
+version = "0.1.0"
+edition = "2021"
+license = "MPL-2.0"
+description = "libvirtualinput session broker"
+
+[[bin]]
+name = "vinputd"
+path = "src/main.rs"
+
+[dependencies]
+libc = "0.2"
+serde = { workspace = true }
+serde_json = { workspace = true }

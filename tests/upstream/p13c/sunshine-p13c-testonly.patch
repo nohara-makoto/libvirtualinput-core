@@ -1,0 +1,363 @@
+diff --git a/src/platform/virtualhid_input.cpp b/src/platform/virtualhid_input.cpp
+index 362f50af..6ea121d4 100644
+--- a/src/platform/virtualhid_input.cpp
++++ b/src/platform/virtualhid_input.cpp
+@@ -5,10 +5,14 @@
+ 
+ // standard includes
+ #include <algorithm>
++#include <atomic>
++#include <chrono>
+ #include <array>
+ #include <cmath>
+ #include <cstddef>
+ #include <cstdint>
++#include <cstdio>
++#include <cstdlib>
+ #include <format>
+ #include <limits>
+ #include <mutex>
+@@ -48,6 +52,7 @@ namespace platf::virtualhid {
+     bool has_last_player_leds = false;  ///< Whether last player indicator LED values are valid.
+     std::uint8_t last_solid_player_leds = 0;  ///< Last solid player indicator mask.
+     std::uint8_t last_flashing_player_leds = 0;  ///< Last flashing player indicator mask.
++    std::uint64_t p13c_generation = 0;  ///< P13c test-only allocation generation (see RAW hook in handle_output).
+   };
+ 
+   namespace {
+@@ -380,6 +385,25 @@ namespace platf::virtualhid {
+      */
+     void handle_output(const std::shared_ptr<gamepad_context_t> &gamepad, const lvh::GamepadOutput &output) {
+       std::lock_guard lock {gamepad->feedback_mutex};
++      // P13c test-only raw observation hook (not part of the product patch):
++      // when P13C_RAW_FILE is set, log the raw rumble report bytes so the
++      // E2E parser can independently decode the P13a 4 components.
++      if (output.kind == lvh::GamepadOutputKind::rumble) {
++        if (const auto *raw_path = std::getenv("P13C_RAW_FILE")) {
++          if (auto *raw_file = std::fopen(raw_path, "a")) {
++            const auto p13c_now_ms = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
++            std::fprintf(raw_file, "RAW t=%lld id=%u gen=%llu low=%u high=%u hex=", static_cast<long long>(p13c_now_ms),
++                         static_cast<unsigned>(gamepad->client_relative_index),
++                         static_cast<unsigned long long>(gamepad->p13c_generation),
++                         output.low_frequency_rumble, output.high_frequency_rumble);
++            for (const auto byte : output.raw_report) {
++              std::fprintf(raw_file, "%02x", byte);
++            }
++            std::fprintf(raw_file, "\n");
++            std::fclose(raw_file);
++          }
++        }
++      }
+       switch (output.kind) {
+         case lvh::GamepadOutputKind::rumble:
+           if (gamepad->has_last_rumble && gamepad->last_low_frequency_rumble == output.low_frequency_rumble && gamepad->last_high_frequency_rumble == output.high_frequency_rumble) {
+@@ -639,6 +663,10 @@ namespace platf::virtualhid {
+       }
+     });
+ 
++    {
++      static std::atomic<std::uint64_t> p13c_generation_counter {0};
++      gamepad->p13c_generation = ++p13c_generation_counter;
++    }
+     const auto &support = gamepad->adapter->support();
+     warn_unsupported_client_features(id.globalIndex, metadata, support);
+     warn_missing_client_features(id.globalIndex, metadata, support);
+diff --git a/src/stream.cpp b/src/stream.cpp
+index 1291c9c6..f5dfa6f8 100644
+--- a/src/stream.cpp
++++ b/src/stream.cpp
+@@ -5,6 +5,8 @@
+ 
+ // standard includes
+ #include <cstring>
++#include <cstdio>
++#include <cstdlib>
+ #include <fstream>
+ #include <future>
+ #include <optional>
+@@ -1000,7 +1002,15 @@ namespace stream {
+    * @return 0 on success.
+    */
+   int send_feedback_msg(session_t *session, platf::gamepad_feedback_msg_t &msg) {
++#ifdef SUNSHINE_TESTS
++    // P13c test-only capture: with P13C_PACKET_FILE set, run the real
++    // plaintext/encryption path below and capture the payload instead of
++    // sending it (see p13c_send_feedback_for_testing).
++    const auto *const p13c_packet_file = std::getenv("P13C_PACKET_FILE");
++    if (!session->control.peer && p13c_packet_file == nullptr) {
++#else
+     if (!session->control.peer) {
++#endif
+       BOOST_LOG(warning) << "Couldn't send gamepad feedback data, still waiting for PING from Moonlight"sv;
+       // Still waiting for PING from Moonlight
+       return -1;
+@@ -1023,7 +1033,33 @@ namespace stream {
+       std::array<std::uint8_t, sizeof(control_encrypted_t) + crypto::cipher::round_to_pkcs7_padded(sizeof(plaintext)) + crypto::cipher::tag_size>
+         encrypted_payload;
+ 
++#ifdef SUNSHINE_TESTS
++      if (p13c_packet_file != nullptr) {
++        if (auto *out = std::fopen(p13c_packet_file, "a")) {
++          const auto plain = util::view(plaintext);
++          std::fprintf(out, "PLAIN");
++          for (const auto byte : plain) {
++            std::fprintf(out, "%02x", static_cast<unsigned>(static_cast<unsigned char>(byte)));
++          }
++          std::fprintf(out, "\n");
++          std::fclose(out);
++        }
++      }
++#endif
+       payload = encode_control(session, util::view(plaintext), encrypted_payload);
++#ifdef SUNSHINE_TESTS
++      if (p13c_packet_file != nullptr) {
++        if (auto *out = std::fopen(p13c_packet_file, "a")) {
++          std::fprintf(out, "PKT");
++          for (const auto byte : payload) {
++            std::fprintf(out, "%02x", static_cast<unsigned>(static_cast<unsigned char>(byte)));
++          }
++          std::fprintf(out, "\n");
++          std::fclose(out);
++        }
++        return 0;
++      }
++#endif
+     } else if (msg.type == platf::gamepad_feedback_e::rumble_triggers) {
+       control_rumble_triggers_t plaintext;
+       plaintext.header.type = packetTypes[IDX_RUMBLE_TRIGGER_DATA];
+@@ -1120,6 +1156,35 @@ namespace stream {
+     return 0;
+   }
+ 
++#ifdef SUNSHINE_TESTS
++  /**
++   * @brief P13c test-only entry point: send one feedback message through the
++   *        real send_feedback_msg path using a minimal test session
++   *        (control protocol 13, AES-GCM with a fixed test key). With
++   *        P13C_PACKET_FILE set, the payload is captured to that file
++   *        instead of being sent over ENet. Not part of the product patch.
++   */
++  int p13c_send_feedback_for_testing(const platf::gamepad_feedback_msg_t &msg) {
++    // One persistent minimal session so the control sequence number
++    // increments across messages exactly as in production.
++    static session_t session;
++    static const bool initialized = [&]() {
++      session.config.controlProtocolType = 13;
++      session.config.encryptionFlagsEnabled = SS_ENC_CONTROL_V2;
++      crypto::aes_t key(16);
++      for (std::size_t i = 0; i < key.size(); ++i) {
++        key[i] = static_cast<std::uint8_t>(i);
++      }
++      session.control.cipher = crypto::cipher::gcm_t {key, false};
++      session.control.seq = 0;
++      return true;
++    }();
++    (void) initialized;
++    auto copy = msg;
++    return send_feedback_msg(&session, copy);
++  }
++#endif
++
+   /**
+    * @brief Send the selected HDR mode to the connected client over the control channel.
+    *
+diff --git a/src/stream.h b/src/stream.h
+index c0b0f962..01a17767 100644
+--- a/src/stream.h
++++ b/src/stream.h
+@@ -15,6 +15,12 @@
+ #include "crypto.h"
+ #include "video.h"
+ 
++#ifdef SUNSHINE_TESTS
++namespace platf {
++  struct gamepad_feedback_msg_t;
++}
++#endif
++
+ namespace stream {
+   constexpr auto VIDEO_STREAM_PORT = 9;  ///< GameStream base-port offset used for the video UDP stream.
+   constexpr auto CONTROL_PORT = 10;  ///< GameStream base-port offset used for the control channel.
+@@ -22,6 +28,15 @@ namespace stream {
+ 
+   struct session_t;
+ 
++#ifdef SUNSHINE_TESTS
++  /**
++   * @brief P13c test-only hook: run a feedback message through the real
++   *        send_feedback_msg plaintext/encryption path with a minimal
++   *        test session and capture the resulting payload (see stream.cpp).
++   */
++  int p13c_send_feedback_for_testing(const ::platf::gamepad_feedback_msg_t &msg);
++#endif
++
+   /**
+    * @brief Stream configuration shared by capture and network senders.
+    */
+diff --git a/tests/unit/platform/test_p13c_e2e.cpp b/tests/unit/platform/test_p13c_e2e.cpp
+new file mode 100644
+index 00000000..b5753e7a
+--- /dev/null
++++ b/tests/unit/platform/test_p13c_e2e.cpp
+@@ -0,0 +1,161 @@
++/**
++ * @file tests/unit/platform/test_p13c_e2e.cpp
++ * @brief P13c test-only E2E harness (NOT part of the P13b product patch).
++ *
++ * Allocates a real (platform-default UHID backend) virtual gamepad through
++ * Sunshine's production platf::virtualhid::alloc_gamepad path and records
++ * every gamepad feedback message from the production feedback queue.
++ *
++ * Environment:
++ *   P13C_MODE          switch_rumble_mode value (default "frequency_bands")
++ *   P13C_PROFILE       Sunshine gamepad profile (default "switch")
++ *   P13C_DURATION_MS   observation duration (default 12000)
++ *   P13C_RESULT        result file path (default "p13c_result.txt")
++ *   P13C_CLIENT_ID     client-relative id (default 3)
++ *   P13C_SLOTS         number of gamepad slots (default 1)
++ *   P13C_REGEN_AT_MS   free+reallocate slot 0 after this delay (0 = never)
++ *
++ * Prints P13C_READY (and P13C_READY2 after regeneration) on stdout so the
++ * orchestrating script can start the FF producer at the right moment.
++ * This file is delivered as a separate test-only patch; the mode-assignment
++ * line is removed by run.sh when building the baseline (pre-P13b) tree,
++ * whose config has no switch_rumble_mode field.
++ */
++
++// test includes
++#include "../../tests_common.h"
++
++// standard includes
++#include <chrono>
++#include <cstdint>
++#include <cstdio>
++#include <cstdlib>
++#include <fstream>
++#include <string>
++
++// local includes
++#include "src/config.h"
++#include "src/platform/virtualhid_input.h"
++#include "src/rtsp.h"  // stream.h expects rtsp_stream to be declared first
++#include "src/stream.h"
++
++using namespace std::chrono_literals;
++
++namespace {
++
++  std::int64_t mono_ms() {
++    using namespace std::chrono;
++    return duration_cast<milliseconds>(steady_clock::now().time_since_epoch()).count();
++  }
++
++  std::string env_string(const char *name, const char *fallback) {
++    const auto *value = std::getenv(name);
++    return value ? std::string {value} : std::string {fallback};
++  }
++
++  std::int64_t env_int(const char *name, std::int64_t fallback) {
++    const auto *value = std::getenv(name);
++    return value ? std::atoll(value) : fallback;
++  }
++
++}  // namespace
++
++TEST(P13cE2E, ForwardsUhidRumble) {
++  const auto mode = env_string("P13C_MODE", "frequency_bands");
++  const auto profile = env_string("P13C_PROFILE", "switch");
++  const auto duration_ms = env_int("P13C_DURATION_MS", 12000);
++  const auto result_path = env_string("P13C_RESULT", "p13c_result.txt");
++  const auto client_id = static_cast<std::uint8_t>(env_int("P13C_CLIENT_ID", 3));
++  const auto slots = env_int("P13C_SLOTS", 1);
++  const auto regen_at_ms = env_int("P13C_REGEN_AT_MS", 0);
++
++  config::input.gamepad = profile;
++  config::input.switch_rumble_mode = mode;  // removed by run.sh on the baseline tree
++
++  platf::virtualhid::input_context_t context {lvh::BackendKind::platform_default};
++  ASSERT_NE(context.runtime, nullptr);
++  ASSERT_TRUE(context.runtime->capabilities().supports_gamepad);
++
++  auto feedback_queue = mail::man->queue<platf::gamepad_feedback_msg_t>("p13c-e2e-feedback");
++
++  const auto type_for_profile_name = [](const std::string &name) -> std::uint8_t {
++    if (name == "auto" || name == "switch") return LI_CTYPE_NINTENDO;
++    if (name == "ds5" || name == "ds4") return LI_CTYPE_PS;
++    return LI_CTYPE_XBOX;
++  };
++  const auto type_for_profile = type_for_profile_name(profile);
++  const auto profile2 = env_string("P13C_PROFILE2", profile.c_str());
++
++  std::ofstream result(result_path, std::ios::trunc);
++  ASSERT_TRUE(result.is_open());
++  const auto start_ms = mono_ms();
++  result << "START " << start_ms << "\n";
++
++  auto allocate = [&](int slot, std::uint8_t cid) {
++    // Slot 1 may use a different profile (mixed-device scenarios).
++    config::input.gamepad = slot == 1 ? profile2 : profile;
++    const platf::gamepad_id_t id {slot, cid};
++    const platf::gamepad_arrival_t metadata {slot == 1 ? type_for_profile_name(profile2) : type_for_profile, 0, 0};
++    return platf::virtualhid::alloc_gamepad(context, id, metadata, feedback_queue);
++  };
++
++  for (int slot = 0; slot < slots; ++slot) {
++    const auto cid = static_cast<std::uint8_t>(client_id + slot);
++    ASSERT_EQ(allocate(slot, cid), 0) << "gamepad allocation failed for slot " << slot;
++    result << "ALLOC " << mono_ms() << " " << slot << " " << static_cast<int>(cid) << "\n";
++    result.flush();
++  }
++  std::printf("P13C_READY\n");
++  std::fflush(stdout);
++  result << "READY " << mono_ms() << "\n";
++  result.flush();
++
++  bool regenerated = regen_at_ms <= 0;
++  std::int64_t rumble_count = 0;
++  std::int64_t last_rumble_ms = start_ms;
++  const auto deadline = start_ms + duration_ms;
++  while (mono_ms() < deadline) {
++    // Early exit: after the first rumble, a quiet period means the producer
++    // sequence is done (disabled when regeneration is scheduled).
++    if (regen_at_ms <= 0 && rumble_count > 0 && mono_ms() - last_rumble_ms > 2500 && mono_ms() - start_ms > 3000) {
++      break;
++    }
++    if (!regenerated && mono_ms() - start_ms >= regen_at_ms) {
++      platf::virtualhid::free_gamepad(context, 0);
++      EXPECT_EQ(allocate(0, client_id), 0);
++      regenerated = true;
++      std::printf("P13C_READY2\n");
++      std::fflush(stdout);
++      result << "REGEN " << mono_ms() << "\n";
++      result.flush();
++      continue;
++    }
++    auto feedback = feedback_queue->pop(20ms);
++    if (!feedback) {
++      continue;
++    }
++    if (feedback->type == platf::gamepad_feedback_e::rumble) {
++      ++rumble_count;
++      last_rumble_ms = mono_ms();
++      if (std::getenv("P13C_L3") != nullptr) {
++        // L3: run the captured feedback message through Sunshine's real
++        // send_feedback_msg plaintext/encryption path (payload captured
++        // to P13C_PACKET_FILE by the test-only hook in stream.cpp).
++        EXPECT_EQ(stream::p13c_send_feedback_for_testing(*feedback), 0);
++      }
++      result << "FB " << mono_ms() << " " << feedback->id << " "
++             << feedback->data.rumble.lowfreq << " " << feedback->data.rumble.highfreq << "\n";
++    } else {
++      result << "OTHER " << mono_ms() << " " << static_cast<int>(feedback->type) << " " << feedback->id << "\n";
++    }
++    result.flush();
++  }
++
++  result << "END " << mono_ms() << " " << rumble_count << "\n";
++  result.flush();
++  for (int slot = 0; slot < slots; ++slot) {
++    platf::virtualhid::free_gamepad(context, slot);
++  }
++  std::printf("P13C_DONE rumbles=%lld\n", static_cast<long long>(rumble_count));
++  std::fflush(stdout);
++}

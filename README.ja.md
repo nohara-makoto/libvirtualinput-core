@@ -1,0 +1,201 @@
+# libvirtualinput
+
+**特権のないコンテナで、仮想 Linux 入力デバイスを。**
+
+非特権 Linux 環境向けのユーザーランド入力仮想化フレームワークです。仮想
+キーボード、マウス、ゲームパッド、フォースフィードバック、モーションセンサーを、
+特権的なホストアクセスなしで提供します。コンテナ化デスクトップ、クラウド
+ゲーミング、リモートアクセス、アプリケーション試験、独自入力プロデューサー向けで、
+特定のデスクトップ環境やストリーミングプロトコルに依存しません。
+
+- **Core v0.1.0**: 公開 Core リリース対象（ブローカー、C ABI、preload/udev shim、
+  CLI、amd64/i386、standard/wayland tarball）。
+- **Xorg デスクトップ**: 参照/評価限定（製品保証なし）。
+- **Wayland/Labwc デスクトップ**: RC3/プレビュー。人間の Moonlight 実機受入完了まで
+  安定版として宣言しません。Core の wayland variant と OCI デスクトップイメージの
+  成熟度は別です。
+- **Steam/ゲーミング実験層**: 実験用途のみ。Steam/Proton/Sunshine の完全互換は
+  宣言しません。
+- **状態**: Core v0.1.0 は公開配布可能な状態ですが、リポジトリの Visibility/Draft
+  公開は、メンテナーによる最終的な公開範囲監査・履歴/成果物のクリーンアップ・
+  確認待ちです（`docs/public-release-audit.md`）。OCI レジストリ push は対象外。
+
+## できること / できないこと
+
+標準 Linux 入力 API（evdev / joydev / uinput / libudev）をユーザーランドで
+再現し、設定したアプリケーション/セッション内にのみ仮想入力デバイスを公開します。
+仮想キーボード/マウス/ゲームパッド、イベント/FF/モーション（対応プロファイル/
+試験の範囲）を扱え、preload/udev shim 付きで producer/consumer を実行できます。
+カーネルの HID/USB/evdev デバイス作成、デスクトップ/コンポジタの代替、完全な
+セキュリティサンドボックスではありません。
+
+`LD_PRELOAD` は完全なサンドボックスではありません。特権/悪意あるホスト、
+互換性のないローダ、静的リンクプログラム、interpose を避けるコードで迂回/
+無効化され得ます。OS/コンテナ分離、最小権限、明示的なスコープ、
+`--real-input=deny` などを併用してください。
+
+Core は Sunshine、Moonlight、Labwc、特定の GPU、特定デスクトップに依存しません。
+これらはアプリケーション/統合層で、Wayland/Labwc デスクトップと Steam/ゲーミング
+層は別の成熟度（プレビュー/実験）です。
+
+## 実装済み / 実験 / 計画
+
+**実装済み (Core v0.1.0)**
+
+- 非特権の永続仮想キーボード/マウス/ゲームパッド、対応プロファイル/試験での
+  FF/モーション/IMU。
+- evdev/uinput/udev/libudev 互換 shim、SDL2/SDL3 試験経路。
+- 安定 C ABI v1、amd64/i386 クライアント、musl static の `vinputd`/`vinputctl`、
+  standard/wayland 配布 variant。
+- 永続論理デバイス、アプリケーション/セッションの明示スコープ、実入力拒否、
+  永続デバイスの複数 producer リース。
+- 任意の `vinput-wayland` ブリッジ（永続 evdev → virtual-keyboard/
+  wlr-virtual-pointer、既定 OFF、wayland variant に同梱）。
+- 非特権 OCI/例、systemd/Kubernetes 例。
+
+**実験 / プレビュー**
+
+- Wayland/Labwc デスクトップ RC3（プレビュー、人間の Moonlight 受入待ち）。
+- パッチ版 Sunshine/Switch Pro 振動オプション（P13a/P13b）、P13c 試験専用プローブ、
+  P14 DualSense/DualShock4 プロファイル（LED 未検証）、hidraw/hidapi 統合、
+  Steam/ゲーミング実験層。
+- Xorg デスクトップ統合（参照/評価、製品宣言には最終 `p5_xorg` 再実行が必要）。
+
+**計画 / ロードマップ**
+
+- ext-image-copy-capture、DMA-BUF、GPU ベンダー非依存（AMD/Intel）、
+  Steam/Wine/Proton の実ゲーム評価、日本語入力、Portal、複数セッション、
+  Selkies 連携、Sunshine 上流 PR、C ABI 例の拡充、広範なストレス/セキュリティ試験。
+  詳細は `docs/roadmap.md`。
+
+## Alpine / libc
+
+`vinputd`/`vinputctl` は musl static、C クライアントライブラリと preload/udev shim は
+glibc 共有（amd64/i386）です。Alpine/musl では静的ブローカー/CLI は動けますが、
+glibc 共有の preload/client 互換は別途確認が必要です。最小イメージでは
+bash/coreutils/libc が不足する場合があります。glibc 共有ライブラリの musl 互換を
+仮定しないでください。
+
+## クイックスタート (prebuilt tarball)
+
+amd64 の standard/wayland tarball を取得し、通常ユーザーとして導入します。
+
+```sh
+tar xf libvirtualinput-0.1.0-linux-amd64.tar.gz
+cd libvirtualinput-0.1.0-linux-amd64
+sha256sum -c MANIFEST.txt
+./scripts/install.sh --user --link-current
+```
+
+ブローカー/消費者の実行:
+
+```sh
+export XDG_RUNTIME_DIR="$(mktemp -d)"; chmod 700 "$XDG_RUNTIME_DIR"
+export VINPUT_SOCKET="$XDG_RUNTIME_DIR/control.sock"
+~/.local/libvirtualinput/current/bin/vinputd --socket "$VINPUT_SOCKET" &
+~/.local/libvirtualinput/current/bin/vinputctl doctor
+~/.local/libvirtualinput/current/bin/vinputctl demo
+~/.local/libvirtualinput/current/bin/vinputctl run --role=consumer -- evtest /dev/input/event1000
+```
+
+永続デバイスと詳細: `docs/quick-start.md`、
+`docs/distribution.md`。
+
+## C ABI (例)
+
+`docs/cabi-example.md` と `docs/api.md` を参照。最小:
+
+```c
+#include <virtualinput.h>
+vi_context *ctx = NULL;
+vi_device_id id;
+vi_event ev = { .type = 1, .code = 304, .value = 1 }; /* 例 */
+vi_connect(NULL, &ctx);
+vi_create_profile(ctx, "xbox360-compatible-v1", &id);
+vi_submit(ctx, id, &ev, 1);
+vi_destroy(ctx, id);
+vi_disconnect(ctx);
+```
+
+SONAME (`libvirtualinput.so.0`)、静的/i386 リンク、エラー処理は C ABI ドキュメントに
+記載しています。
+
+## ソースビルド
+
+```bash
+cargo build --locked
+cmake -S . -B build -G Ninja
+cmake --build build
+./scripts/make_dist.sh                 # standard
+VI_DIST_WAYLAND=1 ./scripts/make_dist.sh  # wayland
+```
+
+32-bit/サニタイザ/クリーンビルドは `docs/build.md`。ブローカー/CLI は musl ターゲット、
+C クライアントは glibc リンクです。
+
+## 非特権 OCI
+
+rootless Podman/Docker、非root、`--cap-drop ALL`、no-new-privileges、可能な範囲で
+read-only/tmpfs、GPU はホスト CDI/デバイス提供を使います。ホストの
+`/dev/input` を渡したり privileged を既定にしないでください。Wayland/Labwc
+イメージは RC3/プレビュー、Core tarball は独立です。`docs/unprivileged-oci.md`、
+を参照。
+
+## Sunshine/Moonlight
+
+Sunshine/Moonlight はアプリケーション/プレビュー統合で、Core 依存ではありません。
+通常の Sunshine Web UI PIN でペアリングし、自動 `-0` PIN stdin に依存しないでください。
+独立 FFmpeg NVENC 6h30m24s 耐久は Sunshine/Moonlight の実配信テストではありません。
+`docs/sunshine-light.md`、`docs/moonlight-light.md`（
+13 項目、すべて MANUAL TEST REQUIRED）を参照。
+
+## 成熟度 / A-D
+
+| 成果物 | 公開リリース状態 |
+| --- | --- |
+| A. Core v0.1.0 | **GO**（製品/tarball）、公開 Core リリース |
+| B. Xorg Desktop Reference | 条件付き GO（参照/評価限定）。製品宣言には最終 `p5_xorg` 再実行 |
+| C. Wayland/Labwc Desktop RC3 | RC3/プレビューとして条件付き GO。人間の Moonlight 受入待ち、安定版ではない |
+| D. Steam/ゲーミング実験 | 実験用途のみの条件付き GO。正式互換の宣言なし、P13c L4/Moonlight 実通信 BLOCKED、P14 LED 未検証 |
+
+Core の公開を B/C/D で不必要に遅延させません。ただし Visibility/Draft 公開には
+最終的な公開範囲監査・履歴/成果物のクリーンアップと確認が必要です。
+
+## 既知の制限
+
+- カーネル HID/USB/evdev 生成なし。preload/shim スコープのみ。
+- 完全なセキュリティサンドボックスではありません（`SECURITY.md`）。
+- Wayland/完全 udev/logind/システム全体のデスクトップ統合や LXC/Docker イメージ
+  配布は Core v0.1.0 の保証外。OCI デスクトップはプレビュー。
+- SDL2/SDL3 列挙は実 `/dev/input` または完全な udev shim が必要な場合あり。
+- 実 GPU/Steam/Proton/ゲームパッド+FF の同時実行やゲーム固有動作は未検証/実験。
+- 広範なストレス/異常系、TSan/loom/ファジング/C ABI 網羅、正式セキュリティ監査、
+  広範なハード/ゲーム検証は保証範囲外。
+- 詳細は `docs/known-limitations.md`、`docs/public-compatibility-summary.md`。
+
+## ライセンス / 表示
+
+- Core: **MPL-2.0**（`LICENSE`）。貢献は原則 MPL-2.0。
+- 第三者/帰属: `THIRD-PARTY-NOTICES.md`、ライセンス全文は `licenses/`。Core tarball は OCI
+  イメージの第三者ランタイム（Sunshine、libvirtualhid Windows ドライバ、
+  labwc-menu-generator、Freedoom/Woof、NVIDIA、ベース OS）を同梱しません。
+  OCI イメージをビルド/再配布する場合は上流ライセンスと必要なソース/表示を
+  確認してください。
+- Selkies Input Interposer: MPL-2.0 上流。参照/extract 専用のベースライン試験
+  （`compat/selkies/extract.sh`）で、Core にコピー/同梱しません。
+  詳細は `THIRD-PARTY-NOTICES.md`。
+
+## ドキュメント / 貢献 / セキュリティ
+
+- `README.md`（英語）、`README.ja.md`（日本語）
+- `docs/quick-start.md`、`docs/supported-environments.md`
+- `docs/build.md`、`docs/distribution.md`、`docs/api.md`
+- `docs/cabi-example.md`、`docs/unprivileged-oci.md`
+- `docs/sunshine-light.md`、`docs/moonlight-light.md`
+- `docs/known-limitations.md`、`docs/public-compatibility-summary.md`
+- `docs/roadmap.md`、`docs/branch-strategy.md`
+- `THIRD-PARTY-NOTICES.md`、`SECURITY.md`
+- `CHANGELOG.md`
+
+脆弱性は非公開で報告してください。秘密情報/ペアリング/ユーザーデータ/内部ホスト
+情報を公開 Issue に含めないでください。公開例はプレースホルダ/一般値を使用します。
