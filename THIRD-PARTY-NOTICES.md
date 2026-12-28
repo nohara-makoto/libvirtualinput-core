@@ -119,10 +119,17 @@ otherwise:
 | unicode-ident | 1.0.27 | MIT OR Apache-2.0 | `licenses/rust/unicode-ident-1.0.27/LICENSE-MIT`, `LICENSE-APACHE`, `LICENSE-UNICODE` |
 | zmij | 1.0.23 | MIT | `licenses/rust/zmij-1.0.23/LICENSE-MIT` |
 
-- Build toolchains (GCC/Clang, CMake, Rust, musl, binutils) are build-time tools,
-  not bundled runtime components. musl is distributed under the MIT license.
-  Their licenses apply to the toolchains; the SBOM covers project dependencies.
-  No additional license grant is implied.
+The following runtime libraries are statically linked into the `vinputd` and
+`vinputctl` binaries:
+
+| Component | Version | Source | License | License text |
+|-----------|---------|--------|---------|--------------|
+| musl | 1.2.5-3.1~deb13u1 | Debian `musl-dev` package, upstream https://musl.libc.org/releases/ | MIT | `licenses/rust/libc-0.2.191/LICENSE-MIT` (libc crate) + Debian `/usr/share/doc/musl/copyright` |
+| Rust standard library | 1.100.1 | rustup `stable-x86_64-unknown-linux-gnu` toolchain | MIT OR Apache-2.0 | `/home/makoto/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/share/doc/rust/COPYRIGHT-library.html` |
+
+- Build toolchains (GCC/Clang, CMake, Rust compiler, binutils) are build-time tools,
+  not bundled runtime components. Their licenses apply to the toolchains; the
+  SBOM covers project dependencies. No additional license grant is implied.
 - If you redistribute binaries, comply with the licenses of the libraries they
   link/use, including any GPL/LGPL/ MPL/ MIT/ BSD/Apache components identified
   in the SBOM.
