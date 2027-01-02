@@ -69,6 +69,30 @@ persists.  For a persistent container, omit `--rm` or restart with the same
 volume.  The container is the trial handoff artifact; do not reuse the owner
 18095 AIO/data or other in-use volumes/ports.
 
+LAN-only native handoff for a Windows client (admin/Web stay loopback):
+
+```sh
+podman run --rm -d --name lvi-native-check --network bridge \
+  -p <private-lan-ipv4>:47984:47984/tcp \
+  -p <private-lan-ipv4>:47989:47989/tcp \
+  -p <private-lan-ipv4>:48010:48010/tcp \
+  -p <private-lan-ipv4>:47998-48000:47998-48000/udp \
+  -p 127.0.0.1:47990:47990/tcp \
+  -p 127.0.0.1:18096:8080/tcp \
+  -v lvi-native-check-data:/data \
+  -e SUNSHINE_SWITCH_RUMBLE_MODE=evdev_legacy -e GAMEPAD=switch \
+  ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:bd7c67d9a0b2b7dfbd45163082c27da771667ddef49a137adeb3345a778cb173
+```
+
+Use only a private RFC1918 IPv4 on the normal LAN interface; do not bind
+0.0.0.0/::, VPN/WAN/tailnet addresses, or expose demo/demo to LAN.  Preflight
+port conflicts and other services; do not change host firewall/router/Port
+forward/privilege.  UPnP remains off.  47990/18096 stay 127.0.0.1-only.
+For Windows, register a new individual PIN via the Debian loopback admin
+(`https://127.0.0.1:47990`, demo/demo), then add the Debian LAN IPv4 manually
+in Moonlight (private relay note); MWS pair is separate from the Windows
+client PIN.  The public doc does not contain a personal LAN IP.
+
 ## Readiness / endpoint check / handoff
 
 1. Before starting, check that the target TCP/UDP ports are free and that the
@@ -136,8 +160,15 @@ volume.  The container is the trial handoff artifact; do not reuse the owner
    After the owner's explicit approval (20:10 JST), this disposable container
    was stopped normally and restarted with the same digest/ports/volume and
    `-e SUNSHINE_SWITCH_RUMBLE_MODE=evdev_legacy -e GAMEPAD=switch`; the new
-   container is running and handed to the owner.  The initial-trial
-   stop/restart prohibition applied only until that approval.
+   container was the Linux evdev_legacy FF comparison handoff.  The
+   initial-trial stop/restart prohibition applied only until that approval.
+   At 21:01 JST the owner ended the Linux trial and approved recreating the
+   container as a LAN-only native profile for a Windows client; the old
+   container was stopped (AutoRemove; volume kept) and a new container was
+   started with the same digest/volume/env, native TCP/UDP bound to the
+   host's private LAN IPv4, while 47990/18096 remained 127.0.0.1-only.  See
+   the Windows/LAN-only handoff subsection below.  The current container is
+   that Windows/LAN handoff, not the 20:10 Linux FF comparison instance.
 
 ## Owner native vibration trial / FF preparation
 
@@ -226,19 +257,77 @@ size 16992, BuildID `18db3a85...`) and runs as UID 1000 (no-arg usage and
 invalid-node/pre-open failure; no real pad node, so no FF was sent).
 A cosmetic merge artifact is present: the merge preserved its own two
 managed-by header comments, so the restarted config has a duplicated header
-block; the functional keys are correct.  The new container is left running
-and handed to the owner.  Real FF was not sent or measured; the owner will
-operate the physical FF test and select the real virtual pad node during the
-native stream.  First trial: expect the existing pairing to be saved; if it
-fails, use a new PIN.
+block; the functional keys are correct.  The new container was left running
+and handed to the owner as the 20:10 Linux FF comparison handoff.  Real FF
+was not sent or measured; the owner would operate the physical FF test and
+select the real virtual pad node during the native stream.  First trial:
+expect the existing pairing to be saved; if it fails, use a new PIN.  The
+21:01 approval later replaced this Linux comparison container with the
+LAN-only Windows handoff above; these FF/first-trial notes are historical
+for the Linux comparison.
 
 The owner's 20:09 JST native report confirms the real client connection,
 operation, and physical rumble arrival; the browser route did not react on
-Linux; the rumble strength varied.  Left/right separation, intensity,
-received values, and behavior after the config change were not verified, and
-no cause is asserted.  Machine-side FF measurement is still pending; the
-owner report and machine evidence are separate.  The current container runs
-with `evdev_legacy` and is handed to the owner for the physical FF test.
+Linux; the rumble strength varied.  At 20:58-21:00 JST the owner reported two
+physical vibration events; left/right and strength were not distinguishable,
+and the Linux host alone was ambiguous while Windows was reported to clarify.
+This distinguishes observed Linux native FF arrival from unmeasured
+left/right separation and exact amplitude; no cause is asserted.  Machine-side
+FF measurement is still pending; the owner report and machine evidence are
+separate.  The 20:10 Linux evdev_legacy container was the FF comparison
+handoff; at 21:01 JST it was replaced by the LAN-only Windows handoff below.
+No Windows connection/stream/FF was measured by the agent.
+
+### Windows/LAN-only handoff (owner approval 21:01 JST)
+
+Purpose: Linux trial ended; hand the same Debian host/volume to a Windows
+client over the private LAN.  The 21:01 approval was explicit and limited to
+same-LAN Windows native connection.
+
+- Preflight/network: the host's normal LAN interface has a private RFC1918
+  IPv4 and the default route via the LAN gateway; tailscale/docker/lxc/virbr
+  addresses were not used.  No LAN-IP listeners on the trial ports before
+  start; 18095/other containers/services preserved.  No host firewall/router/
+  Port forward/privileged changes (nft/iptables were not available/modified).
+  UPnP off.
+- Execution: stopped only `lvi-native-check` (AutoRemove; volume
+  `lvi-native-check-data` kept), started a new container with the same exact
+  digest `sha256:bd7c67d9...`, volume, env
+  `SUNSHINE_SWITCH_RUMBLE_MODE=evdev_legacy`/`GAMEPAD=switch`, native TCP
+  47984/47989/48010 and UDP 47998-48000 bound to the host's private LAN
+  IPv4, while 47990/18096 remained `127.0.0.1`-only.  New container ID
+  `6d3b32fa14da`.
+- Readback: `/tmp/aio-ready` `fresh_setup=0`, CPU/libx264, runtime ready/no
+  failure; config `gamepad = switch`, `port = 47989`,
+  `switch_rumble_mode = evdev_legacy`; MWS checker
+  `MWS_STATE_OK users=1 hosts=1 paired=1 internal_paired=yes` with unchanged
+  pair/init/MWS hashes (`25e0d4c3...`, `bc1c3a77...`, `e2182108...`).
+  Fixture `/tmp/ff_producer` re-copied (hold3 SHA
+  `32e07fe5...`/16992) and UID1000 no-args/invalid-node usage checks passed
+  (no real node/FF).
+- Ports/listeners: native 47984/47989/48010 TCP and 47998-48000 UDP on the
+  private LAN IPv4; 47990/18096 on 127.0.0.1.  Host rootlessport listeners
+  match; container Sunshine listens 0.0.0.0:47984/47989/47990/48010 and
+  web-server 0.0.0.0:8080.  LAN 47989 `/serverinfo` returned 200 (532 bytes;
+  hostname `6d3b32fa14da`, ExternalPort 47989, HttpsPort 47984).  Loopback
+  47990 `/api/pin` returned 200 (15 bytes, `{"pairings":[]}`); 18096
+  `/api/login` POST returned 200 + `mlSession` cookie, and `/api/hosts`
+  returned 200 NDJSON (218 bytes) with that cookie (manual Cookie header;
+  curl's cookie jar did not auto-send it in this check).  LAN 47990/18096
+  connection refused (non-publish).  UDP: host rootlessport LAN forwards
+  47998-48000 exist; container app had no UDP listeners before a session
+  (pre-session forward vs app distinction).
+- Before the Windows client: `vinputctl list` is revision 4 / 0 devices.  The
+  FF event node must be re-checked after the new client connection with
+  `vinputctl ... list --json`; only the owner should send pulse.  No auto
+  native pairing/stream/FF; no host physical-pad FF.  MWS pair is not the
+  Windows client PIN; the Windows client needs a new individual PIN via the
+  loopback admin.  The new container is left running/handed to the owner.
+- Real Windows connection/stream/FF and left/right/strength comparison remain
+  owner-measured; the agent did not connect Windows or send FF.  18095/other
+  data/GPU/LFM3/old archives/public packages unchanged; no rebuild/re-pull/
+  public image/upstream repost.  Docs updated generically (no personal IP/
+  secret/raw log); next owner Windows physical test.
 
 Existing FF tester/producer (current public v3; no rebuild/FF sent):
 
@@ -322,12 +411,14 @@ Existing FF tester/producer (current public v3; no rebuild/FF sent):
   No FF was sent by this run; the fixture was only used for usage/invalid-node
   checks.  With the owner's explicit approval, the disposable trial container
   was stopped/restarted with evdev_legacy; the baseline was preserved, the
-  new container is running and handed to the owner, and real FF remains
-  unmeasured.  No image rebuild/re-pull/registry update was done; only the
-  small ff_producer compile/copy and post-restart endpoint readback.  Preserve
-  the existing Web 18095/other environment.
+  new container was the 20:10 Linux FF comparison handoff, and real FF
+  remained unmeasured.  The 21:01 restart replaced it with the LAN-only
+  Windows handoff above; no Windows FF was measured.  No image
+  rebuild/re-pull/registry update was done; only the small ff_producer
+  compile/copy and post-restart endpoint readback.  Preserve the existing Web
+  18095/other environment.
 
-### Post-trial FF switching runbook (executed for this container with owner approval)
+### Post-trial FF switching runbook (Linux evdev_legacy comparison; superseded by the 21:01 Windows/LAN handoff for the current container)
 
 After the owner's native stream trial ends, and only with the owner's
 explicit permission:
@@ -356,7 +447,14 @@ started with the same digest/ports/volume and the two env vars, LVI_READY
 showed `fresh_setup=0`, the config had `switch_rumble_mode=evdev_legacy`,
 the pair checker was OK, 47989/47990 returned 200, and the fixture was
 copied and UID1000-run checked.  No real FF was sent/measured.  The new
-container is left running and handed to the owner.
+container was the 20:10 Linux evdev_legacy FF comparison handoff.
+
+The 21:01 approval ended the Linux trial and replaced this Linux
+evdev_legacy FF comparison handoff with the LAN-only Windows handoff above;
+this runbook remains the Linux comparison procedure, not the current
+container's purpose.  The 21:01 restart used the same stop/keep-volume/same
+digest pattern with native LAN IPv4 binds and loopback admin/Web, documented
+in the Windows/LAN-only handoff subsection.
 
 Do not reuse this restart without the owner's explicit approval; for a
 future rerun, repeat the same steps.  The FF trial is operated by the owner
@@ -405,6 +503,15 @@ Physical FF notes:
   the new container is `fresh_setup=0` and running/handed to the owner.  The
   new run's 47989/47990 readback was 200; the pair/MWS checker was OK with
   unchanged pair/init/MWS hashes.  Real FF was not sent/measured.
+  At 21:01 JST the owner ended the Linux trial and approved a LAN-only
+  Windows handoff: the old container was stopped (AutoRemove; volume kept)
+  and a new container started with the same digest/volume/env, native
+  47984/47989/48010 TCP + 47998-48000 UDP on the host's private LAN IPv4,
+  47990/18096 on 127.0.0.1; LVI_READY fresh_setup=0, config evdev_legacy,
+  MWS checker OK with unchanged hashes, fixture re-copied/UID1000 usage,
+  LAN 47989 200, loopback admin/API 200, LAN 47990/18096 non-publish, UDP
+  pre-session forwards vs no app UDP listeners, vinput list revision 4/0
+  before the Windows client.  Real Windows FF was not measured.
 - Native stream/keyboard/mouse/pad/FF: the owner's 20:09 JST native
   client/pad trial report confirms real connection/operation and physical
   rumble arrival; the browser route did not react on Linux and the rumble
@@ -412,8 +519,14 @@ Physical FF notes:
   behavior after the config change were not verified; no cause is asserted.
   Machine-side native stream/UDP/app session/input/FF measurement is still
   UNC/pending; port/listener/MWS checks are not native PASS.  The original
-  trial container was stopped/restarted with owner approval; the new
-  evdev_legacy container is running and handed to the owner.
+  trial container was stopped/restarted with owner approval; the 20:10
+  evdev_legacy container was the Linux FF comparison handoff.  At 20:58-21:00
+  JST the owner reported two physical vibration events; left/right and
+  strength were not distinguishable, and the Linux host alone was ambiguous
+  while Windows was reported to clarify.  This distinguishes observed Linux
+  native FF arrival from unmeasured left/right separation/exact amplitude.
+  The current container is the 21:01 LAN-only Windows handoff; no Windows
+  connection/stream/FF was measured by the agent.
 - FF config/producer evidence: baseline (read-only, before the approved
   restart) had `gamepad=switch` and no `switch_rumble_mode`, with
   `GAMEPAD=switch` and no `SUNSHINE_SWITCH_RUMBLE_MODE`; after the approved
@@ -451,12 +564,13 @@ Physical FF notes:
   rebuild/registry update; the only rebuild/copy is the small ff_producer
   fixture.  The upstream PR description is not re-posted; it should
   distinguish patch provenance from functional unmeasured.  The post-trial
-  runbook was executed for this container with the owner's explicit
-  approval (old container stopped with volume kept; new container started
-  with the same digest/ports/volume and the two env vars; LVI_READY
+  runbook was executed for the 20:10 Linux comparison with the owner's
+  explicit approval (old container stopped with volume kept; new container
+  started with the same digest/ports/volume and the two env vars; LVI_READY
   fresh_setup=0; config evdev_legacy; pair checker OK; 47989/47990 200;
-  fixture copied/UID1000 run checked).  Real FF was not sent/measured; the
-  new container is left running and handed to the owner.  The container has
+  fixture copied/UID1000 run checked).  Real FF was not sent/measured; that
+  Linux comparison container was replaced by the 21:01 LAN/Windows handoff
+  above.  The container has
   vinputd/vinputctl at
   `/opt/libvirtualinput/public-core-0.1.0/bin`, UID 1000,
   `/tmp/aio-runtime/control.sock`, and the 64-bit preload, but no
@@ -465,10 +579,14 @@ Physical FF notes:
   was done; only the small fixture compile/copy and post-restart endpoint
   readback.  FF settings/restart used the owner-approved future separate run
   with `-e SUNSHINE_SWITCH_RUMBLE_MODE=evdev_legacy -e GAMEPAD=switch` (do
-  not claim UI mode selection; manual edits may be overwritten).  The current
-  container is the new evdev_legacy instance handed to the owner.
-  Machine-side native stream/FF measurement may be a separate proposal; the
-  owner's physical report is separate.
+  not claim UI mode selection; manual edits may be overwritten).  The
+  post-trial runbook was executed for the 20:10 Linux comparison; the 21:01
+  restart is a separate LAN/Windows handoff with native LAN IPv4 binds,
+  loopback 47990/18096, same digest/volume/env, config evdev_legacy, MWS
+  hashes unchanged, fixture re-copy/UID1000 usage, and endpoint/listener/UDP
+  readback.  The current container is that LAN-only Windows handoff; no
+  Windows FF was sent/measured.  Machine-side native stream/FF measurement
+  may be a separate proposal; the owner's physical report is separate.
 - No new image build; no changes to the owner 18095 AIO/data/other
   containers/volumes/ports/GPU/LFM3; the disposable `lvi-native-check` /
   `lvi-native-check-data` are new and owned by this test.  No deletions of
@@ -477,6 +595,14 @@ Physical FF notes:
   (same digest/ports/volume, evdev_legacy); the baseline pair/init/MWS file
   hashes were unchanged, the config gained `switch_rumble_mode=evdev_legacy`
   (plus a duplicated cosmetic managed-by header from the merge), and the
-  fixture was copied/UID1000-run checked.  No real FF was sent/measured; no
-  image rebuild/re-pull/registry update; only the small ff_producer fixture
-  compile/copy and post-restart endpoint readback were done.
+  fixture was copied/UID1000-run checked.  At 21:01 JST the owner approved
+  a LAN-only Windows handoff: only the disposable `lvi-native-check` was
+  stopped/restarted again (same digest/volume/env; native 47984/47989/48010
+  TCP + 47998-48000 UDP on the host's private LAN IPv4, 47990/18096 on
+  127.0.0.1); the baseline pair/init/MWS hashes stayed unchanged, the config
+  kept `switch_rumble_mode=evdev_legacy`, the fixture was re-copied/
+  UID1000-run checked, and LAN/loopback/UDP readback was recorded (LAN 47989
+  200, loopback admin/API 200, LAN admin/Web non-publish, UDP pre-session
+  forwards vs no app UDP listeners, vinput list revision 4/0 before the
+  Windows client).  No real Windows FF was sent/measured; no image
+  rebuild/re-pull/registry update; only fixture copy and readback were done.
