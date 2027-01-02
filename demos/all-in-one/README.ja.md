@@ -199,6 +199,22 @@ APPIMAGE_EXTRACT_AND_RUN=1 /usr/local/bin/aio-consumer-run \
 Gamepad Test は同梱のまま。インポート手順と権限は
 `docs/SFTP-IMPORT.md` を参照。
 
+## SSH/SFTP /data import（任意）と localhost-only digest
+
+SSH/SFTP は任意で既定 OFF です。組込みの demo-shell と、別個の公開鍵専用
+`aio-sftp` ゲストは `docs/SFTP-IMPORT.md` を参照してください。
+`/data/apps`（1000:1000、`vinput` 書き込み可）がインポート/実行パスで、
+`aio-sftp` ゲスト（1001:1000、sudo なし）はここに書けず、代わりに
+`/data/incoming` へアップロードし、その後 `vinput` が `/data/apps` へ
+コピー/編集します。localhost-only 試験では公開 v3/latest digest
+`ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:bd7c67d9a0b2b7dfbd45163082c27da771667ddef49a137adeb3345a778cb173`
+（tag `webfix-8297956028-r1`）を使い、localhost tag を使う場合は同じ digest
+に解決されることを確認してください。Type2 AppImage は streamed desktop
+terminal（デスクトップセッション内の端末）から
+`/usr/local/bin/aio-consumer-run ... --appimage-extract-and-run` で起動し、
+デスクトップ統合が必要な場合に非グラフィカルな SSH/ホスト shell から
+起動しないでください。
+
 ## ビルド/ソース/レシピ（rootless、通常ユーザー）
 
 ```sh

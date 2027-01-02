@@ -15,9 +15,13 @@ podman run --rm -d --name lvi-demo-ssh \
   -e AIO_SSH_MODE=demo-shell \
   -e AIO_SSH_DEMO_PASSWORD=demo \
   -v libvirtualinput-data:/data \
-  localhost/libvirtualinput-aio:fixed-8293814597
+  ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:bd7c67d9a0b2b7dfbd45163082c27da771667ddef49a137adeb3345a778cb173
 ```
 
+- The image reference is the public v3/latest digest (tag
+  `webfix-8297956028-r1`); for a localhost-only run this is the same public
+  digest.  If a localhost tag is used, it must resolve to that digest — do not
+  use the old `fixed-8293814597` tag as the current reference.
 - Starts OpenSSH on container 0.0.0.0:2222; the documented host publish is
   loopback only.  Set `AIO_SSH_BIND=127.0.0.1` for container-local-only.
 - Logs in as `vinput` (UID 1000, internal sudo) with shell/TTY and SFTP.
@@ -88,6 +92,25 @@ and does not change the standard single-port path.
    `podman exec -u 0 <container> chown 1000:1000 /data/apps/...` in the
    standard sandbox, or `podman unshare chown 1000:1000` on the host path.
    Preserve `/data` persistence and do not overwrite existing `/data` auth.
+
+## `vinput` vs `aio-sftp`: `/data/apps` vs `/data/incoming`
+
+`/data/apps` is owned by 1000:1000 and writable by `vinput`; it is the
+executable/import path used by `aio-consumer-run`.  The optional public-key-only
+`aio-sftp` guest (1001:1000, no sudo) cannot write `/data/apps`; it uploads to
+`/data/incoming` (runtime-created `aio-sftp:vinput 2770`), and `vinput` then
+copies/edits the file into `/data/apps`.  The built-in demo-shell logs in as
+`vinput` and can use `/data/apps` directly.  Do not give the `aio-sftp` guest
+write access to `/data/apps` or recursively chown it.
+
+## AppImage launch from the streamed desktop terminal
+
+Launch Type2 AppImages from the streamed desktop terminal (the terminal inside
+the desktop session), e.g.
+`/usr/local/bin/aio-consumer-run /data/apps/my.AppImage --appimage-extract-and-run`
+(or with `APPIMAGE_EXTRACT_AND_RUN=1`), so the app runs in the desktop session.
+Launching from a non-graphical SSH/host shell may miss desktop integration;
+per-app compatibility/renderer behavior remains unverified.
 
 The optional SSH guest is `aio-sftp` (1001:1000, no sudo), not `vinput`; it
 cannot write `/data/apps`.  The entrypoint never recursively chmod/chowns

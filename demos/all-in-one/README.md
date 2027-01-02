@@ -38,6 +38,21 @@ clean public AIO source/recipe and the management-web fix recipe under
   The canonical `tests/playwright/stream.py` aliases `_open_keyboard` to
   `_enable_physical_keyboard`, fixing the old quickstart input NameError; the
   strict PASS is not DOM-only.  GPU not run; no binary/libvirtualinput rebuild.
+## SSH/SFTP /data import (optional)
+
+SSH/SFTP is optional and off by default.  See `docs/SFTP-IMPORT.md` for the
+built-in demo-shell and the separate public-key-only `aio-sftp` guest.
+`/data/apps` (1000:1000, writable by `vinput`) is the import/executable path;
+the `aio-sftp` guest (1001:1000, no sudo) cannot write it and uploads to
+`/data/incoming` instead, which `vinput` then copies/edits into `/data/apps`.
+For localhost-only tests use the public v3/latest digest
+`ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:bd7c67d9a0b2b7dfbd45163082c27da771667ddef49a137adeb3345a778cb173`
+(tag `webfix-8297956028-r1`); if a localhost tag is used it must resolve to
+that same digest.  Launch Type2 AppImages from the streamed desktop terminal
+(the desktop session terminal) via
+`/usr/local/bin/aio-consumer-run ... --appimage-extract-and-run`, not from a
+non-graphical SSH/host shell when desktop integration is required.
+
 - This tree is the canonical entry; the public AIO repository remains the clean
   AIO source/compatibility tree.  Private data/logs/secrets are not included.
   See `docs/REPOSITORY-MIGRATION-LEDGER.md` for the canonical/import/active-
