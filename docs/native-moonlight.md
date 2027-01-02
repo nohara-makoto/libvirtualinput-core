@@ -57,7 +57,6 @@ Optional web/admin publish (default single 8080 web unchanged):
 If `--rm` is used, note that it removes the container; use a named volume or
 bind mount (or omit `--rm`) for `/data` persistence, because an anonymous
 container filesystem is lost with the container.
-```
 
 Then check the listeners (host and, if needed, inside the container) and the
 Sunshine/admin endpoints before attempting pairing.  Use a separate Moonlight
