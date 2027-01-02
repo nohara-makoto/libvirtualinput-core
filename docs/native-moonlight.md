@@ -156,60 +156,107 @@ Read-only current values in the running trial container (no changes made):
 `/data/sunshine/sunshine.conf` has `gamepad = switch` and no
 `switch_rumble_mode` key (unset/default); the Sunshine process environment
 has `GAMEPAD=switch` and no `SUNSHINE_SWITCH_RUMBLE_MODE`.  The installed
-binary reports `0.0.0` / "Third Party Publisher" (commit blank), with image
-label `org.libvirtualinput.sunshine_binary_sha=874d83df147971da13853e580899297028aefa6cf064d68a65f76ceba949e9a5`,
-`sunshine_source_build=not-run-in-this-unit`, build
-`assembly-of-pinned-build` / recipe `clean-cpu-main`; the P13 patch is not
-evidenced as installed in this running container.  The canonical
-`aio-sunshine-conf-merge.sh` manages `switch_rumble_mode` and only emits it
-when `SUNSHINE_SWITCH_RUMBLE_MODE` is non-empty (lines 15/45).  Because the
-current value is not `evdev_legacy`, wait for the owner's trial to end before
-changing it; the current container is handed to the owner and must not be
-stopped/changed/restarted during the trial.  For a future separate run/restart,
-use the supported env vars, e.g. add
-`-e SUNSHINE_SWITCH_RUMBLE_MODE=evdev_legacy -e GAMEPAD=switch` to the run
-command, then read back the real config; manual editing may be overwritten on
-the next start.  If the P13-patched binary/build is required for the FF path,
-use the appropriate patched build/separate run; the current clean/package
-0.0.0 binary is not that patched build.  A safe settings-UI procedure after
-the trial: open `https://127.0.0.1:47990` with Basic `demo/demo`, set the
-Switch Pro profile and `evdev_legacy` rumble mode through the UI, save/apply
-only when the stream is stopped, then verify the readback; prefer the future
-run env vars over direct file edits.
+binary reports `0.0.0` / "Third Party Publisher" (commit blank); the actual
+`/usr/bin/sunshine` and `/proc/207/exe` are SHA
+`874d83df147971da13853e580899297028aefa6cf064d68a65f76ceba949e9a5` /
+48,773,800 bytes (UID 1000 vinput).  The build-info/provenance files record
+`sunshine_source=30662b32...` / tree `8c2157f...`,
+`sunshine_production_patch=06cd6db7...` (P13b),
+`libvirtualhid_source=bef56cea...` /
+`libvirtualhid_p13a_patch=2dc1f083...`,
+`sunshine_input_sha/size` = `81c32f38...`/73,738,952 (the self-patched
+production build per NOTICE/FILE-LICENSES/REPRO-MANIFEST),
+`sunshine_binary_sha/size` = `874d83df...`/48,773,800 (the actual running
+binary), `build_id=clean-20261231`, `source_date_epoch=1798675200`,
+`build_kind=assembly-of-pinned-build`,
+`sunshine_source_build=not-run-in-this-unit`, and the
+`known_limitation`: COMMIT/BUILD_VERSION are assembly provenance text; the
+pinned production binary 81c32f38 was not rebuilt with official CMake
+COMMIT/BUILD_VERSION in this unit; the old strip result 874d83df is
+preserved.  Read-only `grep -a` on the actual binary found
+`switch_rumble_mode`, `evdev_legacy`, `frequency_bands`,
+`rumble_amplitude`, and `decode_switch_rumble`; the P13a/P13b function/patch
+signature strings (e.g. P13a/P13b, dispatch_rumble, switch_left_only/
+right_only/both, hid-nintendo) were not found by that grep.  Signatures/
+strings alone are not complete functional measurement.  The 0.0.0/not-run
+label means the assembly unit did not run the source build, not that the
+patch is absent; the provenance is mixed/inherited (self-patched production
+81c32f38... vs the old strip result 874d83df...), and the functional
+evdev_legacy measurement is pending.  No separate build is asserted for the
+current v3.  The #6454 body's "includes separate compatibility patches" is
+supported for the production/two-container build 81c32f38... (self-patched
+P13b per NOTICE/FILE-LICENSES/REPRO-MANIFEST); the AIO runtime 874d83df...
+has the P13-related strings, but full functional inclusion is not measured.
+If truly missing, prepare the diff reason/next build proposal only; no
+public changes now.  The canonical `aio-sunshine-conf-merge.sh` manages
+`switch_rumble_mode` and only emits it when `SUNSHINE_SWITCH_RUMBLE_MODE` is
+non-empty (lines 15/45).  Because the current value is not `evdev_legacy`,
+wait for the owner's trial to end before changing it; the current container
+is handed to the owner and must not be stopped/changed/restarted during the
+trial.  For a future separate run/restart, use the supported env vars, e.g.
+add `-e SUNSHINE_SWITCH_RUMBLE_MODE=evdev_legacy -e GAMEPAD=switch` to the
+run command, then read back the real config; manual editing may be
+overwritten on the next start.  Do not claim the UI can select the mode;
+use the environment variable for the future trial.  The profile can be set
+through the supported UI/config as applicable, but the mode is the env var.
+
+The current native trial is video/audio/input only; vibration is a next step
+with a separate mode setting (current `switch_rumble_mode` unset).
 
 Existing FF tester/producer (current public v3; no rebuild/FF sent):
 
 - `tests/upstream/p13c/ff_producer.c` / `run.sh`: E2E producer; usage
-  `ff_producer <node> <scenario> [args...]`.  `explicit_stop` is left-only
-  play, STOP, observe zero, ERASE; `seq_rl` is right -> left -> stop;
-  `seq` is left -> right -> both -> stop -> both -> stop; `single S W
-  LEN_MS [sleep_ms]` is one effect without an explicit stop.  Run it with
-  `LD_PRELOAD=<libvinput-preload.so> VINPUT_MODE=virtual
-  VINPUT_ROLE=consumer VINPUT_REAL_INPUT=deny` against the broker socket
-  (same UID), select the virtual FF node with `vinputctl list --json` after
-  the real gamepad is connected, and do not confuse the generated virtual
-  pad with the physical pad.  The p13c README/run.sh reports L1/L2 PASS,
-  L3 BLOCKED, L4/L5 out of scope.  There is no single existing ff_producer
-  scenario that is exactly left-only-stop-right-only-stop; `explicit_stop`
-  covers the left-only stop and `seq_rl`/`seq` cover right/left sequences.
-  If a single ff_producer invocation for that exact order is required, that
-  would need a new scenario (not added here).
+  `ff_producer <node> <scenario> [args...]`.  The `pulse S W [hold_ms]`
+  scenario (source L165-170; optional hold_ms added and compile-verified)
+  plays S/W, stops, observes zero, and erases.  The default `pulse S W` is
+  500 ms play -> STOP -> ERASE; `pulse S W <hold_ms>` (bounded 500-3000 ms)
+  uses the same fd, explicit STOP, a 900 ms zero observation, ERASE, and a
+  300 ms tail.  `explicit_stop` is left-only play/STOP/zero/ERASE;
+  `seq_rl` is right -> left -> stop; `seq` is left -> right -> both ->
+  stop -> both -> stop; `single S W LEN_MS [sleep_ms]` is one effect without
+  an explicit stop.  The existing run.sh `pulse 40000 0` calls keep the
+  default 500 ms behavior.  Run it with `LD_PRELOAD=<libvinput-preload.so>
+  VINPUT_MODE=virtual VINPUT_ROLE=consumer VINPUT_REAL_INPUT=deny` against
+  the broker socket (same UID), select the virtual FF node with
+  `vinputctl list --json` after the real gamepad is connected, and do not
+  confuse the generated virtual pad with the physical pad.  The p13c
+  README/run.sh reports L1/L2 PASS, L3 BLOCKED, L4/L5 out of scope.  There
+  is no single existing ff_producer scenario that is exactly
+  left-only-stop-right-only-stop; `pulse`/`explicit_stop` cover the
+  left-only stop and `seq_rl`/`seq` cover right/left sequences.  A single
+  invocation for that exact order would need a new scenario (not added).
+  The modified ff_producer compiles as a glibc dynamic x86-64 ELF
+  (`/tmp/opencode/ff_producer_hold`, BuildID
+  9f16246e9662a952a7187aaeb0e8d495dd907d7f77de...) and the existing p13c
+  parser selftests pass.
+- Actual container tool/path/compatibility (read-only): vinputd/vinputctl are
+  present at `/opt/libvirtualinput/public-core-0.1.0/bin/` (and
+  `/opt/libvirtualinput/current/bin/vinputctl` via
+  `/usr/local/bin/aio-consumer-run`), runtime UID 1000 (vinput), broker
+  socket `/tmp/aio-runtime/control.sock` (mode 0600, owner vinput), and the
+  64-bit preload
+  `/opt/libvirtualinput/public-core-0.1.0/lib/libvinput-preload.so` (and
+  i386).  ff_producer/pad_rumble are not in the container.  After the
+  owner's trial ends, copy the built binary in (e.g.
+  `podman cp /tmp/opencode/ff_producer_hold lvi-native-check:/tmp/ff_producer`)
+  and run as UID 1000 through the container's consumer path, e.g.
+  `podman exec -u 1000 lvi-native-check /usr/local/bin/aio-consumer-run /tmp/ff_producer <node> pulse 40000 0`
+  (or the direct env with the correct 64-bit preload and
+  `VINPUT_SOCKET=/tmp/aio-runtime/control.sock`), select the real virtual pad
+  FF node with `vinputctl list --json`, and use left/right `pulse` once each
+  with a gap; `pulse 40000 0 2000` / `pulse 0 40000 2000` for a 2 s hold if
+  needed.  Do not write the host-only relative `build/pad_rumble` path as
+  the container command.  Do not send FF to the real node during the owner's
+  session.
 - `tests/tools/pad_rumble.c` / built `build/pad_rumble`: SDL gamecontroller
   rumble by index, usage `pad_rumble <index> <strong> <weak> [ms]`, prints
-  `RUMBLE_RC`.  Shortest exact left-only -> stop -> right-only -> stop:
-
-  ```sh
-  build/pad_rumble <index> 40000 0 2000
-  build/pad_rumble <index> 0 0 1000
-  build/pad_rumble <index> 0 40000 2000
-  build/pad_rumble <index> 0 0 1000
-  ```
-
-  Select the index/device after the real gamepad is connected; do not confuse
-  it with another pad/generation.  The built fixture's usage was verified; no
-  rebuild and no FF were sent.  The p13c machine-side expectations
-  (`40000/0 -> 40809/0`, `0/40000 -> 0/40809`, stop `0/0`, dedup) are
-  separate from what the owner feels; record both.
+  `RUMBLE_RC`.  It closes/quits immediately after SDL_GameControllerRumble
+  and does not wait 2 s; four separate launches do not guarantee a 2 s
+  physical vibration/stop.  It is not the broker-FF-node tool; for this use
+  the ff_producer pulse with the real broker FF node is preferred.  The
+  p13c machine-side expectations (`40000/0 -> 40809/0`,
+  `0/40000 -> 0/40809`, stop `0/0`, dedup) are separate from what the owner
+  feels; record both.
 
   No FF is sent until a real device is connected; no device/stream/FF change
   or send is made.  The current trial container/stream is not touched.  No
@@ -258,18 +305,37 @@ Physical FF notes:
   owner's native client and physical pad.  Port/listener checks and the MWS
   API are not native PASS.  FF config/producer evidence: read-only current
   config `gamepad=switch`, `switch_rumble_mode` unset; env `GAMEPAD=switch`,
-  `SUNSHINE_SWITCH_RUMBLE_MODE` unset; binary `0.0.0` Third Party Publisher
-  (SHA `874d83df147971da13853e580899297028aefa6cf064d68a65f76ceba949e9a5`,
-  source build not-run); the merge script manages `switch_rumble_mode` but
-  only emits it when `SUNSHINE_SWITCH_RUMBLE_MODE` is non-empty; the P13
-  patch is not evidenced installed in this running container.  The p13c
-  `ff_producer` and `pad_rumble` paths/usage were confirmed; no FF was sent
-  and no rebuild/re-pull/endpoint retest was done.  FF settings/restart wait
-  for the owner's trial to end; use a future separate run with
-  `-e SUNSHINE_SWITCH_RUMBLE_MODE=evdev_legacy -e GAMEPAD=switch` for the
-  real readback (manual edits may be overwritten).  The current
-  container/stream is not touched.  A real-device/native-client/FF experience
-  may be a separate proposal.
+  `SUNSHINE_SWITCH_RUMBLE_MODE` unset; actual `/usr/bin/sunshine` and
+  `/proc/207/exe` SHA `874d83df...`/48,773,800 (UID 1000); build-info records
+  `sunshine_production_patch=06cd6db7...` (P13b), `sunshine_input`
+  81c32f38.../73,738,952 (self-patched production per
+  NOTICE/FILE-LICENSES/REPRO-MANIFEST), `sunshine_binary`
+  874d83df.../48,773,800 (old strip result preserved per known_limitation),
+  `sunshine_source_build=not-run-in-this-unit`; the actual binary contains
+  `switch_rumble_mode`/`evdev_legacy`/`frequency_bands`/
+  `rumble_amplitude`/`decode_switch_rumble` strings, while P13a/P13b
+  function/patch signature strings were not found by the grep; signatures/
+  strings alone are not full functional measurement.  The 0.0.0/not-run
+  label means the assembly unit did not run the source build, not patch
+  absence; no separate build is asserted for the current v3; provenance is
+  mixed/inherited (self-patched production 81c32f38... vs old strip result
+  874d83df...), and functional evdev_legacy measurement is pending.  The
+  #6454 body's patch-includes statement is supported for the
+  production/two-container build 81c32f38...; the AIO runtime 874d83df...
+  has the P13-related strings but full functional inclusion is not measured.
+  If truly missing, prepare the diff reason/next build proposal only; no
+  public changes now.  The ff_producer optional hold_ms was compile-verified
+  (glibc dynamic ELF, BuildID 9f16246e...) and the existing p13c parser
+  selftests pass; the container has vinputd/vinputctl at
+  `/opt/libvirtualinput/public-core-0.1.0/bin`, UID 1000,
+  `/tmp/aio-runtime/control.sock`, and the 64-bit preload, but no
+  ff_producer/pad_rumble; the post-trial podman cp/consumer-run procedure is
+  documented.  No FF was sent and no rebuild/re-pull/endpoint retest was
+  done.  FF settings/restart wait for the owner's trial to end; use a future
+  separate run with `-e SUNSHINE_SWITCH_RUMBLE_MODE=evdev_legacy -e
+  GAMEPAD=switch` (do not claim UI mode selection; manual edits may be
+  overwritten).  The current container/stream is not touched.  A
+  real-device/native-client/FF experience may be a separate proposal.
 - No new image build; no changes to the owner 18095 AIO/data/other
   containers/volumes/ports/GPU/LFM3; the disposable `lvi-native-check` /
   `lvi-native-check-data` are new and owned by this test.  No deletions of

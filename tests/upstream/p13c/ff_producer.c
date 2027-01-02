@@ -163,11 +163,24 @@ int main(int argc, char **argv) {
         msleep(450);
         if (stop(fd, a) < 0 || erase(fd, a) < 0) rc = 1;
     } else if (strcmp(scen, "pulse") == 0) {
-        if (argc < 5) { fprintf(stderr, "pulse needs S W\n"); return 1; }
+        if (argc < 5) { fprintf(stderr, "pulse needs S W [hold_ms]\n"); return 1; }
         int a = upload(fd, atoi(argv[3]), atoi(argv[4]), 20000);
         if (a < 0 || play(fd, a, 1) < 0) rc = 1;
-        msleep(500);
-        if (stop(fd, a) < 0 || erase(fd, a) < 0) rc = 1;
+        if (argc > 5) {
+            long hold = atol(argv[5]);
+            if (hold < 500 || hold > 3000) {
+                fprintf(stderr, "pulse hold_ms must be 500..3000\n");
+                return 1;
+            }
+            msleep(hold);
+            if (stop(fd, a) < 0) rc = 1;
+            msleep(900); /* observe the zero after STOP, before ERASE */
+            if (erase(fd, a) < 0) rc = 1;
+            msleep(300);
+        } else {
+            msleep(500);
+            if (stop(fd, a) < 0 || erase(fd, a) < 0) rc = 1;
+        }
     } else if (strcmp(scen, "single") == 0) {
         if (argc < 6) { fprintf(stderr, "single needs S W LEN SLEEP_MS\n"); return 1; }
         int s = atoi(argv[3]), w = atoi(argv[4]), len = atoi(argv[5]);
