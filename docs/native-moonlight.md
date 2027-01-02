@@ -91,7 +91,7 @@ volume.  The container is the trial handoff artifact; do not reuse the owner
      `tlsv13 alert certificate required`; the certificate is the self-signed
      AIO demo certificate (`CA:FALSE`, SAN `localhost`/`127.0.0.1`).  The
      MWS pair client certificate/private key were extracted from the disposable
-     volume for this worker check; the private key was not printed and should
+     volume for this verification; the private key was not printed and should
      not be copied into a public doc.
    - `curl -sS --cacert <MWS server cert> -u demo:demo
      https://127.0.0.1:47990/api/pin` -> 200 `{"pairings":[]}`.
@@ -100,8 +100,8 @@ volume.  The container is the trial handoff artifact; do not reuse the owner
      separate).  Do not combine `-k` with `--cacert` in certificate commands.
    - MWS API inside the container on `8080`: `/api/login` (demo/demo) 200,
      `/api/hosts` 200 NDJSON, `/api/apps?host_id=...` 200.  The published
-     `18096` `/api/hosts` with the session cookie returned 401 in the worker
-     test; that 401 means the published 18096 web UI/API was not actually
+     `18096` `/api/hosts` with the session cookie returned 401 in the test
+     run; that 401 means the published 18096 web UI/API was not actually
      verified through that path.  Use the container's `8080` or the web UI
      flow; do not treat 18096 as verified.
    - RTSP: TCP 48010 is listening in the container and on the host before and
@@ -133,10 +133,15 @@ volume.  The container is the trial handoff artifact; do not reuse the owner
    LAN test is a separate scope; do not publish/unannounced WAN exposure.
    During the owner's trial, do not stop/change config/restart/insert another
    auto-pair/stream; the FF settings/restart wait for the trial to end.
+   After the owner's explicit approval (20:10 JST), this disposable container
+   was stopped normally and restarted with the same digest/ports/volume and
+   `-e SUNSHINE_SWITCH_RUMBLE_MODE=evdev_legacy -e GAMEPAD=switch`; the new
+   container is running and handed to the owner.  The initial-trial
+   stop/restart prohibition applied only until that approval.
 
 ## Owner native vibration trial / FF preparation
 
-The worker has no Moonlight CLI/Flatpak, but existing AppImages are present
+This environment has no Moonlight CLI/Flatpak, but existing AppImages are present
 in `/opt`: `Moonlight-6.0.1`, `6.1.0`, and `6.2.0` (`x86_64`).  The 6.2.0
 file was checked as an ELF64 static-pie AppImage (type-2 runtime), SHA256
 `787b0dcbd42ae90620e76fb8d77d7c441ba6473a91c2d7fc3a0fc2466f992437`, and
@@ -152,13 +157,13 @@ separate-PC LAN connection is a separate scope; do not publish without
 permission.
 ### FF settings / read-only evidence and short commands
 
-Read-only current values in the running trial container (no changes made):
-`/data/sunshine/sunshine.conf` has `gamepad = switch` and no
+Baseline before the approved restart (read-only; no changes made):
+`/data/sunshine/sunshine.conf` had `gamepad = switch` and no
 `switch_rumble_mode` key (unset/default); the Sunshine process environment
-has `GAMEPAD=switch` and no `SUNSHINE_SWITCH_RUMBLE_MODE`.  The installed
+had `GAMEPAD=switch` and no `SUNSHINE_SWITCH_RUMBLE_MODE`.  The installed
 binary reports `0.0.0` / "Third Party Publisher" (commit blank); the actual
-`/usr/bin/sunshine` and `/proc/207/exe` are SHA
-`874d83df147971da13853e580899297028aefa6cf064d68a65f76ceba949e9a5` /
+`/usr/bin/sunshine` and the running Sunshine process's `/proc/<pid>/exe` are
+SHA `874d83df147971da13853e580899297028aefa6cf064d68a65f76ceba949e9a5` /
 48,773,800 bytes (UID 1000 vinput).  The build-info/provenance files record
 `sunshine_source=30662b32...` / tree `8c2157f...`,
 `sunshine_production_patch=06cd6db7...` (P13b),
@@ -182,7 +187,7 @@ strings alone are not complete functional measurement.  The 0.0.0/not-run
 label means the assembly unit did not run the source build, not that the
 patch is absent; the provenance is mixed/inherited (self-patched production
 81c32f38... vs the old strip result 874d83df...), and the functional
-evdev_legacy measurement is pending.  No separate build is asserted for the
+evdev_legacy measurement was pending.  No separate build is asserted for the
 current v3.  The existing v3 image is used as-is; no rebuild/registry
 update; the only rebuild is the small ff_producer fixture.  The upstream
 PR description is not re-posted; it should distinguish patch provenance
@@ -193,18 +198,47 @@ has the P13-related strings, but full functional inclusion is not measured.
 If truly missing, prepare the diff reason/next build proposal only; no
 public changes now.  The canonical `aio-sunshine-conf-merge.sh` manages
 `switch_rumble_mode` and only emits it when `SUNSHINE_SWITCH_RUMBLE_MODE` is
-non-empty (lines 15/45).  Because the current value is not `evdev_legacy`,
-wait for the owner's trial to end before changing it; the current container
-is handed to the owner and must not be stopped/changed/restarted during the
-trial.  For a future separate run/restart, use the supported env vars, e.g.
-add `-e SUNSHINE_SWITCH_RUMBLE_MODE=evdev_legacy -e GAMEPAD=switch` to the
-run command, then read back the real config; manual editing may be
-overwritten on the next start.  Do not claim the UI can select the mode;
-use the environment variable for the future trial.  The profile can be set
-through the supported UI/config as applicable, but the mode is the env var.
+non-empty (lines 15/45).  At baseline the mode was not `evdev_legacy`, so
+the container was not changed until the owner's explicit approval.
 
-The current native trial is video/audio/input only; vibration is a next step
-with a separate mode setting (current `switch_rumble_mode` unset).
+After the owner-approved restart (approved 20:10 JST; executed immediately
+after), the disposable container was stopped normally (AutoRemove removed
+it; the volume was kept) and a new container with the same
+name/digest/ports/volume was started with the same image digest
+`sha256:bd7c67d9a0b2b7dfbd45163082c27da771667ddef49a137adeb3345a778cb173`
+(ID `392c440...`), the same 127.0.0.1 ports (47984/47989/48010/47990 TCP,
+47998-48000 UDP, optional 18096->8080), the same volume
+`lvi-native-check-data` mounted at `/data`, and
+`-e SUNSHINE_SWITCH_RUMBLE_MODE=evdev_legacy -e GAMEPAD=switch`.  The
+entrypoint detected the existing certificate/pair/MWS state and skipped
+fresh setup/pair.  Readback: `/tmp/aio-ready` shows
+`fresh_setup=0` (existing state preserved) and CPU/libx264; the runtime
+`/tmp/aio-runtime/state/ready` is READY; `/data/sunshine/sunshine.conf`
+has `gamepad = switch` and `switch_rumble_mode = evdev_legacy`; the MWS
+pair checker reports `MWS_STATE_OK users=1 hosts=1 paired=1
+internal_paired=yes` with the same pair/init/MWS file hashes as the baseline
+(pair.ok `25e0d4c3...`, aio-init-complete `bc1c3a77...`,
+data.json `e2182108...`); 47989 `/serverinfo` returns 200 XML (531 bytes)
+and 47990 `/api/pin` returns 200 (15 bytes) with demo/demo.  The final
+fixture was copied to `/tmp/ff_producer` (SHA
+`32e07fe56c2e8602a0a8b2247cd043a693387730387c2ea089cd0a7b8d16e37a`,
+size 16992, BuildID `18db3a85...`) and runs as UID 1000 (no-arg usage and
+invalid-node/pre-open failure; no real pad node, so no FF was sent).
+A cosmetic merge artifact is present: the merge preserved its own two
+managed-by header comments, so the restarted config has a duplicated header
+block; the functional keys are correct.  The new container is left running
+and handed to the owner.  Real FF was not sent or measured; the owner will
+operate the physical FF test and select the real virtual pad node during the
+native stream.  First trial: expect the existing pairing to be saved; if it
+fails, use a new PIN.
+
+The owner's 20:09 JST native report confirms the real client connection,
+operation, and physical rumble arrival; the browser route did not react on
+Linux; the rumble strength varied.  Left/right separation, intensity,
+received values, and behavior after the config change were not verified, and
+no cause is asserted.  Machine-side FF measurement is still pending; the
+owner report and machine evidence are separate.  The current container runs
+with `evdev_legacy` and is handed to the owner for the physical FF test.
 
 Existing FF tester/producer (current public v3; no rebuild/FF sent):
 
@@ -232,18 +266,21 @@ Existing FF tester/producer (current public v3; no rebuild/FF sent):
   left-only stop and `seq_rl`/`seq` cover right/left sequences.  A single
   invocation for that exact order would need a new scenario (not added).
   The modified ff_producer compiles as a glibc dynamic x86-64 ELF.  The
-  current owner prebuilt `/tmp/opencode/ff_producer_hold2` (BuildID
+  owner prebuilt `/tmp/opencode/ff_producer_hold2` (BuildID
   18db3a85ef536b30bbd6b2497d47b4e250ebad3f, SHA
   32e07fe56c2e8602a0a8b2247cd043a693387730387c2ea089cd0a7b8d16e37a,
   size 16992) was used for the invalid-arg/usage/compile/parser checks
   without a real device: hold 400/abc and too-many/missing S/W exited with
   the usage/error before the open (no open perror), while valid/default
-  passed validation then failed at the open with no real device.  The
-  existing p13c parser selftests pass.  General-user build: from source,
+  passed validation then failed at the open with no real device.  A final
+  rebuild from source f9f0454
+  (`/tmp/opencode/ff_producer_hold3`) is byte-identical (same BuildID/SHA/
+  size), so the same fixture/hash applies.  The existing p13c parser
+  selftests pass.  General-user build: from source,
   `gcc -O2 -Wall -Wextra -o ff_producer
-  tests/upstream/p13c/ff_producer.c` (glibc dynamic); the current owner
-  procedure uses the prebuilt `/tmp/opencode/ff_producer_hold2`, while
-  general users should build from source.
+  tests/upstream/p13c/ff_producer.c` (glibc dynamic); the owner procedure
+  uses the prebuilt/copy of hold2/hold3 (byte-identical), while general
+  users should build from source.
 - Actual container tool/path/compatibility (read-only): vinputd/vinputctl are
   present at `/opt/libvirtualinput/public-core-0.1.0/bin/` (and
   `/opt/libvirtualinput/current/bin/vinputctl` via
@@ -252,19 +289,26 @@ Existing FF tester/producer (current public v3; no rebuild/FF sent):
   64-bit preload
   `/opt/libvirtualinput/public-core-0.1.0/lib/libvinput-preload.so` (and
   i386).  ff_producer/pad_rumble are not in the container.  After the
-  owner's trial ends, copy the built binary in (e.g.
-  `podman cp /tmp/opencode/ff_producer_hold2 lvi-native-check:/tmp/ff_producer`)
-  and run as UID 1000 through the container's consumer path, e.g.
+  owner's trial ended, with approval, the final fixture was copied in
+  (`podman cp /tmp/opencode/ff_producer_hold3 lvi-native-check:/tmp/ff_producer`)
+  and verified executable as UID 1000 (no-arg usage; invalid-node/pre-open
+  failure), with no real pad node and no FF sent.  For a future run, copy a
+  built binary in (e.g. the source build above) and run as UID 1000 through
+  the container's consumer path, e.g.
   `podman exec -u 1000 lvi-native-check /usr/local/bin/aio-consumer-run /tmp/ff_producer <node> pulse 40000 0`
-  (or the direct env with the correct 64-bit preload and
-  `VINPUT_SOCKET=/tmp/aio-runtime/control.sock`), select the real virtual pad
-  FF node with `vinputctl list --json`, and use left/right `pulse` once each
-  with a gap; `pulse 40000 0 2000` / `pulse 0 40000 2000` for a 2 s hold if
-  needed.  General users should build their own `ff_producer` from source
+  or the direct env equivalent:
+  `podman exec -u 1000 -e LD_PRELOAD=/opt/libvirtualinput/public-core-0.1.0/lib/libvinput-preload.so -e VINPUT_MODE=virtual -e VINPUT_ROLE=consumer -e VINPUT_REAL_INPUT=deny -e VINPUT_SOCKET=/tmp/aio-runtime/control.sock lvi-native-check /tmp/ff_producer <node> pulse 40000 0`
+  Select the real virtual pad FF node with
+  `podman exec -u 1000 lvi-native-check /opt/libvirtualinput/public-core-0.1.0/bin/vinputctl --socket /tmp/aio-runtime/control.sock list --json`
+  (at handoff the list is empty until the real pad is connected; the owner
+  selects the real node during the stream), then use left/right `pulse` once
+  each with a gap; `pulse 40000 0 2000` / `pulse 0 40000 2000` for a 2 s
+  hold if needed.  General users should build their own `ff_producer` from source
   as above and copy that binary; the current owner procedure uses the
-  prebuilt `/tmp/opencode/ff_producer_hold2`.  Do not write the host-only
+  prebuilt/copy of hold2/hold3 (byte-identical).  Do not write the host-only
   relative `build/pad_rumble` path as the container command.  Do not send
-  FF to the real node during the owner's session.
+  FF to the real node without the owner's explicit operation; this run sent
+  none.
 - `tests/tools/pad_rumble.c` / built `build/pad_rumble`: SDL gamecontroller
   rumble by index, usage `pad_rumble <index> <strong> <weak> [ms]`, prints
   `RUMBLE_RC`.  It closes/quits immediately after SDL_GameControllerRumble
@@ -275,32 +319,50 @@ Existing FF tester/producer (current public v3; no rebuild/FF sent):
   `0/40000 -> 0/40809`, stop `0/0`, dedup) are separate from what the owner
   feels; record both.
 
-  No FF is sent until a real device is connected; no device/stream/FF change
-  or send is made.  The current trial container/stream is not touched.  No
-  unnecessary rebuild/re-pull/endpoint retest was done; preserve the existing
-  Web 18095/other environment.
+  No FF was sent by this run; the fixture was only used for usage/invalid-node
+  checks.  With the owner's explicit approval, the disposable trial container
+  was stopped/restarted with evdev_legacy; the baseline was preserved, the
+  new container is running and handed to the owner, and real FF remains
+  unmeasured.  No image rebuild/re-pull/registry update was done; only the
+  small ff_producer compile/copy and post-restart endpoint readback.  Preserve
+  the existing Web 18095/other environment.
 
-### Post-trial FF switching runbook (do not run now)
+### Post-trial FF switching runbook (executed for this container with owner approval)
 
 After the owner's native stream trial ends, and only with the owner's
-permission:
+explicit permission:
 1. Stop only the current container (`podman stop lvi-native-check`; with
-   `--rm` it is removed; the dedicated volume `lvi-native-check-data`
-   remains).  Do not touch other containers/18095/other environment.
-2. Run the same exact v3 digest, same loopback ports, and same dedicated
-   volume, adding
-   `-e SUNSHINE_SWITCH_RUMBLE_MODE=evdev_legacy -e GAMEPAD=switch` to the
-   run command; wait for `LVI_READY` and read back the real config
-   (`gamepad=switch`, `switch_rumble_mode=evdev_legacy`).
+   `--rm`/AutoRemove it is removed; if it remains, remove only this
+   container with `podman rm lvi-native-check`, keeping the dedicated
+   volume `lvi-native-check-data`).  Do not touch other
+   containers/18095/other environment.
+2. Run the same exact v3 digest
+   `sha256:bd7c67d9a0b2b7dfbd45163082c27da771667ddef49a137adeb3345a778cb173`,
+   the same loopback ports (47984/47989/48010/47990 TCP, 47998-48000 UDP,
+   optional 18096->8080), and the same dedicated volume
+   `lvi-native-check-data:/data`, adding
+   `-e SUNSHINE_SWITCH_RUMBLE_MODE=evdev_legacy -e GAMEPAD=switch`; wait for
+   `/tmp/aio-ready` (LVI_READY) and `/tmp/aio-runtime/state/ready`, then
+   read back the real config (`gamepad=switch`,
+   `switch_rumble_mode=evdev_legacy`) and the pair/MWS state.  The entrypoint
+   preserves existing cert/pair/MWS state and skips fresh setup/pair.
 3. Copy the fixture into the container (post-trial only), reconnect the
    owner, and run the real physical FF test with the owner selecting the
    real virtual pad node during the native stream.
 
-Do not run this now.  Until the owner's permission, do not restart on the
-same port or start another pair/stream.  The FF trial is operated by the
-owner during the native stream with the real node selection.  First trial:
-expect the existing pairing to be saved; if it fails, use a new PIN.  The
-owner's operation is later.
+Approved by the owner at 20:10 JST; executed in this run:
+the old container was stopped (AutoRemove; volume kept), the new container
+started with the same digest/ports/volume and the two env vars, LVI_READY
+showed `fresh_setup=0`, the config had `switch_rumble_mode=evdev_legacy`,
+the pair checker was OK, 47989/47990 returned 200, and the fixture was
+copied and UID1000-run checked.  No real FF was sent/measured.  The new
+container is left running and handed to the owner.
+
+Do not reuse this restart without the owner's explicit approval; for a
+future rerun, repeat the same steps.  The FF trial is operated by the owner
+during the native stream with the real node selection.  First trial: expect
+the existing pairing to be saved; if it fails, use a new PIN.  The owner's
+operation is later.
 
 Physical FF notes:
 
@@ -338,16 +400,29 @@ Physical FF notes:
   idle-close behavior, not a fault; actual app session/stream requires a
   native pair/launch.  Container UDP 47998-48000 was not bound before/after;
   host UDP are rootlessport forwards.  UDP app session/stream/input/FF remain
-  unconfirmed.  The trial container is kept running and handed to the owner;
-  it was not stopped/changed/restarted.
-- Native stream/keyboard/mouse/pad/FF: not performed (UNC) without the
-  owner's native client and physical pad.  Port/listener checks and the MWS
-  API are not native PASS.  FF config/producer evidence: read-only current
-  config `gamepad=switch`, `switch_rumble_mode` unset; env `GAMEPAD=switch`,
-  `SUNSHINE_SWITCH_RUMBLE_MODE` unset; actual `/usr/bin/sunshine` and
-  `/proc/207/exe` SHA `874d83df...`/48,773,800 (UID 1000); build-info records
-  `sunshine_production_patch=06cd6db7...` (P13b), `sunshine_input`
-  81c32f38.../73,738,952 (self-patched production per
+  unconfirmed.  The original trial container was stopped and, with owner
+  approval, restarted with the same digest/ports/volume and `evdev_legacy`;
+  the new container is `fresh_setup=0` and running/handed to the owner.  The
+  new run's 47989/47990 readback was 200; the pair/MWS checker was OK with
+  unchanged pair/init/MWS hashes.  Real FF was not sent/measured.
+- Native stream/keyboard/mouse/pad/FF: the owner's 20:09 JST native
+  client/pad trial report confirms real connection/operation and physical
+  rumble arrival; the browser route did not react on Linux and the rumble
+  strength varied.  Left/right separation, intensity, received values, and
+  behavior after the config change were not verified; no cause is asserted.
+  Machine-side native stream/UDP/app session/input/FF measurement is still
+  UNC/pending; port/listener/MWS checks are not native PASS.  The original
+  trial container was stopped/restarted with owner approval; the new
+  evdev_legacy container is running and handed to the owner.
+- FF config/producer evidence: baseline (read-only, before the approved
+  restart) had `gamepad=switch` and no `switch_rumble_mode`, with
+  `GAMEPAD=switch` and no `SUNSHINE_SWITCH_RUMBLE_MODE`; after the approved
+  restart the current config has `gamepad = switch` and
+  `switch_rumble_mode = evdev_legacy`, and `/tmp/aio-ready` is
+  `fresh_setup=0`.  The actual `/usr/bin/sunshine` and the running Sunshine
+  process's `/proc/<pid>/exe` are SHA `874d83df...`/48,773,800 (UID 1000);
+  build-info records `sunshine_production_patch=06cd6db7...` (P13b),
+  `sunshine_input` 81c32f38.../73,738,952 (self-patched production per
   NOTICE/FILE-LICENSES/REPRO-MANIFEST), `sunshine_binary`
   874d83df.../48,773,800 (old strip result preserved per known_limitation),
   `sunshine_source_build=not-run-in-this-unit`; the actual binary contains
@@ -358,36 +433,50 @@ Physical FF notes:
   label means the assembly unit did not run the source build, not patch
   absence; no separate build is asserted for the current v3; provenance is
   mixed/inherited (self-patched production 81c32f38... vs old strip result
-  874d83df...), and functional evdev_legacy measurement is pending.  The
-  #6454 body's patch-includes statement is supported for the
-  production/two-container build 81c32f38...; the AIO runtime 874d83df...
-  has the P13-related strings but full functional inclusion is not measured.
-  If truly missing, prepare the diff reason/next build proposal only; no
-  public changes now.  The ff_producer optional hold_ms validation was
-  moved before device open/upload/play; the modified source compiles as a
-  glibc dynamic x86-64 ELF, the current owner prebuilt
-  `/tmp/opencode/ff_producer_hold2` (BuildID 18db3a85ef536b30bbd6b2497d47b4e250ebad3f)
-  passed the invalid-arg/usage/compile/parser checks without a real device
-  (invalid hold/args exited before the open; valid/default passed validation
-  then failed at the open with no real device), and the existing p13c parser
-  selftests pass.  The existing v3 image is used as-is; no rebuild/registry
-  update; the only rebuild is the small ff_producer fixture.  The upstream
-  PR description is not re-posted; it should distinguish patch provenance
-  from functional unmeasured.  The post-trial runbook is documented but not
-  executed; the current container must not be stopped, and no restart
-  without the owner's permission.  The container has vinputd/vinputctl at
+  874d83df...), and functional evdev_legacy measurement is pending (owner
+  report separate).  The #6454 body's patch-includes statement is supported
+  for the production/two-container build 81c32f38...; the AIO runtime
+  874d83df... has the P13-related strings but full functional inclusion is
+  not measured.  If truly missing, prepare the diff reason/next build
+  proposal only; no public changes now.  The ff_producer optional hold_ms
+  validation was moved before device open/upload/play; the modified source
+  compiles as a glibc dynamic x86-64 ELF, the owner prebuilt
+  `/tmp/opencode/ff_producer_hold2` and the final source-f9f0454 rebuild
+  `/tmp/opencode/ff_producer_hold3` (byte-identical; BuildID
+  18db3a85ef536b30bbd6b2497d47b4e250ebad3f) passed the
+  invalid-arg/usage/compile/parser checks without a real device (invalid
+  hold/args exited before the open; valid/default passed validation then
+  failed at the open with no real device), and the existing p13c parser
+  selftests pass.  The existing v3 image is used as-is; no image
+  rebuild/registry update; the only rebuild/copy is the small ff_producer
+  fixture.  The upstream PR description is not re-posted; it should
+  distinguish patch provenance from functional unmeasured.  The post-trial
+  runbook was executed for this container with the owner's explicit
+  approval (old container stopped with volume kept; new container started
+  with the same digest/ports/volume and the two env vars; LVI_READY
+  fresh_setup=0; config evdev_legacy; pair checker OK; 47989/47990 200;
+  fixture copied/UID1000 run checked).  Real FF was not sent/measured; the
+  new container is left running and handed to the owner.  The container has
+  vinputd/vinputctl at
   `/opt/libvirtualinput/public-core-0.1.0/bin`, UID 1000,
   `/tmp/aio-runtime/control.sock`, and the 64-bit preload, but no
   ff_producer/pad_rumble; the post-trial podman cp/consumer-run procedure is
-  documented.  No FF was sent and no rebuild/re-pull/endpoint retest was
-  done.  FF settings/restart wait for the owner's trial to end; use a future
-  separate run with `-e SUNSHINE_SWITCH_RUMBLE_MODE=evdev_legacy -e
-  GAMEPAD=switch` (do not claim UI mode selection; manual edits may be
-  overwritten).  The current container/stream is not touched.  A
-  real-device/native-client/FF experience may be a separate proposal.
+  documented.  No FF was sent and no image rebuild/re-pull/registry update
+  was done; only the small fixture compile/copy and post-restart endpoint
+  readback.  FF settings/restart used the owner-approved future separate run
+  with `-e SUNSHINE_SWITCH_RUMBLE_MODE=evdev_legacy -e GAMEPAD=switch` (do
+  not claim UI mode selection; manual edits may be overwritten).  The current
+  container is the new evdev_legacy instance handed to the owner.
+  Machine-side native stream/FF measurement may be a separate proposal; the
+  owner's physical report is separate.
 - No new image build; no changes to the owner 18095 AIO/data/other
   containers/volumes/ports/GPU/LFM3; the disposable `lvi-native-check` /
   `lvi-native-check-data` are new and owned by this test.  No deletions of
-  owner resources; no public image/tag changes.  No FF was sent; no
-  rebuild/re-pull/endpoint retest was done except the small ff_producer
-  fixture compile/usage checks; no registry update.
+  owner resources; no public image/tag changes.  With the owner's explicit
+  approval, only the disposable `lvi-native-check` was stopped/restarted
+  (same digest/ports/volume, evdev_legacy); the baseline pair/init/MWS file
+  hashes were unchanged, the config gained `switch_rumble_mode=evdev_legacy`
+  (plus a duplicated cosmetic managed-by header from the merge), and the
+  fixture was copied/UID1000-run checked.  No real FF was sent/measured; no
+  image rebuild/re-pull/registry update; only the small ff_producer fixture
+  compile/copy and post-restart endpoint readback were done.
