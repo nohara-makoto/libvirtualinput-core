@@ -332,6 +332,14 @@ def _enable_physical_keyboard(page: Page) -> dict:
     return {**toggle, "impl": impl, "keyboard": last, "physical": hidden}
 
 
+# Compatibility alias: older harness callers (notably the quickstart input path)
+# call _open_keyboard.  The canonical implementation is the distinct
+# enable/hide/focus operation above; keeping this alias prevents a NameError in
+# send_command/type_commands without changing the focused harness, which calls
+# _show_on_screen_keyboard directly.
+_open_keyboard = _enable_physical_keyboard
+
+
 def _click_key(page: Page, label: str, expected_text: str | None = None) -> dict:
     """Click one visible on-screen key with real mouse mousedown/up/click.
 

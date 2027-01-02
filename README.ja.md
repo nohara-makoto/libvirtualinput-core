@@ -18,9 +18,14 @@
 - **Steam/ゲーミング実験層**: 実験用途のみ。Steam/Proton/Sunshine の完全互換は
   宣言しません。
 - **状態**: Core v0.1.0 は公開済み（リポジトリ public、v0.1.0 Release に
-  prebuilt tarball と notices）。OCI パッケージの公開は匿名確認前で
-  未公開/private。空authfileの匿名pullでレジストリマニフェスト/config/38
-  diffIDsを検証するまで公開しません。
+  prebuilt tarball と notices）。AIO デモ OCI パッケージも公開済みで、
+  空authfileの匿名pullを確認済み。旧 public digest `d93b4c94...`（38 layers）
+  に加え、管理Web修正 v2（tag `webfix-8297956028`, manifest
+  `31c65978...`, 40 layers）と v3 ライセンスnotice 層（tag
+  `webfix-8297956028-r1`, manifest `9e02e026...`, 40 layers）を同一公開
+  パッケージの新tagとして公開。v3 の isolated 1-cycle も PASS（quickstart
+  AV-only/focused）。旧 digest/tag は不変で、新しいパッケージは作成して
+  いない。
 
 ## デモ / canonical entry
 
@@ -30,8 +35,9 @@ AIO デモの canonical 公開入口は本リポジトリの `demos/` ツリー�
 - 標準 AIO（推奨）: `demos/all-in-one/` — クリーンな all-in-one ソース/レシピと
   管理Web修正レシピ（`fix-web/`）。一行起動/ビルド/試験状況は
   `demos/all-in-one/README.md` を参照。固定公開 OCI パッケージは
-  `ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:d93b4c94...` のまま。
-  Web 修正候補はローカル/Dot 確認待ちで、新しい公開パッケージではありません。
+  `ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:d93b4c94...` のまま
+  （旧 base/tag 不変）。Web 修正 v2/v3 は同一パッケージの新tag
+  （`webfix-8297956028` / `webfix-8297956028-r1`）として公開済み。
 - Core: 本リポジトリ — v0.1.0 broker/C ABI/preload/udev/CLI と tarball。
 - 旧 2-container 互換: `demos/two-container/` — 別 main/MWS ソース/レシピを
   互換用に保持。README を参照。
@@ -185,8 +191,9 @@ Sunshine/Moonlight はアプリケーション/プレビュー統合で、Core �
 | D. Steam/ゲーミング実験 | 実験用途のみの条件付き GO。正式互換の宣言なし、P13c L4/Moonlight 実通信 BLOCKED、P14 LED 未検証 |
 
 Core v0.1.0 は公開済み。B/C/D は条件付き/プレビューのままで、公開を遅らせません。
-OCI パッケージの公開は匿名確認前で未公開/private。空authfileの匿名pullで
-レジストリマニフェスト/config/38 diffIDsを検証するまで公開しません。
+AIO デモ OCI は公開済み/匿名pull確認済み。旧 d93b4c94...（38 layers）に加え、
+v2/v3 の新tag（manifest `31c65978...` / `9e02e026...`, 40 layers）を同一
+パッケージに公開。旧 digest/tag は不変で、新しいパッケージはありません。
 
 ## 既知の制限
 

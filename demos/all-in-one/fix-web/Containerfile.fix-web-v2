@@ -1,9 +1,18 @@
 # syntax=docker/dockerfile:1
-# AIO management-web fix candidate v2: fixed base + minimal 2-layer web asset addition.
-# Layer 1: complete upstream-standard web dist + metadata/manifest.
+# AIO management-web fix candidate v2/v3: fixed base + minimal web asset addition.
+# Layer 1: complete upstream-standard web dist + metadata/manifest (+ v3 license audit/notice).
 # Layer 2: verify manifest, normalize modes, non-empty preflight.
 # Not a rebuild of the Sunshine binary/libvirtualinput; old public digest/tag untouched.
-FROM localhost/libvirtualinput-aio:fixed-8293814597 AS base
+#
+# Default BASE_IMAGE is the existing public complete OCI digest for the old
+# public AIO (d93b4c94...).  The fixed local base config ID used for the
+# published v2 candidate is a0ac7d49c3023fa498b26a0f4917072ea1fc124a14f63f07a03e50ae547da37d
+# (same image; manifest digest vs config ID).  For exact local reproduction,
+# pass --build-arg BASE_IMAGE=localhost/libvirtualinput-aio:fixed-8293814597
+# and verify the resulting config ID separately; the default public-digest
+# build is the third-party reproducible path.
+ARG BASE_IMAGE=ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:d93b4c945e0bc8557ff286699393f54fa2538d3d59b921dfdc83ba174cd96790
+FROM ${BASE_IMAGE} AS base
 USER root
 COPY web/ /opt/sunshine-patched/assets/web/
 RUN cd /opt/sunshine-patched/assets/web \
