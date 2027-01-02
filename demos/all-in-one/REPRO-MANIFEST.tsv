@@ -22,6 +22,7 @@ doc	B4-LAYER-DIFFIDS.txt	docs/B4-LAYER-DIFFIDS.txt	2a1d63927ffd6c099fe04330fdf24
 doc	B4-SOURCE-LEDGER.txt	docs/B4-SOURCE-LEDGER.txt	15680c8588bbf78e10e05a9a0fd3e55acfd704d27497156f291dc521634e9a81	52077	pinned Debian snapshot source ledger/URIs/SHA-256
 doc	B4-SOURCE-SUMMARY.md	docs/B4-SOURCE-SUMMARY.md	601c24979d868efdee51a0e01da0e3aaaee13e9bfad2f449c818c2ae1c03da08	12127	B4 source ledger summary/15-package mapping
 doc	FILE-LICENSES.md	docs/FILE-LICENSES.md	dc3ce1951048f46db9d1830891943de6a07fa6b2a34dd046039656f327df7ea3	3035	file-license/notice map and image copyright paths
+doc	REPOSITORY-MIGRATION-LEDGER.md	docs/REPOSITORY-MIGRATION-LEDGER.md	1943c8a9e827646f7009ebabc96fc4169abe6e19319b87a0464c93490fd5e7ee	5921	clean AIO source/doc/test file; current bcf41ab
 doc	SFTP-IMPORT.md	docs/SFTP-IMPORT.md	e78c69b5cbed92afaeb0f655e4ec4ef7cabca3ed0fc9b9e8415aa9ede6ce1f11	4927	optional SSH/SFTP and /data/incoming import workflow
 doc	SOURCE-PROVENANCE.md	docs/SOURCE-PROVENANCE.md	b66781a62e11da5b18f7c984d42e2e996a71846ec95f4004c28b16be2c976386	2786	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
 doc	aio-package-delta.txt	docs/aio-package-delta.txt	089779716ee1097f97d5198cbb99f996092f44b8700f534086e317df1c47e6b9	7278	30-package binary delta/versions/SHA-256/snapshot URIs
