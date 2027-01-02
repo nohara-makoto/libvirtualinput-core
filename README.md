@@ -68,6 +68,14 @@ the earlier "removed" wording was corrected.  P13b (Sunshine) is a separate PR
 awaiting P13a merge/API commits.  See
 `docs/p13a-upstream-pr-status.md`; no merge claim is made.
 
+## Native Moonlight (optional profile)
+
+An optional additional-publish profile for native Moonlight reception
+(ports, loopback/individual PIN pairing, LAN scope, and honest validation
+status) is documented in `docs/native-moonlight.md`.  The default remains a
+single 8080 web service; actual native stream/keyboard/mouse/FF are not
+measured here without a native client/physical input.
+
 ## Demos / canonical entry
 
 The canonical public entry point for the AIO demos is this repository's

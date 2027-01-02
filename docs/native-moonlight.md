@@ -1,0 +1,65 @@
+# Optional native Moonlight profile (AIO)
+
+The default AIO stays a single 8080 web service.  This document describes an
+optional additional publish profile for native Moonlight, intended for
+technically verifying the P13 Switch rumble fix by feeling a native stream.
+It is not a claim that native reception, FF, or physical gamepad behavior is
+measured.
+
+## Port profile (check the official port table for the actual image pin)
+
+- Internal Sunshine port: `47989` (unchanged).
+- Host TCP (same-port options): `47984`, `47989`, `48010`.
+- Host UDP: `47998`-`48000`.
+- Admin/PIN TCP: `47990` (mic `48002` is usually unnecessary).
+- The image metadata inspected for the fixed AIO image declares `8080/tcp`
+  only; the entrypoint defaults `PORT=47989` and
+  `LVI_CSRF_WEB_PORT=47990`.  Additional publishes require the Sunshine/admin
+  processes to listen on those ports; verify at runtime.  Publishing the same
+  container port on multiple host ports (e.g. 47989, 47984, 48010) is the
+  intended same-port option.
+
+## Bind / pairing / access
+
+- Loopback bind is the default; from this host's Moonlight, add the manual IP
+  and use a separate client's individual PIN pairing.  Do not confuse this
+  with MWS auto-pairing.
+- Sunshine admin remains on localhost.  This profile does not assume multiple
+  simultaneous clients or recording.
+- For a different PC, use an explicit LAN private scope with appropriate
+  authentication/access restrictions.  Do not use demo/demo LAN-unrestricted,
+  WAN exposure, or UPnP.  A real LAN test is separate.
+- Do not touch the existing 18095 owner AIO/data, LFM3, old GPU, or in-use
+  ports.  Use a separate container name/disposable volume and check ports
+  first.  A new image build is not required.
+
+## Reproducible commands (placeholders; adjust image/volume/ports)
+
+```sh
+# Check the target ports are free first, then use a separate name/volume.
+podman run -d --name lvi-native-check \
+  -p 127.0.0.1:47989:47989/tcp -p 127.0.0.1:47984:47989/tcp \
+  -p 127.0.0.1:48010:47989/tcp \
+  -p 127.0.0.1:47990:47990/tcp \
+  -p 127.0.0.1:47998-48000:47998-48000/udp \
+  -v lvi-native-check:/data \
+  <AIO_IMAGE_REF>
+```
+
+Then check the listeners (host and, if needed, inside the container) and the
+Sunshine/admin endpoints before attempting pairing.  Use a separate Moonlight
+client with its own PIN; do not use the MWS auto-pair flow.  A real native
+stream, keyboard/mouse/pad, and FF require a native client and physical
+input/rumble hardware.
+
+## Validation status (honest)
+
+- Config-level review: done (entrypoint defaults, image exposed port, profile
+  ports).
+- Runtime listener/bind/pair and actual native stream/keyboard/mouse/pad/FF:
+  not performed in this iteration (UNC) in an environment without a native
+  Moonlight client and physical gamepad/rumble.  Port checking or MWS alone
+  is not native PASS.  The owner's real-device experience may be a separate
+  proposal.
+- No new image build; no changes to the owner trial/container/data/LFM3/old
+  GPU/in-use ports; no deletions.

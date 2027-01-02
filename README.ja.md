@@ -47,6 +47,14 @@ LizardByte/libvirtualhid の PR #270 は **OPEN かつ未マージ**です
 コミット待ちの別PRです。詳細は `docs/p13a-upstream-pr-status.md` を参照。
 マージ主張はしません。
 
+## ネイティブ Moonlight（任意プロファイル）
+
+AIO の追加 publish でネイティブ Moonlight 受信を行う任意プロファイル
+（ポート、loopback/個別 PIN pairing、LAN スコープ、検証状況の正直な記載）は
+`docs/native-moonlight.md` にあります。既定は単一 8080 Web のままで、
+ネイティブ client/物理入力なしの状態では実際の stream/keyboard/mouse/FF は
+未測定です。
+
 ## デモ / canonical entry
 
 AIO デモの canonical 公開入口は本リポジトリの `demos/` ツリーです。Core v0.1.0
