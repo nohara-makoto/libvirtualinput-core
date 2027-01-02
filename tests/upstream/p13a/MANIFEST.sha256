@@ -1,0 +1,7 @@
+# P13a current-HEAD extended patch/harness manifest (review 8300979727)
+# Sources: LizardByte/libvirtualhid @ 1c82d77124cdb304c693557c1f3d56455ccd203f
+# Patch: libvirtualhid-p13a-extended.patch (2 product files + upstream test + CMake registration)
+# Repro: apply the extended patch to a pristine 1c82d771 worktree, build
+#   test_libvirtualhid with BUILD_TESTS=ON, run ctest and the SwitchRumble filter.
+# License: product MIT; test harness MPL-2.0 (see UPSTREAM_SUBMISSION.md).
+sha256  file

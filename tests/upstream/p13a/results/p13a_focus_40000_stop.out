@@ -1,0 +1,6 @@
+index_for_40000=0 found=0
+note: raw frame grid has no exact 40000 index; using direct legacy_convert for 40000/0, 0/40000, stop
+stop 0/0 raw=10000000004000000040 -> L(0,0) R(0,0) motors(L=0,R=0)
+direct convert L(40000,0) R(0,40000) -> motors(L=40000,R=40000)
+direct convert stop -> motors(L=0,R=0)
+p13a focused 40000/stop test ok

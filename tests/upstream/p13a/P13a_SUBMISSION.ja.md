@@ -1,0 +1,61 @@
+# P13a 提出用ドラフト（日本語） — review 8297956028
+
+`LizardByte/libvirtualhid` 向けの短い提出用ドラフト（P13a）。この単位では
+外部上流投稿なし。CLA は本人の署名のみ、エージェントは署名しない。AI 利用は
+正確に開示する。
+
+## 提案
+
+Switch の振動をアクチュエータ別に復号する API と legacy 変換を libvirtualhid に
+追加する。既存 GamepadOutput ABI と既定挙動は維持する。
+
+- ファイル: `src/core/report.cpp`,
+  `src/include/libvirtualhid/report.hpp`。
+- API: `decode_switch_rumble_components`（左/右の低・高）と
+  `legacy_convert`（既存 2 モータ経路）。
+- 既定 ABI/挙動は変更せず、opt-in API のみ。
+
+## base / 状態
+
+- 旧固定 base: `53e1a949fc0784af716b782ddfa6c647cafd1f05`。
+- 現行 default HEAD: `1c82d77124cdb304c693557c1f3d56455ccd203f`。
+- 旧 pin の focused 証拠: ctest 166/166（original/patched）、ABI 一致、新 API
+  試験 ok、既存 API 比較 ok、ASan/UBSan 清。
+- 現行 HEAD への適用: パッチは `1c82d771...` にきれいに適用できる（対象は
+  2 ファイルのみ）。`tests/upstream/p13a/run_current_head.sh` は固定 runner を
+  この SHA に適応したもの。
+- 現行 HEAD の focused 実行: original ctest 199/199。patched build/ABI/new API/
+  existing API/ASan の結果は `docs/P13-current-head-8299183646.md` に記録
+  （この単位。実行ログを確認した後の PASS/BLOCKED をそこに明記し、ここで
+  既定はしない）。
+
+## 公開文脈 / 直接 2 コマンド実証
+
+- 管理Web修正はこの上流パッチと独立。現行公開 v3 パッケージ:
+  `ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:bd7c67d9a0b2b7dfbd45163082c27da771667ddef49a137adeb3345a778cb173`
+  （tag `webfix-8297956028-r1`; local build manifest `9e02e026...` は OCI
+  archive/index 別名）。canonical 公開 core:
+  `nohara-makoto/libvirtualinput-core` main
+  `3863bbe1f296efd8f974b1f60945b6c8070cabfd`。
+- 直接の仮想デバイス実証（公開 core ビルド、2 コマンド）:
+  1. `target/debug/vinputd --socket "$VINPUT_SOCKET" &`
+  2. `target/debug/vinputctl demo` →
+     `created device 1 at /dev/input/event1000` / `destroyed device 1`。
+  これは仮想デバイスの作成/破棄の直接実証であり、P13 振動の測定では
+  ない。上流の focused 試験の代替ではない。
+- 既知の制約: opt-in API のみ、既定 ABI/挙動不変、広範な書き換えなし、CLA は
+  本人署名のみ、AI 利用は開示、この単位では外部上流投稿なし、GPU 再試験なし。
+
+## ライセンス / 手続き
+
+- libvirtualhid: MIT コア + SAL 境界、試験ハーネス MPL-2.0。
+- 現行 HEAD で fork/branch、最小パッチ再適用、focused 試験、既定挙動維持、
+  広範な書き換えなし。CLA は本人署名のみ。
+- この単位では外部上流投稿なし。
+
+- root の plain `ls` と LD_PRELOAD（`vinputctl demo` とは別）: plain の
+  `/bin/ls -ld /dev/input /dev/uinput` は ENOENT（カーネル入力デバイスなし）。
+  preload 付きは
+  `VINPUT_MODE=virtual LD_PRELOAD=/opt/libvirtualinput/current/lib/libvinput-preload.so /bin/ls -ld /dev/input /dev/uinput`
+  で仮想ノードが見える。これは直接 2 コマンドの説明であり、`vinputctl demo` の
+  実行ではない。

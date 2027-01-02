@@ -1,0 +1,10 @@
+# P13b current-HEAD adapted patch/harness manifest (review 8300979727)
+# Sources: SunshineStream/Sunshine @ ae1f07048efcce70a7a5cc4d50ba274eb185f621;
+# libvirtualhid stock pin 499147a1a9ae5bdc5264a088e3dd7fa3f1c0d6c2 (+P13a patch);
+# P13a standalone HEAD 1c82d77124cdb304c693557c1f3d56455ccd203f (distinct).
+# Patch: sunshine-p13b-switch-rumble-current.patch (4 files/342 insertions; fixed
+#   gamepad->requested_profile compile scope).
+# Repro: CPM local source override -DCPM_libvirtualhid_SOURCE=<stock+p13a checkout>;
+#   build test_sunshine; run *SwitchRumble* and *VirtualHid* filters.
+# License: Sunshine GPL-3.0 derivative; P13a MIT/SAL; harness MPL-2.0.
+sha256  file
