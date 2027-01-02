@@ -11,13 +11,16 @@
 - **Core v0.1.0**: 公開 Core リリース（ブローカー、C ABI、preload/udev shim、
   CLI、amd64/i386、公開 `public-core` tarball。wayland はローカルビルド可）。
 - **Xorg デスクトップ**: 参照/評価限定（製品保証なし）。
-- **Wayland/Labwc デスクトップ**: RC3/プレビュー。人間の Moonlight 実機受入完了まで
-  安定版として宣言しません。Core の wayland variant と OCI デスクトップイメージの
-  成熟度は別です。
+- **Wayland/Labwc デスクトップ**: RC3/プレビュー/実験。ネイティブ Moonlight
+  受信は本ドキュメントでは未測定で、安定版に昇格しません。Core の wayland
+  variant と OCI デスクトップイメージの成熟度は別で、AIO browser の実受入と
+  混同しません。
 - **Steam/ゲーミング実験層**: 実験用途のみ。Steam/Proton/Sunshine の完全互換は
   宣言しません。
 - **状態**: Core v0.1.0 は公開済み（リポジトリ public、v0.1.0 Release に
-  prebuilt tarball と notices）。OCI レジストリ push は対象外。
+  prebuilt tarball と notices）。OCI パッケージの公開は匿名確認前で
+  未公開/private。空authfileの匿名pullでレジストリマニフェスト/config/38
+  diffIDsを検証するまで公開しません。
 
 ## できること / できないこと
 
@@ -54,8 +57,8 @@ Core は Sunshine、Moonlight、Labwc、特定の GPU、特定デスクトップ
 
 **実験 / プレビュー**
 
-- Wayland/Labwc デスクトップ RC3（プレビュー、安定版宣言前に人間の Moonlight
-  受入が必要）。
+- Wayland/Labwc デスクトップ RC3（プレビュー/実験、ネイティブ Moonlight
+  受信は未測定、安定版に昇格しません）。
 - パッチ版 Sunshine/Switch Pro 振動オプション（P13a/P13b）、P13c 試験専用プローブ、
   P14 DualSense/DualShock4 プロファイル（LED 未検証）、hidraw/hidapi 統合、
   Steam/ゲーミング実験層。
@@ -164,11 +167,12 @@ Sunshine/Moonlight はアプリケーション/プレビュー統合で、Core �
 | --- | --- |
 | A. Core v0.1.0 | **GO**（製品/tarball）、公開 Core リリース |
 | B. Xorg Desktop Reference | 条件付き GO（参照/評価限定）。製品宣言には最終 `p5_xorg` 再実行 |
-| C. Wayland/Labwc Desktop RC3 | RC3/プレビューとして条件付き GO。人間の Moonlight 受入待ち、安定版ではない |
+| C. Wayland/Labwc Desktop RC3 | RC3/プレビュー/実験として条件付き GO。ネイティブ Moonlight 受信は未測定、安定版ではない |
 | D. Steam/ゲーミング実験 | 実験用途のみの条件付き GO。正式互換の宣言なし、P13c L4/Moonlight 実通信 BLOCKED、P14 LED 未検証 |
 
 Core v0.1.0 は公開済み。B/C/D は条件付き/プレビューのままで、公開を遅らせません。
-OCI レジストリ push は対象外。
+OCI パッケージの公開は匿名確認前で未公開/private。空authfileの匿名pullで
+レジストリマニフェスト/config/38 diffIDsを検証するまで公開しません。
 
 ## 既知の制限
 

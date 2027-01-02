@@ -14,14 +14,17 @@ environment or streaming protocol.
   shims, CLI, amd64/i386, prebuilt `public-core` tarball on the GitHub Release;
   a wayland-bridge variant can be built locally with `make_dist.sh`).
 - **Xorg desktop**: reference/evaluation only (not a product guarantee).
-- **Wayland/Labwc desktop**: RC3/preview; human Moonlight acceptance required
-  before stable promotion. The Core wayland variant is separate from the OCI
-  desktop image maturity.
+- **Wayland/Labwc desktop**: RC3/preview/experimental. Native Moonlight
+  reception is not measured in this document; the desktop is not promoted to
+  stable. The Core wayland variant is separate from the OCI desktop image
+  maturity, and this is not the AIO browser real acceptance.
 - **Steam/gaming experimental layer**: experimental only; no formal
   Steam/Proton/Sunshine compatibility claim.
 - **Status**: Core v0.1.0 is publicly released (repository is public; the
   v0.1.0 GitHub Release provides the prebuilt tarball and notices).
-  OCI registry push is out of scope.
+  OCI package publication is not anonymous-verified; it remains
+  unpublished/private until an empty-authfile anonymous pull verifies the
+  registry manifest/config/38 diffIDs.
 
 ## What it is / is not
 
@@ -59,8 +62,8 @@ desktop and Steam/gaming layer are separately matured/preview/experimental.
 
 **Experimental / preview**
 
-- Wayland/Labwc desktop RC3 (preview; human Moonlight acceptance required
-  before stable promotion).
+- Wayland/Labwc desktop RC3 (preview/experimental; native Moonlight reception
+  not measured here; not promoted to stable).
 - Patched Sunshine/Switch Pro rumble options (P13a/P13b), P13c test-only probe,
   P14 DualSense/DualShock4 profiles (LED output unverified), hidraw/hidapi
   integration, and Steam/gaming experimental layers.
@@ -176,7 +179,8 @@ Pair with the normal Sunshine Web UI PIN; do not rely on an automated `-0` PIN
 stdin path. The independent FFmpeg NVENC 6h30m24s durability is **not** a
 Sunshine/Moonlight real-delivery test. See `docs/sunshine-light.md`,
 `docs/moonlight-light.md` (13 manual items,
-all MANUAL TEST REQUIRED until human results are recorded).
+all MANUAL TEST REQUIRED; native Moonlight reception is not measured in this
+document.
 
 ## Maturity / A-D summary
 
@@ -184,11 +188,13 @@ all MANUAL TEST REQUIRED until human results are recorded).
 | --- | --- |
 | A. Core v0.1.0 | **GO** (product/tarball); public Core release |
 | B. Xorg Desktop Reference | Conditional GO (reference/evaluation only); product declaration needs final `p5_xorg` rerun |
-| C. Wayland/Labwc Desktop RC3 | Conditional GO as RC3/preview; human Moonlight acceptance pending; not stable |
+| C. Wayland/Labwc Desktop RC3 | Conditional GO as RC3/preview/experimental; native Moonlight reception not measured; not stable |
 | D. Steam/Gaming Experimental | Conditional GO (experimental only); no formal Steam/Proton/Sunshine compatibility; P13c L4/Moonlight real comms BLOCKED, P14 LED unverified |
 
 Core v0.1.0 is publicly released; B/C/D remain conditional or preview and do
-not delay it. OCI registry push is out of scope.
+not delay it. OCI package publication is not anonymous-verified and remains
+unpublished/private until an empty-authfile anonymous pull verifies the
+registry manifest/config/38 diffIDs.
 
 ## Known constraints / limitations
 

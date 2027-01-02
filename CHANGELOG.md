@@ -17,20 +17,20 @@
   frame count/throughput/FD not logged/sampled), provenance 88/88, readiness
   37/0/0/0, SHA256SUMS 64 entries at the last recorded run.
 - Maturity: A Core GO (public/tarball); B Xorg reference/evaluation only
-  (final `p5_xorg` rerun for product declaration); C Wayland/Labwc RC3 preview
-  (human Moonlight acceptance pending, not stable); D Steam/gaming experimental
-  only (no formal Steam/Proton/Sunshine compatibility; P13c L4/Moonlight real
-  comms BLOCKED/-0, P14 LED unverified). Core publication is not deliberately
+  (final `p5_xorg` rerun for product declaration); C Wayland/Labwc RC3
+  preview/experimental (native Moonlight reception not measured in this
+  document, not stable); D Steam/gaming experimental only (no formal
+  Steam/Proton/Sunshine compatibility; P13c L4/Moonlight real comms
+  BLOCKED/-0, P14 LED unverified). Core publication is not deliberately
   delayed by B/C/D.
-- Public release scope: the current tree has been sanitized of developer absolute
-  paths/internal IPs/usernames/container names. Full Git history and all 61
-  Actions artifacts still contain internal environment information
-  (`<developer-home-path>`, etc.). Visibility/Draft publication is BLOCKED until the
-  developer completes a clean public history/artifact cleanup (or explicitly
-  approves a clean public mirror/history plan), re-audits all refs/artifacts/logs/
-  Issues/PRs/Releases/Wiki/Projects, and gives final confirmation. No history
-  rewrite/force push, Visibility change, Draft publication, or OCI push was
-  performed. See `docs/public-release-audit.md`.
+- Public release scope: this public core is a curated, history-less snapshot;
+  the private master is not copied wholesale. Public main
+  `3fa60f38ea6fcf94dae4358547eb1fc0b719e52e`; v0.1.0 tag
+  `707b364ea9eca147a0155507ab142d0a6fc0e4ac` unchanged.  OCI package
+  publication is not anonymous-verified and remains unpublished/private until
+  an empty-authfile anonymous pull verifies the registry manifest/config/38
+  diffIDs.  See `docs/public-release-audit.md` and
+  `docs/PUBLIC-CORE-SYNC-8297500253.md`.
 - Known/manual items: Moonlight real stream/input/audio/FF/motion/reconnect/
   restart/high modes are MANUAL TEST REQUIRED; P13c L4/real communication and
   P14 LED output are BLOCKED/unverified; the independent FFmpeg durability is not
@@ -41,17 +41,19 @@
   environments/C ABI/unprivileged OCI/Sunshine/Moonlight/known limitations/
   roadmap/branch strategy.
 
-## [Unreleased]
+## [Unreleased] / current public sync
 
-### 公開候補の準備 (public-candidate preparation)
-- Core v0.1.0 候補 (`541dbc4`) の標準 dist は build-verified だが、内部環境の
-  evidence/audit ドキュメント、生成物、開発者ホーム/非 strip バイナリの
-  ビルドパスを含むため public-safe ではない。ローカルで public-safe 変種を
-  構築/検証: 内部 evidence ドキュメントと `__pycache__` を除外、開発者ホーム
-  参照をプレースホルダに置換、executables を中立パスで再ビルド + 全 ELF
-  strip、MANIFEST 再生成。p6 `install_dist` 11/11 / `readme_quickstart` 6/6、
-  MANIFEST OK、内部トークン/秘密スキャン 0。公開配布は history/artifact
-  cleanup + 再監査ゲートまで BLOCKED（この変種はローカル準備用）。
+### 現在の公開状態 (current public status)
+- Public core main `3fa60f38ea6fcf94dae4358547eb1fc0b719e52e`; v0.1.0 tag
+  `707b364ea9eca147a0155507ab142d0a6fc0e4ac` unchanged.  Private master
+  `fcf48e7907f276bd843f19fdcf9a694fae800a23` is the curated source; the
+  public repo does not copy its private history wholesale.  The private-master
+  vs public-main diff is mostly private test results/docs/tools; curated
+  doc-only updates are in `docs/PUBLIC-CORE-SYNC-8297500253.md`.
+- OCI package publication is not anonymous-verified and remains
+  unpublished/private until an empty-authfile anonymous pull verifies the
+  registry manifest/config/38 diffIDs.  Public source URL:
+  https://github.com/nohara-makoto/libvirtualinput-core
 - glibc 最小値を `docs/distribution.md` に記載: 最大 GLIBC は
   libvirtualinput 2.14 / libvinput-udev 2.34 / libvinput-preload 2.38
   (build baseline 2.41)。
