@@ -22,7 +22,8 @@
   空authfileの匿名pullを確認済み。旧 public digest `d93b4c94...`（38 layers）
   に加え、管理Web修正 v2（tag `webfix-8297956028`, manifest
   `31c65978...`, 40 layers）と v3 ライセンスnotice 層（tag
-  `webfix-8297956028-r1`, manifest `9e02e026...`, 40 layers）を同一公開
+  `webfix-8297956028-r1`, public working digest `bd7c67d9...`
+  （local build manifest `9e02e026...` は OCI archive/index の別名）、40 layers）を同一公開
   パッケージの新tagとして公開。v3 の isolated 1-cycle も PASS（quickstart
   AV-only/focused）。旧 digest/tag は不変で、新しいパッケージは作成して
   いない。
@@ -192,7 +193,8 @@ Sunshine/Moonlight はアプリケーション/プレビュー統合で、Core �
 
 Core v0.1.0 は公開済み。B/C/D は条件付き/プレビューのままで、公開を遅らせません。
 AIO デモ OCI は公開済み/匿名pull確認済み。旧 d93b4c94...（38 layers）に加え、
-v2/v3 の新tag（manifest `31c65978...` / `9e02e026...`, 40 layers）を同一
+v2/v3 の新tag（public working manifest `31c65978...` / `bd7c67d9...`,
+  40 layers。local build manifest 9e02e026 は v3 の OCI archive/index 別名）を同一
 パッケージに公開。旧 digest/tag は不変で、新しいパッケージはありません。
 
 ## 既知の制限

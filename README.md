@@ -45,7 +45,8 @@ surface above and the prebuilt tarball.
   `ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:d93b4c94...`
   (old base/tag unchanged).  The management-web fixes are new tags on that
   same package: v2 `webfix-8297956028` (manifest `31c65978...`) and v3
-  `webfix-8297956028-r1` (manifest `9e02e026...`); both 40 layers, with
+  `webfix-8297956028-r1` (public working digest `bd7c67d9...`; local build
+  manifest `9e02e026...` is the OCI archive/index alias); both 40 layers, with
   isolated quickstart AV-only/focused PASS.  No new package.
 - Core: this repository — v0.1.0 broker/C ABI/preload/udev/CLI and tarball.
 - Old 2-container compatibility: `demos/two-container/` — the separate main/MWS
@@ -223,8 +224,9 @@ not delay it.  The separate AIO demo OCI package
 is public (anonymous pull ATTESTED; old image ID `a0ac7d49...`, amd64/linux,
 38 layers, equal config/labels/ordered diffIDs to the fixed image).  New tags
 on the same package: `webfix-8297956028` (v2, manifest `31c65978...`,
-image ID `b7d19542...`, 40 layers) and `webfix-8297956028-r1` (v3, manifest
-`9e02e026...`, image ID `392c4407...`, 40 layers); both were verified with
+image ID `b7d19542...`, 40 layers) and `webfix-8297956028-r1` (v3, public working digest
+`bd7c67d9...`, local build manifest `9e02e026...` (OCI archive/index),
+image ID `392c4407...`, 40 layers); both were verified with
 isolated quickstart AV-only/focused PASS.  This Core repository is distributed
 via the v0.1.0 GitHub Release tarballs and makes no separate OCI package claim.
 

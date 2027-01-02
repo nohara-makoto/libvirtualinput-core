@@ -24,7 +24,10 @@ replace the old public digest/tag.
   B/C completion; old public digest/tag unchanged; no new package.
 - v3 (license audit/notice layer): image ID
   `392c440768e3b740dda0650f63523ff956e8806ca767905a33e70a4f4c1c7bfd`,
-  manifest digest `sha256:9e02e0262471dd4544c894190a669a4efa3a71295ee7f74c3513b5147d19cf0c`,
+  public working manifest digest
+  `sha256:bd7c67d9a0b2b7dfbd45163082c27da771667ddef49a137adeb3345a778cb173`;
+  local build manifest digest `sha256:9e02e0262471dd4544c894190a669a4efa3a71295ee7f74c3513b5147d19cf0c`
+  (OCI archive/index alias),
   40 layers, web 79 files.  Built with the default public-digest BASE_IMAGE;
   `podman diff`/layer comparison shows the base 38 layers unchanged and only
   the web/manifest layers changed vs v2 (the audit/notice files).  The v2 tag
@@ -66,7 +69,8 @@ replace the old public digest/tag.
   `_open_keyboard` NameError is fixed in the canonical harness; the strict
   evidence remains the focused harness.
 - Publication: v2 is published under the new tag on the existing public OCI
-  package; v3 is published under a new tag after verification.  The old public
+  package; v3 is published under the new tag `webfix-8297956028-r1`
+  (public working digest `bd7c67d9...`).  The old public
   digest/tag `d93b4c94...` is unchanged.  No new package; no GPU/OCI full
   rebuild.  The candidate is a minimal web-asset layer build per the review's
   explicit instruction, not a binary/libvirtualinput rebuild.

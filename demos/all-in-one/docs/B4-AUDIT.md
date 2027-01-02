@@ -107,6 +107,8 @@ https://github.com/nohara-makoto/libvirtualinput-core/tree/main/demos/all-in-one
 
 This repository remains the clean AIO source/compatibility tree.  The public
 core `demos/all-in-one` includes this clean tree plus the management-web fix
-recipe (`fix-web/`; candidate local/pending Dot confirmation, not a new public
-package).  The Core v0.1.0 product/distribution remains this repository's
+recipe (`fix-web/`; v2/v3 are new tags on the existing public package — v2
+working digest `31c65978...`, v3 working digest `bd7c67d9...`; local build
+manifest `9e02e026...` is the v3 OCI archive/index alias).  The old
+`d93b4c94...` base/compatibility is retained as history/repro input.  The Core v0.1.0 product/distribution remains this repository's
 parent core release.
