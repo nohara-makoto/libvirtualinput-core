@@ -27,13 +27,15 @@ Moonlight low/high slots before deduplication.
   (4 intended files, 342 insertions); P13a applies cleanly to
   `1c82d771...` (2 files).  `tests/upstream/p13b/apply_check_current_head.sh`
   performs this apply-check and verifies the changed file sets.
-- Current-HEAD focused build: **not claimed / blocked by the old build
-  workflow**.  Current Sunshine fetches libvirtualhid through CPM
-  (`cmake/compile_definitions/common.cmake`) and no longer has the
-  `third-party/libvirtualhid` git submodule used by the old `run.sh`; the old
-  pinned full-build script is therefore obsolete.  The adapted patch is prepared
-  for review; a full focused build would need a new CPM pin/P13a integration
-  step.  No full-build result is claimed.
+- Stock-pin current-HEAD verification (libvirtualhid
+  `499147a1a9ae5bdc5264a088e3dd7fa3f1c0d6c2`, the pin in Sunshine
+  `package-lock.cmake` L70-81): baseline with P13a plus the P13b config/test
+  hunks and the dispatch wiring reverted gives a real behavioral RED —
+  SwitchRumble 6/10 pass / 4 integration failures, VirtualHid 54/58 pass /
+  the same 4 failures (not a compile/API error).  With the full P13b patch:
+  SwitchRumble 10/10 and VirtualHid 58/58.  The old pinned build workflow is
+  obsolete; no broader full-build claim is made.  P13b depends on the unmerged
+  P13a API and is not independently buildable without it.
 - Old-pin focused evidence remains: SwitchRumble 6/4 → 10/10, VirtualHid 58/58
   at the old SHAs.
 
@@ -44,7 +46,7 @@ Moonlight low/high slots before deduplication.
   (`ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:bd7c67d9a0b2b7dfbd45163082c27da771667ddef49a137adeb3345a778cb173`,
   tag `webfix-8297956028-r1`; local build manifest `9e02e026...` is the OCI
   archive/index alias); canonical public core main
-  `3863bbe1f296efd8f974b1f60945b6c8070cabfd`.  The fix candidate is a new
+  `deaa3a0eec07a32747ae71f1e768218d941ae1e0`.  The fix candidate is a new
   tag on the existing public package, not a new public package.
 - Direct virtual-device proof (public core build, two commands):
   1. `target/debug/vinputd --socket "$VINPUT_SOCKET" &`

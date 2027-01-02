@@ -27,13 +27,15 @@ evdev FF_RUMBLE を libvirtualhid のアクチュエータ別復号経由で既�
   （対象 4 ファイル、342 挿入）。P13a は `1c82d771...` にきれいに適用できる
   （2 ファイル）。`tests/upstream/p13b/apply_check_current_head.sh` がこの
   apply-check と変更ファイル集合を検証する。
-- 現行 HEAD の focused ビルド: **未主張 / 旧ビルドワークフローにより阻害**。
-  現行 Sunshine は libvirtualhid を CPM で取得し
-  （`cmake/compile_definitions/common.cmake`）、旧 `run.sh` が使う
-  `third-party/libvirtualhid` git submodule をもたない。そのため旧 pin の
-  フルビルド script は obsolete。適応パッチはレビュー用に準備済みで、フル
-  focused ビルドには新しい CPM pin/P13a 統合手順が必要。フルビルド結果は
-  主張しない。
+- stock pin（現行 HEAD の検証）: libvirtualhid
+  `499147a1a9ae5bdc5264a088e3dd7fa3f1c0d6c2`（Sunshine
+  `package-lock.cmake` L70-81 の pin）。P13a と P13b の config/test hunk を
+  適用し dispatch 配線だけ戻した baseline は、実際の挙動 RED となる:
+  SwitchRumble 6/10 成功 / 4 統合テスト失敗、VirtualHid 54/58 成功 / 同じ
+  4 失敗（コンパイル/API エラーではない）。フル P13b パッチ適用時は
+  SwitchRumble 10/10、VirtualHid 58/58。旧 pin のフルビルド workflow は
+  obsolete。 focused フィルタ以外の広いフルビルド主張はしない。P13b は
+  未マージの P13a API に依存し、P13a なしでは単独ビルドできない。
 - 旧 pin の focused 証拠は残る: SwitchRumble 6/4 → 10/10、VirtualHid 58/58。
 
 ## 統合 / 手続き
@@ -42,7 +44,7 @@ evdev FF_RUMBLE を libvirtualhid のアクチュエータ別復号経由で既�
   （`ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:bd7c67d9a0b2b7dfbd45163082c27da771667ddef49a137adeb3345a778cb173`、
   tag `webfix-8297956028-r1`; local build manifest `9e02e026...` は OCI
   archive/index 別名）と canonical 公開 core main
-  `3863bbe1f296efd8f974b1f60945b6c8070cabfd` を添える。修正候補は既存公開
+  `deaa3a0eec07a32747ae71f1e768218d941ae1e0` を添える。修正候補は既存公開
   パッケージの新 tag で、新しい公開パッケージではない。
 - 直接の仮想デバイス実証（公開 core ビルド、2 コマンド）:
   1. `target/debug/vinputd --socket "$VINPUT_SOCKET" &`
