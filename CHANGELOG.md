@@ -26,11 +26,15 @@
 - Public release scope: this public core is a curated, history-less snapshot;
   the private master is not copied wholesale. Public main
   `3fa60f38ea6fcf94dae4358547eb1fc0b719e52e`; v0.1.0 tag
-  `707b364ea9eca147a0155507ab142d0a6fc0e4ac` unchanged.  OCI package
-  publication is not anonymous-verified and remains unpublished/private until
-  an empty-authfile anonymous pull verifies the registry manifest/config/38
-  diffIDs.  See `docs/public-release-audit.md` and
-  `docs/PUBLIC-CORE-SYNC-8297500253.md`.
+  `707b364ea9eca147a0155507ab142d0a6fc0e4ac` unchanged.  The separate AIO
+  demo OCI package
+  `ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:d93b4c945e0bc8557ff286699393f54fa2538d3d59b921dfdc83ba174cd96790`
+  is public; an empty-authfile anonymous pull succeeded with image ID
+  `a0ac7d49c3023fa498b26a0f4917072ea1fc124a14f63f07a03e50ae547da37d`,
+  amd64/linux, 38 layers, and equal config/labels/ordered diffIDs to the
+  fixed image.  OCI public TRUE; anonymous pull ATTESTED.  This Core
+  repository is distributed via the v0.1.0 GitHub Release tarballs and makes
+  no separate OCI package claim.  See `docs/public-release-audit.md`.
 - Known/manual items: Moonlight real stream/input/audio/FF/motion/reconnect/
   restart/high modes are MANUAL TEST REQUIRED; P13c L4/real communication and
   P14 LED output are BLOCKED/unverified; the independent FFmpeg durability is not
@@ -45,14 +49,15 @@
 
 ### 現在の公開状態 (current public status)
 - Public core main `3fa60f38ea6fcf94dae4358547eb1fc0b719e52e`; v0.1.0 tag
-  `707b364ea9eca147a0155507ab142d0a6fc0e4ac` unchanged.  Private master
-  `fcf48e7907f276bd843f19fdcf9a694fae800a23` is the curated source; the
-  public repo does not copy its private history wholesale.  The private-master
-  vs public-main diff is mostly private test results/docs/tools; curated
-  doc-only updates are in `docs/PUBLIC-CORE-SYNC-8297500253.md`.
-- OCI package publication is not anonymous-verified and remains
-  unpublished/private until an empty-authfile anonymous pull verifies the
-  registry manifest/config/38 diffIDs.  Public source URL:
+  `707b364ea9eca147a0155507ab142d0a6fc0e4ac` unchanged.  The public repo is
+  a curated snapshot; private history is not copied wholesale.  The sync
+  inventory is retained in the private ledger, not in this public document.
+- The separate AIO demo OCI package
+  `ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:d93b4c945e0bc8557ff286699393f54fa2538d3d59b921dfdc83ba174cd96790`
+  is public (anonymous pull ATTESTED; image ID `a0ac7d49c3023fa498b26a0f4917072ea1fc124a14f63f07a03e50ae547da37d`,
+  amd64/linux, 38 layers, equal config/labels/ordered diffIDs to the fixed
+  image).  This Core repository is distributed via the v0.1.0 GitHub Release
+  tarballs and makes no separate OCI package claim.  Public source URL:
   https://github.com/nohara-makoto/libvirtualinput-core
 - glibc 最小値を `docs/distribution.md` に記載: 最大 GLIBC は
   libvirtualinput 2.14 / libvinput-udev 2.34 / libvinput-preload 2.38

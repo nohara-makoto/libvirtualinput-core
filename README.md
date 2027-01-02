@@ -22,9 +22,14 @@ environment or streaming protocol.
   Steam/Proton/Sunshine compatibility claim.
 - **Status**: Core v0.1.0 is publicly released (repository is public; the
   v0.1.0 GitHub Release provides the prebuilt tarball and notices).
-  OCI package publication is not anonymous-verified; it remains
-  unpublished/private until an empty-authfile anonymous pull verifies the
-  registry manifest/config/38 diffIDs.
+  The separate AIO demo OCI package
+  `ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:d93b4c945e0bc8557ff286699393f54fa2538d3d59b921dfdc83ba174cd96790`
+  is public: an empty-authfile anonymous pull succeeded with image ID
+  `a0ac7d49c3023fa498b26a0f4917072ea1fc124a14f63f07a03e50ae547da37d`,
+  amd64/linux, 38 layers, and equal config/labels/ordered diffIDs to the
+  fixed image.  OCI public TRUE; anonymous pull ATTESTED.  This Core
+  repository is distributed via the v0.1.0 GitHub Release tarballs and makes
+  no separate OCI package claim.
 
 ## What it is / is not
 
@@ -192,9 +197,12 @@ document.
 | D. Steam/Gaming Experimental | Conditional GO (experimental only); no formal Steam/Proton/Sunshine compatibility; P13c L4/Moonlight real comms BLOCKED, P14 LED unverified |
 
 Core v0.1.0 is publicly released; B/C/D remain conditional or preview and do
-not delay it. OCI package publication is not anonymous-verified and remains
-unpublished/private until an empty-authfile anonymous pull verifies the
-registry manifest/config/38 diffIDs.
+not delay it.  The separate AIO demo OCI package
+`ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:d93b4c945e0bc8557ff286699393f54fa2538d3d59b921dfdc83ba174cd96790`
+is public (anonymous pull ATTESTED; image ID `a0ac7d49...`, amd64/linux, 38
+layers, equal config/labels/ordered diffIDs to the fixed image).  This Core
+repository is distributed via the v0.1.0 GitHub Release tarballs and makes
+no separate OCI package claim.
 
 ## Known constraints / limitations
 
