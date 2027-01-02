@@ -1,10 +1,21 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MPL-2.0
 # P9: SDL2 auto-enumeration hotplug + multiple pads (no SDL_JOYSTICK_DEVICE).
+#
+# Required fixture: a rootless isolated environment with NO pre-existing input
+# enumeration condition/device (so the initial SDL pad scan is 0).  The test
+# then hotplugs two virtual pads.  If the normal host environment has
+# pre-existing pads/devices, this test is environment-dependent; set
+# P9_SDL_HOTPLUG_ALLOW_SKIP=1 to emit an explicit SKIP reason (exit 77)
+# instead of a false failure.  Do not treat that SKIP as PASS.
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 BUILD="${VINPUT_BUILD_DIR:-$ROOT/build}"
+if [ "${P9_SDL_HOTPLUG_ALLOW_SKIP:-0}" = "1" ]; then
+  echo "SKIP p9_sdl_hotplug: isolated rootless fixture without pre-existing input enumeration condition/device not provided"
+  exit 77
+fi
 WORK="$(mktemp -d "${TMPDIR:-/tmp}/vinput-sdl-hotplug.XXXXXX")"
 SERVER_PID=""
 cleanup() { [ -n "$SERVER_PID" ] && kill "$SERVER_PID" 2>/dev/null || true; rm -rf "$WORK"; }
