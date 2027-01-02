@@ -4,13 +4,17 @@
 # P13a standalone HEAD 1c82d77124cdb304c693557c1f3d56455ccd203f (distinct).
 # Patch: sunshine-p13b-switch-rumble-current.patch (4 files/342 insertions; fixed
 #   gamepad->requested_profile compile scope).
+#   p13b-config-only.patch (config.cpp/config.h hunks) + p13b-test-only.patch
+#   define the baseline split; the full patch adds the dispatch wiring.
 # Repro: CPM local source override -DCPM_libvirtualhid_SOURCE=<stock+p13a checkout>;
 #   build test_sunshine; run *SwitchRumble* and *VirtualHid* filters.
-#   Stock-pin baseline/after: results/stock-pin-verification.md.
+#   See results/stock-pin-verification.md for exact commands and counts
+#   (baseline 6/10 + 54/58 with 4 overlapping failures; after 10/10 + 58/58).
 # License: Sunshine GPL-3.0 derivative; P13a MIT/SAL; harness MPL-2.0.
 
 sha256  file
 7f476f0169176b70873e92f667edce65657ba986fec97f3adc8c6288f50cfcce  tests/upstream/p13b/sunshine-p13b-switch-rumble-current.patch
 0b0da861dc0fee11ae4c1bd23e47f19d8dcd01605fd01bd7b0b616ac39725a75  tests/upstream/p13b/apply_check_current_head.sh
 20675e8afe753942014711f0cfb1026003dfc933bd8b4f465e7bb1e8db953787  tests/upstream/p13b/p13b-test-only.patch
-97321183d7c603f4af022995be86e7f84983af7e391352a5df2309d0a36d3245  tests/upstream/p13b/results/stock-pin-verification.md
+db99e1739feb6d2d7aa538033cfced08247ccd9227bdbe750a930f77198b85a5  tests/upstream/p13b/p13b-config-only.patch
+cf02d40544de56629d8a1af4a24e8d2cf6588d0a4e0396bc4d709b56aec2b59b  tests/upstream/p13b/results/stock-pin-verification.md

@@ -1,0 +1,44 @@
+diff --git a/src/config.cpp b/src/config.cpp
+index cb024a8..fdf8dd5 100644
+--- a/src/config.cpp
++++ b/src/config.cpp
+@@ -861,6 +861,7 @@ namespace config {
+     true,  // client gamepads with motion events use PlayStation-style emulation
+     true,  // client gamepads with touchpads use PlayStation-style emulation
+     true,  // virtualhid_randomize_mac
++    "frequency_bands",  // switch_rumble_mode
+ 
+     true,  // keyboard enabled
+     false,  // key_rightalt_to_key_win
+@@ -2015,6 +2016,10 @@ namespace config {
+     bool_f(vars, "motion_as_ds4", input.motion_as_ds4);
+     bool_f(vars, "touchpad_as_ds4", input.touchpad_as_ds4);
+     bool_f(vars, "virtualhid_randomize_mac", input.virtualhid_randomize_mac);
++    string_restricted_f(vars, "switch_rumble_mode", input.switch_rumble_mode, {
++                                                                             SWITCH_RUMBLE_MODE_FREQUENCY_BANDS,
++                                                                             SWITCH_RUMBLE_MODE_EVDEV_LEGACY,
++                                                                           });
+ 
+     bool_f(vars, "mouse", input.mouse);
+     bool_f(vars, "keyboard", input.keyboard);
+a/src/config.h b/src/config.h
+index c46a06d..fb7ac50 100644
+--- a/src/config.h
++++ b/src/config.h
+@@ -36,6 +36,8 @@ namespace config {
+   // Valid range for the packetsize limit
+   constexpr int PACKETSIZE_MIN = 200;  ///< Lowest accepted configured packet size in bytes.
+   constexpr int PACKETSIZE_MAX = 65535;  ///< Highest accepted configured packet size in bytes.
++  inline constexpr std::string_view SWITCH_RUMBLE_MODE_FREQUENCY_BANDS = "frequency_bands";  ///< Forward Switch rumble as per-band low/high (default).
++  inline constexpr std::string_view SWITCH_RUMBLE_MODE_EVDEV_LEGACY = "evdev_legacy";  ///< Forward Switch rumble as per-side left/right motors (Linux evdev compat).
+   constexpr int PACKETSIZE_SMALL = 500;  ///< Conservative packet size used for low-MTU links.
+   constexpr int PACKETSIZE_LARGE = 1456;  ///< Default large packet size that avoids common MTU fragmentation.
+ 
+@@ -316,6 +318,7 @@ namespace config {
+     bool motion_as_ds4;  ///< Prefer PlayStation-style emulation for client gamepads with motion controls.
+     bool touchpad_as_ds4;  ///< Prefer PlayStation-style emulation for client gamepads with touchpad input.
+     bool virtualhid_randomize_mac;  ///< Randomize the libvirtualhid virtual controller MAC address.
++    std::string switch_rumble_mode;  ///< Switch Pro rumble forwarding mode ("frequency_bands" or "evdev_legacy").
+ 
+     bool keyboard;  ///< Enable keyboard input from clients.
+     bool key_rightalt_to_key_win;  ///< Map the client Right Alt key to the Windows key.
