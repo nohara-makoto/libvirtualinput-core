@@ -12,6 +12,8 @@ measured.
 - Host TCP (same-port options): `47984`, `47989`, `48010`.
 - Host UDP: `47998`-`48000`.
 - Admin/PIN TCP: `47990` (mic `48002` is usually unnecessary).
+- Optional Web/admin publish: host `18096` -> container `8080`; the default
+  single 8080 web service is unchanged.
 - The image metadata inspected for the fixed AIO image declares `8080/tcp`
   only; the entrypoint defaults `PORT=47989` and
   `LVI_CSRF_WEB_PORT=47990`.  Additional publishes require the Sunshine/admin
@@ -29,7 +31,7 @@ measured.
 - For a different PC, use an explicit LAN private scope with appropriate
   authentication/access restrictions.  Do not use demo/demo LAN-unrestricted,
   WAN exposure, or UPnP.  A real LAN test is separate.
-- Do not touch existing installations/data/LFM3/old GPU/in-use ports.  Use a
+- Do not touch existing deployments/data/other services/in-use ports.  Use a
   separate container name/disposable volume and check ports first.  A new
   image build is not required.
 
@@ -44,6 +46,12 @@ podman run -d --name lvi-native-check \
   -p 127.0.0.1:47998-48000:47998-48000/udp \
   -v lvi-native-check:/data \
   ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:bd7c67d9a0b2b7dfbd45163082c27da771667ddef49a137adeb3345a778cb173
+```
+
+Optional web/admin publish (default single 8080 web unchanged):
+
+```sh
+  -p 127.0.0.1:18096:8080/tcp
 ```
 
 If `--rm` is used, note that it removes the container; use a named volume or
@@ -91,5 +99,5 @@ input/rumble hardware.
   Moonlight client and physical gamepad/rumble.  Port checking or MWS alone
   is not native PASS.  A real-device/native-client experience may be a separate
   proposal.
-- No new image build; no changes to existing trial/container/data/LFM3/old
-  GPU/in-use ports; no deletions.
+- No new image build; no changes to existing trial/container/data/other
+  services/in-use ports; no deletions.
