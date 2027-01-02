@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=File Manager
+Comment=Thunar file manager
+Exec=thunar
+Icon=system-file-manager
+Terminal=false
+Categories=Utility;FileManager;
+X-T7G-Category=Accessories

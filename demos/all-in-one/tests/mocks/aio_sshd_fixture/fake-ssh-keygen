@@ -1,0 +1,27 @@
+#!/bin/sh
+# Fixture fake ssh-keygen for tests/aio_sshd_fixture_test.sh.
+# No real cryptography: validates the public-key line shape and creates dummy
+# host-key files.  Used only with a disposable container and no network.
+if [ "$1" = "-l" ] && [ "$2" = "-f" ]; then
+  line=$(cat "$3" 2>/dev/null) || exit 1
+  case "$line" in
+    *ssh-ed25519\ *) echo "256 SHA256:fake-ed25519 fixture" ;;
+    *ssh-rsa\ *)     echo "3072 SHA256:fake-rsa fixture" ;;
+    *ecdsa-sha2-nistp256\ *) echo "256 SHA256:fake-ecdsa fixture" ;;
+    *) exit 1 ;;
+  esac
+  exit 0
+fi
+if [ "$1" = "-q" ] && [ "$2" = "-t" ] && [ "$3" = "ed25519" ] &&
+   [ "$4" = "-N" ] && [ "$5" = "" ] && [ "$6" = "-f" ]; then
+  key=$7
+  printf '%s\n' 'fake-private-host-key' > "$key" || exit 1
+  printf '%s\n' 'ssh-ed25519 AAAAFIXTUREfake-host fixture-host' > "$key.pub" || exit 1
+  chmod 0600 "$key"
+  chmod 0644 "$key.pub"
+  count=${FAKE_KEYGEN_COUNT:-/tmp/fake-keygen-count}
+  n=$(cat "$count" 2>/dev/null || echo 0)
+  printf '%s\n' "$((n + 1))" > "$count"
+  exit 0
+fi
+exit 1

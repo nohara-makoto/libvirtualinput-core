@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Woof! Freedoom Phase 1
+Comment=Playable Doom with Woof and the freely licensed Freedoom IWAD
+Exec=/usr/local/bin/aio-consumer-run /usr/games/woof -iwad /usr/share/games/doom/freedoom1.wad
+Icon=io.github.freedoom.Phase1
+Terminal=false
+Categories=Game;ActionGame;
+Keywords=doom;freespirit;freedoom;first-person;shooter;
+X-T7G-Category=Games

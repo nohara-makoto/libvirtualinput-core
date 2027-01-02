@@ -1,0 +1,40 @@
+# AIO 30-package delta over the 432-package main rootfs (432 -> 462):
+# the original 16-package demo/apps/sudo delta plus the 14-package OpenSSH
+# closure for the built-in AIO_SSH_MODE=demo-shell launcher.
+# package<TAB>version<TAB>size_bytes<TAB>sha256<TAB>signed snapshot URI
+# Snapshot: 20261231T000000Z (trixie, trixie-updates, trixie-security),
+# Signed-By Debian archive keyring, Check-Valid-Until: no.
+# The previous pre-SSH candidate has runtime 448 installed / 453 dpkg records
+# and includes sudo, with static label 448.  The new
+# built-in demo-shell build is 462 installed / 468 dpkg records with the
+# 14-package OpenSSH closure below, and its recipe label/checker use 462.
+firefox-esr	153.9.0esr-1~deb13u1	79726788	1600260ade514bf9be6e8d211e7815c2d09519c8b1f7dd54c139de5e0f715700	https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr-1%7edeb13u1_amd64.deb
+freedoom	0.13.0-2	17746500	2671a19ec2b917e81031ccb067e317d46ea4f3d4591fd8b533248bed7facc4c6	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/f/freedoom/freedoom_0.13.0-2_all.deb
+glmark2-data	2023.01+dfsg-2	6594344	21a01a852320d20d1162e5d14d64bff7e601501b44da09b75b5496e272e138ec	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/g/glmark2/glmark2-data_2023.01%2bdfsg-2_all.deb
+glmark2-wayland	2023.01+dfsg-2	326176	ed70b8ca900986b33ee9fe86a63a75a6c96c38a19fa60399495eb6fe17629b28	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/g/glmark2/glmark2-wayland_2023.01%2bdfsg-2_amd64.deb
+libevent-2.1-7t64	2.1.13-stable-1~deb13u1	182984	9a2a9a6c4ceaafe280f8f39ffa217bb50719c5e79feb75f412755c4036a76ca0	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libe/libevent/libevent-2.1-7t64_2.1.13-stable-1%7edeb13u1_amd64.deb
+libfluidsynth3	2.4.4+dfsg-1+deb13u3	235780	9d5d4b68f02c1301dcbccaeadfe11c8b393b42641674731be0c8f2035e67f5d2	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/f/fluidsynth/libfluidsynth3_2.4.4%2bdfsg-1%2bdeb13u3_amd64.deb
+libinstpatch-1.0-2	1.1.6-1+b2	250356	8ace21ac4a0e1dafdfc387eca76af16aa89956811efd4419875679daf736e8b5	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libi/libinstpatch/libinstpatch-1.0-2_1.1.6-1%2bb2_amd64.deb
+libnspr4	2:4.36-1	109800	87fc2039ee89cff2b8010fa9535706b1def40031acfc52bf12197dcb3cb7b064	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/n/nspr/libnspr4_4.36-1_amd64.deb
+libopenal-data	1:1.24.2-1	167780	003fb223f6ccd387adc28357021c243c604591806afb84dc46e906b911d8de38	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/o/openal-soft/libopenal-data_1.24.2-1_all.deb
+libopenal1	1:1.24.2-1	637304	7b888c0854bdf8e61fb000aa2816ea5ed76cf52da85dba94e463cce5e182662d	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/o/openal-soft/libopenal1_1.24.2-1_amd64.deb
+libsdl2-net-2.0-0	2.2.0+dfsg-3	12988	45edc86334417d9d740a536cb5fd33950c5f9170574f70e13148fe9bdfe0dfe2	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libs/libsdl2-net/libsdl2-net-2.0-0_2.2.0%2bdfsg-3_amd64.deb
+libxmp4	4.6.2-2	318668	e336a44ad6af98ddb47afd2c5228a6614e04b0246e15d0c063defde4730386c0	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libx/libxmp/libxmp4_4.6.2-2_amd64.deb
+libyyjson0	0.10.0+ds-1+b1	89260	37980c1c76344e0af7ffeac2a3ed65db2e1a7e5de3a050225498e77935cf367e	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/y/yyjson/libyyjson0_0.10.0%2bds-1%2bb1_amd64.deb
+timgm6mb-soundfont	1.3-5	5426644	034abdfb296d9353433513dad5dbdcab46425ee6008fc02fe7039b46e75edc54	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/t/timgm6mb-soundfont/timgm6mb-soundfont_1.3-5_all.deb
+woof-doom	15.2.0+dfsg-1	845000	e9e76ba8190e191e38139906e3adfbe9bdf4ae43ea22eecabe783b3a7e91ed49	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/w/woof-doom/woof-doom_15.2.0%2bdfsg-1_amd64.deb
+sudo	1.9.16p2-3+deb13u9	2089364	890f4df01c8d753988a4a11a950a34f7e8537e5406605b5451f6293efa4f94af	https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/main/s/sudo/sudo_1.9.16p2-3+deb13u9_amd64.deb
+libcbor0.10	0.10.2-2	28296	2457686e375dcb7567ba01da6638a0711e2a55725d084d65de44dd11bb1f52e2	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libc/libcbor/libcbor0.10_0.10.2-2_amd64.deb
+libfido2-1	1.15.0-1+b1	78728	094fc0fe20c652be848ab2a8b3793eb03bc4327140ebd232145356352004e6c0	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libf/libfido2/libfido2-1_1.15.0-1%2bb1_amd64.deb
+libsystemd-shared	257.13-1~deb13u1	2154616	2d349824e57f88507e2a33360610d8afc143a4ad5e80ee4bf8f37b826d6f37f9	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/s/systemd/libsystemd-shared_257.13-1%7edeb13u1_amd64.deb
+libtext-charwidth-perl	0.04-11+b4	9476	3a1d44df306e0252e8a16df07eba457bc9f2ef736ee890a1c35ffdfd548eafa0	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libt/libtext-charwidth-perl/libtext-charwidth-perl_0.04-11%2bb4_amd64.deb
+libtext-wrapi18n-perl	0.06-10	8808	17f98c7c09af8ac3bdbfd5a5dad32f3f51c71b02cdfc411366f49092a395de85	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libt/libtext-wrapi18n-perl/libtext-wrapi18n-perl_0.06-10_all.deb
+libwrap0	7.6.q-36	55256	cde12afa15d6b1556c5e0564d22edf3b99e6b8fa94c59ccd8b8eebbb62dc19ec	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/t/tcp-wrappers/libwrap0_7.6.q-36_amd64.deb
+libwtmpdb0	0.73.0-3+deb13u1	13056	8d6bc1c961d734da58b2d4c35b0a3cd6ad2fe81655bd982c655a97c2255b1c9b	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/w/wtmpdb/libwtmpdb0_0.73.0-3%2bdeb13u1_amd64.deb
+openssh-client	1:10.0p1-7+deb13u4	989904	8fff343654f86c3b3266f94cd338c7b4da2e386da029327815118ea00bce03b9	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/o/openssh/openssh-client_10.0p1-7%2bdeb13u4_amd64.deb
+openssh-server	1:10.0p1-7+deb13u4	602372	b4a02524fd2be375624d917ee8102a16567e9e8dd786b41c35e22360cdd37f9d	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/o/openssh/openssh-server_10.0p1-7%2bdeb13u4_amd64.deb
+openssh-sftp-server	1:10.0p1-7+deb13u4	65348	28a82485438fafc8d6a7552ab61cac827338c16f39e3790d6ebcc146d452e542	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/o/openssh/openssh-sftp-server_10.0p1-7%2bdeb13u4_amd64.deb
+runit-helper	2.16.4	7296	8a5866d3036a1645a1cff2bfe7dcf5b62e8d2c30ec31a115d4ccd2486645a54e	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/d/dh-runit/runit-helper_2.16.4_all.deb
+sensible-utils	0.0.25	24992	873a9b73c3478cc3148cdbf5cc2084949a0a8e4fa16131d1cbc895d2f1f3470e	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/s/sensible-utils/sensible-utils_0.0.25_all.deb
+systemd	257.13-1~deb13u1	3093632	ee81302a1d5b7434762b6e784a572854d4b6cf6235e33e2d104ad4e1cae71ab4	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/s/systemd/systemd_257.13-1%7edeb13u1_amd64.deb
+ucf	3.0052	43296	ab5a6d5a621ad07034ce29d0c2587e6e267ecd2975458b2c8a7d0ada77dcb95b	https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/u/ucf/ucf_3.0052_all.deb

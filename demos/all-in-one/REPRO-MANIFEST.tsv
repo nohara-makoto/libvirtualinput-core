@@ -1,0 +1,81 @@
+kind	name	path	digest_or_sha	size_bytes	note
+# self-exclusion: REPRO-MANIFEST.tsv and CLEAN-MANIFEST.sha256 are not listed in this file; CLEAN-MANIFEST.sha256 excludes itself and includes REPRO-MANIFEST.tsv.
+source	.gitignore	.gitignore	862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793	19	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+recipe	Containerfile.aio	Containerfile.aio	42ef17a7bb065daccddc2c24e8f58aa8082eb3bdc8eaa357529edb67bd1dbf30	8932	rootless multi-stage build recipe/public source label mapping
+doc	DATA-CONTRACT.md	DATA-CONTRACT.md	373943657b937692ec0f4c68e4be5aba1a39f33743b25ac23667ecc1ad8076bd	12291	data layout/fresh-existing/permissions/SSH/import contract
+doc	LICENSE	LICENSE	1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5	16725	MPL-2.0 full text
+doc	NOTICE.md	NOTICE.md	724b993578ce29b1bfedf81d964dd1c77bb08e9d45b7c1c735aa44ab9445bc4f	8289	license/source/NOTICE and source-provision conditions
+source	README.ja.md	README.ja.md	22d2623338428186ef502efd6880f931f50a400a23a57e91b8bb5d277cd83421	20713	public AIO clean-source file; current efd2ab1
+doc	README.md	README.md	0ec1dadc3430eeef08237ee17a012e6a3f45b6fc9eca991dd328055c3206f7ca	20485	user-facing English quickstart/verification/build/license/limits; 8297500253: OCI package public/anonymous pull verified, package status synced
+source	REPRO.md	REPRO.md	a950ef8d55d211e17e4094175612b1f16678457611e7964c243fea2643a4e47c	9666	clean distribution/repro/package-staging recipe; 8297500253: OCI public status synced, section 1 updated
+source	aio-entrypoint.sh	aio-entrypoint.sh	a4a97abfcbaaf90d4c58a312bfe8c69aca70e06cfcbcd557699fc03d67ae1fb7	27490	PID1 entrypoint/mode selection/pair/data handling
+payload	10-aio-woof-freedoom-phase1.desktop	apps/desktop/t7g/10-aio-woof-freedoom-phase1.desktop	d08db606710eb1881c5a59a9bc7199d46f99ea9028ff2c19e762f083c75995a0	377	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+payload	20-aio-woof-freedoom-phase2.desktop	apps/desktop/t7g/20-aio-woof-freedoom-phase2.desktop	eaced4034029af6d15ef6e48f7c8ddf32cab523e257f3d2a80046034ac4bf9ea	381	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+payload	30-aio-glmark2-wayland.desktop	apps/desktop/t7g/30-aio-glmark2-wayland.desktop	27d87e9c4ec4dcc99ac71fc02df32145d6f933cf3108e21c4f169ad16e9d55de	252	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+payload	31-aio-vkcube.desktop	apps/desktop/t7g/31-aio-vkcube.desktop	0eec4e75219ab0731cad62a68a467475fb0216a6b2652290b1a80775129d621e	230	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+payload	32-aio-web-browser.desktop	apps/desktop/t7g/32-aio-web-browser.desktop	980978a906020db73ee33a8df1c6834f2a2cec9845dbe1853f44a7d926e9131e	231	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+payload	33-aio-terminal.desktop	apps/desktop/t7g/33-aio-terminal.desktop	dfd8515fad36bce5b793026600da4bf985e199707debc7d410717fd071018f2e	218	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+payload	34-aio-file-manager.desktop	apps/desktop/t7g/34-aio-file-manager.desktop	918f878263c6d47fbeaccf69d189def2bca258af52bf4f24732b3f50c827ca2e	190	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+source	sudoers.vinput	config/sudoers.vinput	5ca9fe243c0837773d65bd0aabc63215350261d83777be2429e71386a230702b	744	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+doc	B4-AUDIT.md	docs/B4-AUDIT.md	4e935185d3c2b135944c091d33554422244fc5f0753f5ef3cc92bacb651049a7	6502	fixed image layer/package/hygiene audit summary; 8297500253: OCI public status synced
+doc	B4-LAYER-DIFFIDS.txt	docs/B4-LAYER-DIFFIDS.txt	2a1d63927ffd6c099fe04330fdf2458e3e3bf8f39388f82497e36fbe2ec76e24	2797	fixed image ordered uncompressed layer diffIDs (38)
+doc	B4-SOURCE-LEDGER.txt	docs/B4-SOURCE-LEDGER.txt	15680c8588bbf78e10e05a9a0fd3e55acfd704d27497156f291dc521634e9a81	52077	pinned Debian snapshot source ledger/URIs/SHA-256
+doc	B4-SOURCE-SUMMARY.md	docs/B4-SOURCE-SUMMARY.md	601c24979d868efdee51a0e01da0e3aaaee13e9bfad2f449c818c2ae1c03da08	12127	B4 source ledger summary/15-package mapping
+doc	FILE-LICENSES.md	docs/FILE-LICENSES.md	dc3ce1951048f46db9d1830891943de6a07fa6b2a34dd046039656f327df7ea3	3035	file-license/notice map and image copyright paths
+doc	SFTP-IMPORT.md	docs/SFTP-IMPORT.md	e78c69b5cbed92afaeb0f655e4ec4ef7cabca3ed0fc9b9e8415aa9ede6ce1f11	4927	optional SSH/SFTP and /data/incoming import workflow
+doc	SOURCE-PROVENANCE.md	docs/SOURCE-PROVENANCE.md	b66781a62e11da5b18f7c984d42e2e996a71846ec95f4004c28b16be2c976386	2786	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+doc	aio-package-delta.txt	docs/aio-package-delta.txt	089779716ee1097f97d5198cbb99f996092f44b8700f534086e317df1c47e6b9	7278	30-package binary delta/versions/SHA-256/snapshot URIs
+source	aio-consumer-run.sh	launcher/aio-consumer-run.sh	5ec372171729a82660e0ba2d67c07b61b7a1fad4f513312d6a47e338002aadc4	469	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+source	aio-merge-menu.py	launcher/aio-merge-menu.py	aa2e76bfd52c271c482d43de7e640b6bae0b735bf4036f7761e364c278b9c645	3415	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+source	aio-merge-rc.py	launcher/aio-merge-rc.py	f60138591c21c55deb37b4075272109d7dcdfaaab959dc471ba2679cc360c3d4	2903	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+source	aio-mws-run.sh	launcher/aio-mws-run.sh	b3a5798f6f730002b872016f7fce3eab017619f2960ac9c59368c7324c62c9c2	460	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+source	aio-sshd-demo-shell.sh	launcher/aio-sshd-demo-shell.sh	2906fdf2a1a075695f29744caa70eb4f63d5969902908958f32655d0db4ddb25	8415	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+source	aio-sshd-sandbox.sh	launcher/aio-sshd-sandbox.sh	836ef15be750aec2579a0f9089367ac4da5cf6ba524a1a851661dbc3410266d6	8298	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+source	aio-sunshine-conf-merge.sh	launcher/aio-sunshine-conf-merge.sh	36eac57c2e9b709f8d3762962ed2f92ab4c86027bc8841110fa01746e58f2aad	1964	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+source	demo-cert.sh	launcher/demo-cert.sh	d2bfc80337f52ba26ef54ca96907c10e70ff017de4726cc8a3b72466477ef39b	3713	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+source	demo-setup.sh	launcher/demo-setup.sh	a65bc317835f0d39cb522531478c0d3bcc1775d6a9ebf91771b69257b93dc720	984	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+source	labwc-menu-pipe.py	launcher/labwc-menu-pipe.py	d36ba698035110e54e9a5049e4847086898d577d0016edc31659c3dff59ec901	16347	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+source	quickstart-pair.py	launcher/quickstart-pair.py	79f4b3863aa7ad64ba96117ef7f275468a703ecf358c73d57fc4c57b847efdd0	10226	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+source	session-unified.sh	launcher/session-unified.sh	b1004e814335b302cf4387de274ed2852685b1ea94a6d3ce8b37186a119cc68a	14831	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+source	stack-unified.sh	launcher/stack-unified.sh	a1391386ef263d47ad70d68b9d3874405d7df53897b7f4b2ea818bd1b7e116d5	12988	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+license	GPL-3.0.txt	licenses/GPL-3.0.txt	3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986	35149	full third-party license text/mapping
+license	MIT.txt	licenses/MIT.txt	4476801c7646ac207248c10a3fdd157af47ef9a26cd5ec95c91919a625c07f2f	1067	full third-party license text/mapping
+license	MPL-2.0.txt	licenses/MPL-2.0.txt	1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5	16725	full third-party license text/mapping
+license	libvirtualhid-LICENSE.md	licenses/libvirtualhid-LICENSE.md	54a038b2650882894ef603058394d90bdaab290b4a6e7de61f5d9a09de1afde8	785	full third-party license text/mapping
+license	libvirtualhid-SAL-MAPPING.md	licenses/libvirtualhid-SAL-MAPPING.md	ac969bc498f23aa9964e6c4b9d5d39e2c87ff9d6de53c44983b8a8f4f2224347	3340	full third-party license text/mapping
+script	aio-image-check.sh	scripts/aio-image-check.sh	061558e749d7d398330f95b51fff13f275f4b97fe3d38365a54307796edce6e5	3998	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+script	aio-manifest-check.py	scripts/aio-manifest-check.py	5511bd91dd2f3e6a317ab6e66a75418666268fdf17540cc04dd0c42a2a9b5e90	9554	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+script	aio-menu-check.py	scripts/aio-menu-check.py	025d30e0a0abd381223ed614881bdc7654c653355604d15a317b307cb7b19452	7251	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+script	aio-mws-state-check.py	scripts/aio-mws-state-check.py	b16bbe8ff8dbbe4f56d3963dadb283d1ceb0b5d6fbf223c6e6c1941e180a5b79	8814	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+script	aio-package-check.py	scripts/aio-package-check.py	ffb09c283258dc71b1d666e1c260feafaea900a7c625d8d15d968206d4f1fc98	8386	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+script	aio-preflight.sh	scripts/aio-preflight.sh	3202699058ed29adba583f1bb1c1ef249d80da7c4fd1e76906ef0b815c7cefdb	11687	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	aio_c_postconditions.py	tests/aio_c_postconditions.py	83f3863b2e1c12e5939584614805b951af0803d021042e9d9455d54000feb140	16432	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	aio_c_postconditions_env_test.py	tests/aio_c_postconditions_env_test.py	d4e426aaff37f274fdd1e96d9c0ff1f3a4a7965fd3721eb6f3ec0f43ee6277e9	9104	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	aio_counters_init_semantics_test.py	tests/aio_counters_init_semantics_test.py	7710f856d8af02aa0659d24f2a803ee0027e6d2445e2d7ebe370ad72a6d3797f	6431	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	aio_cpu_env_pipeline_test.sh	tests/aio_cpu_env_pipeline_test.sh	84b6ff42014a509ebd3b5664d99fce8a086cc756d8d0abb7c0d5cbe2739fa387	1141	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	aio_focused_onscreen_keyboard_test.py	tests/aio_focused_onscreen_keyboard_test.py	9f8ea5c40cd0b98baad868a613c7750db164e22e0bc4f9865247d34081cb6281	5608	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	aio_manifest_check_test.sh	tests/aio_manifest_check_test.sh	44cd2b598660083539797e9ab7251604e15d25415c3a40722463d70d8fc3778b	5414	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	aio_menu_index.py	tests/aio_menu_index.py	2a22b694e55de9d1f90426e51c93976398b61a6b07b38b7fa1536acaf2c3c8f5	4853	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	aio_mws_ids.py	tests/aio_mws_ids.py	eef6cb25bdfcfdda6df001f99637389f3c77a7debf269f6e5bb0a308b2ade560	4390	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	aio_mws_ids_test.py	tests/aio_mws_ids_test.py	4f8efc1ef6603e886a97c3ec7baceba0561ceb163d0d9883ca79cbfcf6598a8c	2228	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	aio_package_check_test.sh	tests/aio_package_check_test.sh	f669161b78b86169b94155bde506f0535c6fcea295e1a49dc209d77d7aae7cf3	7388	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	aio_quickstart_audio_env_test.py	tests/aio_quickstart_audio_env_test.py	281692a17294bd50b38995f78fd03ba187427ef5c23f723ecc0e856ae176e216	1351	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	aio_sshd_demo_shell_fixture_test.sh	tests/aio_sshd_demo_shell_fixture_test.sh	3525691519dab1c1961c1b85ef0801037a0e68ce2d59a88511116a8652f4ba34	11524	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	aio_sshd_fixture_test.sh	tests/aio_sshd_fixture_test.sh	3fe28896a1b87432359be13e3a538b7e5732cfe031044c52d0a93e3dc5a662ea	13622	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	compare_dsc_checksums.py	tests/compare_dsc_checksums.py	607412e2212c23ad0b8bda2cf2974aabef77a7b5a184f800020218e32cb67dba	3626	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	fake-ssh-keygen	tests/mocks/aio_sshd_fixture/fake-ssh-keygen	f1ea7ec5baf29ac78295137c83f70661d0b5dae63fe31d9efb4cf198e1bc83d4	1032	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	fake-sshd	tests/mocks/aio_sshd_fixture/fake-sshd	959375dc7255ac7c4aa0f95d2f3b1a06416a4f1a4f7a9027b4edd9a04ff49ff8	1338	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	run_aio_mocks.sh	tests/mocks/run_aio_mocks.sh	f3240faa2f6d60c4684bb4252b12ae4bf5308a15bc50dd76ea3c9f558cf21193	42315	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	make_valid_mws_state.py	tests/mocks/stubs/make_valid_mws_state.py	1c0dabb684e46ce6867f3ac3d970482422c0b58ddd37a4cdc7b004dc97dd4d3b	6277	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	common.py	tests/playwright/common.py	d39f6728bd0c4dc1ab794341a63db0bc48fbefad4861f4e8298bf68ce1b6d11c	15519	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	menu_launch.py	tests/playwright/menu_launch.py	6a61553f5cff6e74bca2c30d4bbd15708bedf5e0da87081a5328cce26640580a	16211	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	menu_launch_mouse.py	tests/playwright/menu_launch_mouse.py	2dcc830278a78d5b07bfbda3cff4c163e90f595779ae2971006f6a4d3e9f5e9b	12783	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	mws_input_focused_one_cycle_test.py	tests/playwright/mws_input_focused_one_cycle_test.py	13ba36393349770750753d0edecb1a2e6e6d3b7e92bfb980d5843129bbeb59d8	32888	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	mws_input_key_event_probe.js	tests/playwright/mws_input_key_event_probe.js	1b0df23cec592cd760dfaa10e4ffe43cd94dbbc6f5997d51e1ee18192089d8b4	1233	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	mws_input_key_probe.js	tests/playwright/mws_input_key_probe.js	923f12ac9a6573a5cbba78cb7cad28b1e19a0941dbd95b84f518d96878472245	2036	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	mws_input_observer_init.js	tests/playwright/mws_input_observer_init.js	b70d89ad393dfb3048c9785440e8e00fb9a8c4eb16397ee95cdef6ea40f05607	3067	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	mws_input_one_cycle_test.py	tests/playwright/mws_input_one_cycle_test.py	e25507159001ab48659baa1742a846d3dfb6460ffa55fd26ab13af8e2a12ee7e	9040	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	stream.py	tests/playwright/stream.py	6adf802494bbfa303dd085b9fc29de9a3f30d98f51d50cd940338c61fd5b59e0	26564	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	quickstart-verify.py	tests/quickstart-verify.py	015eeb709bb5e2cd527cb66f806060529bd64650b53773d85c8ce7e3d4d04031	19024	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	quickstart_url.py	tests/quickstart_url.py	65663dc1c2b3d46d327f3ad1016807f0ed25614b154c4693379309d773a06630	1906	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
+test	t7g_dedup_fixture.py	tests/t7g_dedup_fixture.py	a468b1d94889a400bb426a665190b2b0c49bd261866baa4ea811d57dcec72855	4625	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)

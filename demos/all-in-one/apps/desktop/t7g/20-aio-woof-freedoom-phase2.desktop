@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Woof! Freedoom Phase 2
+Comment=Playable Doom with Woof and the freely licensed Freedoom IWAD
+Exec=/usr/local/bin/aio-consumer-run /usr/games/woof -iwad /usr/share/games/doom/freedoom2.wad
+Icon=io.github.freedoom.Phase2
+Terminal=false
+Categories=Game;ActionGame;
+Keywords=doom;freedoom;second;episode;first-person;shooter;
+X-T7G-Category=Games

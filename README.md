@@ -32,6 +32,23 @@ environment or streaming protocol.
   repository is distributed via the v0.1.0 GitHub Release tarballs and makes
   no separate OCI package claim.
 
+## Demos / canonical entry
+
+The canonical public entry point for the AIO demos is this repository's
+`demos/` tree; the Core v0.1.0 product remains the library/daemon/preload/udev
+surface above and the prebuilt tarball.
+
+- Standard AIO (recommended): `demos/all-in-one/` — the clean all-in-one
+  source/recipe plus the management-web fix recipe (`fix-web/`).  See
+  `demos/all-in-one/README.md` for the one-line launch and build/test status.
+  The fixed public OCI package remains
+  `ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:d93b4c94...`;
+  the web-fix candidate is local/pending Dot confirmation (not a new public
+  package).
+- Core: this repository — v0.1.0 broker/C ABI/preload/udev/CLI and tarball.
+- Old 2-container compatibility: `demos/two-container/` — the separate main/MWS
+  source/recipe kept for compatibility; see its README.
+
 ## What it is / is not
 
 libvirtualinput reproduces standard Linux input interfaces (evdev, joydev,

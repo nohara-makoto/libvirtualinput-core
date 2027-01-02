@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=vkcube
+Comment=Vulkan cube demo (Wayland/X11)
+Exec=vkcube --wsi wayland
+Icon=vulkan
+Terminal=false
+Categories=Graphics;3DGraphics;
+Keywords=vulkan;demo;graphics;
+X-T7G-Category=Graphics Tests

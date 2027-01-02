@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=glmark2 Wayland
+Comment=OpenGL ES 2.0 graphics benchmark (Wayland)
+Exec=glmark2-wayland
+Icon=glmark2
+Terminal=false
+Categories=Graphics;3DGraphics;
+Keywords=opengl;benchmark;graphics;
+X-T7G-Category=Graphics Tests

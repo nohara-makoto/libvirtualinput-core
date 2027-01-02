@@ -22,6 +22,20 @@
   未公開/private。空authfileの匿名pullでレジストリマニフェスト/config/38
   diffIDsを検証するまで公開しません。
 
+## デモ / canonical entry
+
+AIO デモの canonical 公開入口は本リポジトリの `demos/` ツリーです。Core v0.1.0
+製品は上記のライブラリ/daemon/preload/udev 面と prebuilt tarball のままです。
+
+- 標準 AIO（推奨）: `demos/all-in-one/` — クリーンな all-in-one ソース/レシピと
+  管理Web修正レシピ（`fix-web/`）。一行起動/ビルド/試験状況は
+  `demos/all-in-one/README.md` を参照。固定公開 OCI パッケージは
+  `ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:d93b4c94...` のまま。
+  Web 修正候補はローカル/Dot 確認待ちで、新しい公開パッケージではありません。
+- Core: 本リポジトリ — v0.1.0 broker/C ABI/preload/udev/CLI と tarball。
+- 旧 2-container 互換: `demos/two-container/` — 別 main/MWS ソース/レシピを
+  互換用に保持。README を参照。
+
 ## できること / できないこと
 
 標準 Linux 入力 API（evdev / joydev / uinput / libudev）をユーザーランドで

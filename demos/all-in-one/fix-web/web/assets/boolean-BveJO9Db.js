@@ -1,0 +1,1 @@
+var e=[[!0,!1],[1,0],[`true`,`false`],[`1`,`0`],[`enabled`,`disabled`],[`enable`,`disable`],[`yes`,`no`],[`on`,`off`]];function t(t){let n=typeof t==`string`?t.trim().toLowerCase():t,r=e.find(e=>e.includes(n));return r?{enabled:n===r[0],values:r}:null}export{t};

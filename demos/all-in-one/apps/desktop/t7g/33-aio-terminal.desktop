@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Terminal
+Comment=Wayland-native terminal
+Exec=xfce4-terminal --disable-server
+Icon=utilities-terminal
+Terminal=false
+Categories=System;TerminalEmulator;
+X-T7G-Category=Accessories

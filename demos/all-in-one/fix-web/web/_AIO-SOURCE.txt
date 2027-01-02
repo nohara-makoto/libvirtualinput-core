@@ -1,0 +1,7 @@
+Sunshine web UI fix candidate — review 8297956028 (v2, minimal 2 layers)
+Source: LizardByte/Sunshine (same tree as SunshineStream/Sunshine) exact pin 30662b32a06664afcef4a06b81cb0cbc7593e9d7
+Build: npm ci --no-audit --no-fund; npm run build (Vite 8.4.2, package-lock.json pinned)
+Toolchain: Node v20.19.2 / npm 9.2.0 (EBADENGINE warnings only; build succeeded)
+Output: build/assets/web (dist + metadata; web-MANIFEST.sha256 covers all files except itself)
+License: GPL-3.0-only (Sunshine web UI); third-party notices in _AIO-NOTICE.md
+AIO fix: existing fixed base + this web layer; no Sunshine binary/libvirtualinput rebuild

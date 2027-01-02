@@ -1,0 +1,46 @@
+#!/bin/sh
+# Fixture fake sshd for tests/aio_sshd_fixture_test.sh.
+# -t validates the generated standalone config's security directives; -D writes
+# a marker and exits 0.  No listener, no network, no real daemon.
+if [ "$1" = "-t" ] && [ "$2" = "-f" ]; then
+  cfg=$3
+  for req in \
+    "Port 2222" \
+    "PermitRootLogin no" \
+    "PasswordAuthentication no" \
+    "KbdInteractiveAuthentication no" \
+    "PermitEmptyPasswords no" \
+    "AllowAgentForwarding no" \
+    "AllowTcpForwarding no" \
+    "X11Forwarding no" \
+    "PermitTunnel no" \
+    "GatewayPorts no" \
+    "UsePAM no" \
+    "Subsystem sftp internal-sftp" \
+    "ForceCommand internal-sftp -d /data/incoming -u 0002" \
+    "PermitTTY no"; do
+    grep -qxF -- "$req" "$cfg" || {
+      echo "fake sshd: missing [$req]" >&2
+      exit 1
+    }
+  done
+  expect_bind=${FAKE_EXPECT_BIND:-127.0.0.1}
+  expect_user=${FAKE_EXPECT_USER:-aio-sftp}
+  grep -qxF -- "ListenAddress $expect_bind" "$cfg" || {
+    echo "fake sshd: missing ListenAddress $expect_bind" >&2
+    exit 1
+  }
+  grep -qxF -- "AllowUsers $expect_user" "$cfg" || {
+    echo "fake sshd: missing AllowUsers $expect_user" >&2
+    exit 1
+  }
+  exit 0
+fi
+if [ "$1" = "-D" ]; then
+  shift
+  [ "$1" = "-e" ] && shift
+  [ "$1" = "-f" ] && shift
+  : > "${FAKE_SSHD_DMARKER:-/tmp/fake-sshd-d.marker}" || exit 1
+  exit 0
+fi
+exit 1

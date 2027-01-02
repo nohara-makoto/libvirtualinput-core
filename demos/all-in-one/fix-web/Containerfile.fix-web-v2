@@ -1,0 +1,15 @@
+# syntax=docker/dockerfile:1
+# AIO management-web fix candidate v2: fixed base + minimal 2-layer web asset addition.
+# Layer 1: complete upstream-standard web dist + metadata/manifest.
+# Layer 2: verify manifest, normalize modes, non-empty preflight.
+# Not a rebuild of the Sunshine binary/libvirtualinput; old public digest/tag untouched.
+FROM localhost/libvirtualinput-aio:fixed-8293814597 AS base
+USER root
+COPY web/ /opt/sunshine-patched/assets/web/
+RUN cd /opt/sunshine-patched/assets/web \
+    && sha256sum -c web-MANIFEST.sha256 >/dev/null \
+    && chmod -R a+rX . \
+    && test -s index.html \
+    && test -s assets/locale/en.json \
+    && test -s images/sunshine.ico
+USER 1000:1000

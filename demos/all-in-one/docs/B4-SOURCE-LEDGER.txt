@@ -1,0 +1,268 @@
+=== sources ===
+Types: deb deb-src
+URIs: https://snapshot.debian.org/archive/debian/20261231T000000Z
+Suites: trixie
+Components: main
+Architectures: amd64 i386
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+Check-Valid-Until: no
+
+Types: deb deb-src
+URIs: https://snapshot.debian.org/archive/debian/20261231T000000Z
+Suites: trixie-updates
+Components: main
+Architectures: amd64 i386
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+Check-Valid-Until: no
+
+Types: deb deb-src
+URIs: https://snapshot.debian.org/archive/debian-security/20261231T000000Z
+Suites: trixie-security
+Components: main
+Architectures: amd64 i386
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+Check-Valid-Until: no
+=== firefox-esr ===
+Reading package lists...
+NOTICE: 'firefox-esr' packaging is maintained in the 'Git' version control system at:
+https://salsa.debian.org/mozilla-team/firefox.git -b esr153/master
+Please use:
+git clone https://salsa.debian.org/mozilla-team/firefox.git -b esr153/master
+to retrieve the latest (possibly unreleased) updates to the package.
+Need to get 866 MB of source archives.
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr-1%7edeb13u1.dsc' firefox-esr_153.9.0esr-1~deb13u1.dsc 41263 SHA256:120500a46edef7386fa443155ab1d78ead61ee62b88ebc678b1f91570711603d
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-ach.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-ach.tar.bz2 144909 SHA256:a55301ab7600361e8bd2b12233595b4a9a5d337f347e1b50a7d8aae8bf2f4e5c
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-af.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-af.tar.bz2 94621 SHA256:1bcf8a6eb5bc847f561461fe87ca9f0e2fb590dbc8a6a27228e3dd01e66163a3
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-an.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-an.tar.bz2 191581 SHA256:1fed70efd465b14e7f20e4b51bf180ae72c5780a79a995a6e482b79192d7ee60
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-ar.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-ar.tar.bz2 1620089 SHA256:b762b9a014adeabfdf684091522921d86f778d1de18a087eba90d80667e79953
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-ast.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-ast.tar.bz2 136544 SHA256:77f981fb2b98b1b836b1cfe2f67e76d7fb5360e879c3f3ad0ca9e42fa8505352
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-az.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-az.tar.bz2 282165 SHA256:e229b2e2aef1b57910fff066dcaaa4b7d587fb185df89b6140649f449e48b01a
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-be.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-be.tar.bz2 462517 SHA256:9f1f44d98f816a98127fea0d72acb076f3697493d1a69cb5a50439a79a5d33ac
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-bg.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-bg.tar.bz2 2149663 SHA256:ef718c1d613bb2e9db51b7080aeed4d4c51c772fb86c12c14773134f4c3b4ad1
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-bn.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-bn.tar.bz2 228483 SHA256:71802ddaf83e914e9eaa483f3cd4c144f205c8dfc82ae566be22fae839b09923
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-br.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-br.tar.bz2 1657144 SHA256:3cc6de97ad7af91f1686d6a1a1a27bb4fd7b59b99b08e8aa6d39a8c62752a30b
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-bs.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-bs.tar.bz2 351170 SHA256:71c9dbd099d8ad26f7f3731f69bf43fe7ea58e0910a5b687a5d96f7816b50e60
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-ca-valencia.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-ca-valencia.tar.bz2 999806 SHA256:9064bfe4d94bd22cbc742ff4d7ff272e7508b964f0eaa1291d37fa026249912b
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-ca.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-ca.tar.bz2 1188076 SHA256:d5f512f471f2d9887b61ff59e47f7879122dbb38fe4fed08de528915eab385b8
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-cak.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-cak.tar.bz2 267472 SHA256:154965cd25f67ca636de33b2716e874cdb16dab8290a536ecebb788424c0522b
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-cs.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-cs.tar.bz2 472522 SHA256:a38ae0a093a5bfcb909301a8fe6d30bbc509f3cd4e6773c43499c3e26e73f214
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-cy.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-cy.tar.bz2 731004 SHA256:3e51bb458d8138d24a69868eb106c2564dfd063ef73a33bde5315a7994206572
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-da.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-da.tar.bz2 1289762 SHA256:07c96c12cc9a440c2be117ce35fb09b5e577c765faab24e9d60f997141c76ab5
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-de.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-de.tar.bz2 465390 SHA256:42b66c865bbe6ed7bf7be1e97a144ca9e3536fb90c6b373d6b3b190377e8a7b7
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-dsb.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-dsb.tar.bz2 459691 SHA256:beb41142ba73d10e3d0158ff835d605316bdc33889632878b2d8076da2cb207d
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-el.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-el.tar.bz2 2859903 SHA256:949e0e29b4c338f6994e20eac3d616b4be61caabc6bd1d11d5d08bfa97a817da
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-en-CA.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-en-CA.tar.bz2 640493 SHA256:6c662b166fdc980ee7421f726322be5d96ac1cbc5f211209b51c11c7151b8788
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-en-GB.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-en-GB.tar.bz2 909543 SHA256:e68b1a6d74e0d68197422763b9f26ae0612f3e166433c441ba0fcb2b60ce067b
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-eo.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-eo.tar.bz2 433292 SHA256:1852a19451a43654b91900e6ebf978876867c29f23356306627bcd068c8e3c4c
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-es-AR.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-es-AR.tar.bz2 709462 SHA256:5d445d26d367cbefe87a22d51549e1bc106eb28f479443e4dd78040b0a8b170d
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-es-CL.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-es-CL.tar.bz2 696902 SHA256:e7496ef2843851711e4e4a208dc156fdea0a463b913d6f167ad5b9cdef5e39ef
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-es-ES.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-es-ES.tar.bz2 705033 SHA256:58548dd90ccc383508860e86f2d82c698de67fc21ea7317cd7401a7fb06256c3
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-es-MX.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-es-MX.tar.bz2 693843 SHA256:82aaa111d587a2d09eccdb74078b9c9952472d9eb9c4419a6f19a8e30a1fc689
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-et.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-et.tar.bz2 1120667 SHA256:7b26a65be569912d920b41291b255a73c75513486677146af9f2a9048148cfc7
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-eu.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-eu.tar.bz2 440615 SHA256:2645be1c890fd123ca3477812caa7746d6bb63cb1496ebc23ca7b8b172b0c667
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-fa.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-fa.tar.bz2 781213 SHA256:874b20c1761122baf6de8f11080e0eecab27d0cd7eaa2aec03ca0c67a98d410c
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-ff.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-ff.tar.bz2 170322 SHA256:6c108b20bda06400959e17f95c074f495288c0fcdcd69598ae03123454a51d44
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-fi.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-fi.tar.bz2 428917 SHA256:6f5062fb5ddb5d6062b1c0835162d00a7d0187f2ace6025cb57946d1bcc3ad8d
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-fr.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-fr.tar.bz2 843018 SHA256:f696f1f4832597da798abf91429044af9f2ee7b60552d4dc0dae6d4893196940
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-fur.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-fur.tar.bz2 394657 SHA256:31be2b67ae76dc3d6aadf727d414816f286712f1f519fc469d3b60991357c6f0
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-fy-NL.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-fy-NL.tar.bz2 2512023 SHA256:3f7a7fe98a1fdcc6a12b73f70e8d305c1b6c370926fa542c65eb19cfef600ee0
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-ga-IE.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-ga-IE.tar.bz2 172995 SHA256:5a5a7ac32f3be45a2f92a83a802f8fd00acca2b2ff625b6acec27ce7c06cd30f
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-gd.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-gd.tar.bz2 293305 SHA256:bd17df7e85f522dc84afbb07efdc0822d6244a4e757b6b94ac0373b98ba6de52
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-gl.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-gl.tar.bz2 349367 SHA256:fedd37a67cabdcc69b6ee84c3543f4d88540878203f15ad7970de61179057a25
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-gn.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-gn.tar.bz2 424006 SHA256:49c13255b0392c0aaaea2bd7466b03a3b6b5a62d524406f161a5d89133d72ad8
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-gu-IN.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-gu-IN.tar.bz2 179576 SHA256:abc4185df9d7409e4c5e24870bfc35d380b9afd1a236c3549ec0ebce5cd8f5d2
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-he.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-he.tar.bz2 395648 SHA256:5615e76793ebcbe81dad3517899f4b7052b4f81139a44cd416998edbfa44b026
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-hi-IN.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-hi-IN.tar.bz2 192729 SHA256:7004c8d8e1428f27535eb486e96961955bcaeec7b8923811c73dd091826a26b8
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-hr.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-hr.tar.bz2 646175 SHA256:67c5b97a489249d40616affe90775392ded29fe989661a522cb37f737c7d6423
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-hsb.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-hsb.tar.bz2 458990 SHA256:6e7dd7c3798a05f8509d99bafcc8c4fe3eebbcef3f5402e7c7c880e296b93955
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-hu.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-hu.tar.bz2 982252 SHA256:fde6c50d2eb88356c3f29f5cf8cd1a95ba56885d69f355af12f3596dec7ad3c6
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-hy-AM.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-hy-AM.tar.bz2 357255 SHA256:d227bbeb5d72623e246db0c7f116381e0defa982f317bf098be2cc2310b775cd
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-ia.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-ia.tar.bz2 445147 SHA256:325a6fa74254a166b7610ee36e322907acf49a2c48b86353eed35c0c90bd2dac
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-id.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-id.tar.bz2 577180 SHA256:9d6bda59efb89b7fbd4274f3e159abdbe10a74b1c1713019cca50c7616dbbae9
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-is.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-is.tar.bz2 310411 SHA256:8dd399dab9d3b45c83c382be8cf51ecb3f782f11a03a2229eb3080327a92fcbb
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-it.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-it.tar.bz2 451835 SHA256:578d0dbc1682e061e3e470580d379b5998953cbe3e905ea9ce54f21b6400a6f9
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-ja.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-ja.tar.bz2 656822 SHA256:fd647af4f8b94351f3c850bdb7ed08bdb04c532a08cb942bf07bc55cbad7c939
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-ka.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-ka.tar.bz2 953268 SHA256:946b193813a561ee54f1b43c14e7add7734b8e220709112f419bf324792e31f4
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-kab.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-kab.tar.bz2 317226 SHA256:abd89216a59723568c87bf9c291d26b18a3eae86a822e5ea8489627382a32987
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-kk.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-kk.tar.bz2 450776 SHA256:d2e76ae03aa714131274a614e4c2d2547bfbdac7170bd44e5410ba658960c6d7
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-km.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-km.tar.bz2 166982 SHA256:37689a3a6f6b0e8ddc072b7579a5e681bed76a4879a3f764cf354a7fefcb1273
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-kn.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-kn.tar.bz2 142800 SHA256:18935577ad0cb8ff13f76c35d758dd0c334a57807ed1425e3b3c1f838ef29f72
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-ko.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-ko.tar.bz2 421334 SHA256:a7687cfd9bc3b1b543927d1f31f3e4fd842c8e6a4408a01aa497b417ff7a8ca5
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-lij.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-lij.tar.bz2 188423 SHA256:e523a9c0d22f43b8d1e33211f6f64cefaf708c9514bd6408e3f148071f76056d
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-lt.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-lt.tar.bz2 588843 SHA256:84c2645dc4f920ec4676ea96e231d91a6d65922c11658329362f8b1a67e0d42c
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-lv.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-lv.tar.bz2 761468 SHA256:c24e3d1714684df3c95b50a16270a715f33a543264cbd8604e2328a99e36e6ce
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-mk.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-mk.tar.bz2 174659 SHA256:805865b1e5930e0100d394807b14b882e1478e919bdaa9dc23e9976bf1695915
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-mr.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-mr.tar.bz2 179201 SHA256:955854a86857a91527e6138b8cf88ce42373454a8094f4aae32565b37e37e89d
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-ms.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-ms.tar.bz2 192404 SHA256:6b999e932d584a1c4c1aabfc6e65327d8019a4028d2ff08367e9644820edfe73
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-my.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-my.tar.bz2 138886 SHA256:8fdcc76f4b6c092b1b4d9a326bca16b162efdac122eda734f113312f2984a585
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-nb-NO.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-nb-NO.tar.bz2 439048 SHA256:3875205346c2302e07ae7c23cb71b0dc5ced104a12a6912da8ddd080034ec8de
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-ne-NP.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-ne-NP.tar.bz2 158824 SHA256:3ce26db4ea00d291c31a64d75394d1c4acf981da41e7d4bf8c09eb9e916ae4b2
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-nl.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-nl.tar.bz2 1276649 SHA256:a106939db47269f8c567424a3bdc08f32e5adcc6896aa14bdd39616dcb518ac3
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-nn-NO.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-nn-NO.tar.bz2 442149 SHA256:492edbe4bc95261fadb6e9dcbd5606216e04ad4d2b60526aeaaa94ccb2e0a2e3
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-oc.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-oc.tar.bz2 298841 SHA256:b4fa913dc849e7cc46d307502356a407af4ce49de1bd3c4b6236a576e8c2e69f
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-pa-IN.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-pa-IN.tar.bz2 380227 SHA256:39415a2e3279702edbc7e448d22cce04d0778f05f612496bf42f36272a68eed1
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-pl.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-pl.tar.bz2 1758314 SHA256:50217df74d04e4beb7d5610e3886f729f47ceee2097cf8dfec288e8a9bf001ec
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-pt-BR.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-pt-BR.tar.bz2 653622 SHA256:f91c5eed6876467e03eb27fd70287c712b8427d9529c8e99781ab46210826a71
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-pt-PT.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-pt-PT.tar.bz2 690295 SHA256:986c31f43ddcd2133a0dc4177c296f841c11fd4a3dbd7242d0cad6b5163806cf
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-rm.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-rm.tar.bz2 874487 SHA256:f1453bff0b334ff32b64305cab5faba2101878d9f6ac02487062f91b4077fa91
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-ro.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-ro.tar.bz2 1112058 SHA256:eebeddaabb671a582a935c74f743713dca966539ea00c540081d222bc22a294b
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-ru.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-ru.tar.bz2 997285 SHA256:3a9abfd306f81a0ae986ef673ef1a8fd644c81d76c902fcd05ed52fba9892a0e
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-sat.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-sat.tar.bz2 306798 SHA256:cfb3b3499226b06f18a33dedcc3c0678852fb2865aaf660f42aab03c4a07be4f
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-sc.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-sc.tar.bz2 288553 SHA256:6e58a5a66e4d634819d44e2e60272f37b1748674394af31f4b8458fa651aec94
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-sco.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-sco.tar.bz2 149812 SHA256:9cdda6de661247f5e5ab9e3b0e496dd96b0b44763c2950cd0bbf8bef884dfc12
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-si.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-si.tar.bz2 211416 SHA256:9a7fab29270b6ffbf5209070b74d22bea82b2ab9d406cec022ff47802691b04c
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-sk.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-sk.tar.bz2 1400839 SHA256:c370bb26b0dca8f2b5b18c2785c05990ba5160e6cf6774248ee65b6d1d369512
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-skr.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-skr.tar.bz2 453212 SHA256:7e4a0db35184210a0ce072aadfa2d555e4317c867ef84b7edde1843fca7e9f6e
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-sl.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-sl.tar.bz2 1382149 SHA256:97700c78d5d912f20c182419dd5a5695dbbfc799d57d1d4d380531a70b882660
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-son.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-son.tar.bz2 121732 SHA256:d707dbd61609c02b3b79e336b0586a5c448376f9c2cf054cf900c4176d9b8155
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-sq.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-sq.tar.bz2 449534 SHA256:b78fa23ee013712f6302f54508803d17e4eb246d807d6ddde8f5d8830ab2b058
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-sr.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-sr.tar.bz2 2343318 SHA256:e98d561c956e8a89f6a77f58f06fba223b9bdbc907cad780b5d46402d801d2d4
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-sv-SE.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-sv-SE.tar.bz2 1689165 SHA256:a6d6cc0a53a83d4f6969d3be7d4a15f47604dfc5ad33ddaa9f580cc416af95f1
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-szl.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-szl.tar.bz2 167430 SHA256:2b876f1acba727fc802040afc3ba5b34997a06a49bf0203b268b5c8b7103b1cc
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-ta.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-ta.tar.bz2 451984 SHA256:734b4bf7b9b74b856bc94962c363df4a9ee6e8199b84b62bccb90b54a7f4acee
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-te.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-te.tar.bz2 191946 SHA256:c1c30337b9b00bf927d62ee80050dcb3e6c7b9649ef4476aa7c48e7225ca062f
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-tg.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-tg.tar.bz2 1231503 SHA256:3949d2e5c5ba29627b36cbe75e77fd2fe6c2c7201addd3ccd9d529da91d62329
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-th.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-th.tar.bz2 395145 SHA256:0e637957ea7af73968d6747b47fe6cefda367b67a6e97f4692ac1329b7a95231
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-tl.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-tl.tar.bz2 239972 SHA256:91775eccc56c4048a11510fb2499a999c68652ea85d17d0bf624c73dd5a39701
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-tr.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-tr.tar.bz2 10077722 SHA256:268afc11a63f6cd315c8d49e322cb809a9b313f3cc0a5fc8624a80a13e0aa3e3
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-trs.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-trs.tar.bz2 153856 SHA256:3102a38b168bbbc8d38bdc673e3979fddef0e90f6eb18cc85ca6600a67f00790
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-uk.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-uk.tar.bz2 1746528 SHA256:1a8ddba388827c13efb8715ea09799fc078e9c012ee77ba74dba1b9fe9bb60a1
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-ur.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-ur.tar.bz2 196264 SHA256:0da2addcaccfbc5cde40a89246a2bffe087d50b7c183af7d7323960a66c0192f
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-uz.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-uz.tar.bz2 133827 SHA256:734817b1cfc4171b827d69e1f15e74cf2066b307bdb2deb83da8a0e8e23aa637
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-vi.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-vi.tar.bz2 421952 SHA256:2444c426c9ad8eb4e5077f47f829b3499c0dddd614aa3b19b246dbb1e1ba2c6f
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-xh.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-xh.tar.bz2 298510 SHA256:461fac6177c680988f840b9bd07d0f3fa1773f517da35b2dd4b712d381c8385d
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-zh-CN.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-zh-CN.tar.bz2 419476 SHA256:0b1dce343acf206f3e8b4caadf2bad495ab2cbc9e4d93bd3be44ff0510b78205
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig-l10n-zh-TW.tar.bz2' firefox-esr_153.9.0esr.orig-l10n-zh-TW.tar.bz2 659102 SHA256:4e48dd5703471b3f628d1560b732aabc8b4ced1e99309456caf373095838c051
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr.orig.tar.xz' firefox-esr_153.9.0esr.orig.tar.xz 791581844 SHA256:6e7a8c0f8827b14f9eddd771b4b991f540fab18df5f703f257aa63b2af27d6e1
+'https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/updates/main/f/firefox-esr/firefox-esr_153.9.0esr-1%7edeb13u1.debian.tar.xz' firefox-esr_153.9.0esr-1~deb13u1.debian.tar.xz 173800 SHA256:c00ed9c6bc78aa3b26c07ffcd8c1176643bc8c761b67b313a5e4747360b0c2da
+
+=== freedoom ===
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/f/freedoom/freedoom_0.13.0-2.dsc' freedoom_0.13.0-2.dsc 2044 SHA256:f3f5a876ad9ec6cbdc87adcfc432b60fdfe09723248088a07ef9a12dc9642eea
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/f/freedoom/freedoom_0.13.0.orig.tar.gz' freedoom_0.13.0.orig.tar.gz 18520091 SHA256:860edb005bcf0b2acf29d10fd9130c91025301764a4d0d6dcffc503fdf8d2c77
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/f/freedoom/freedoom_0.13.0-2.debian.tar.xz' freedoom_0.13.0-2.debian.tar.xz 7540 SHA256:7ce76ab29cffcc392a2bc4207174ec647c022adc9de095ac92f11139902996b6
+=== glmark2-data ===
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/g/glmark2/glmark2_2023.01%2bdfsg-2.dsc' glmark2_2023.01+dfsg-2.dsc 2525 SHA256:994bf9ca8dbad1eebe7c48b5ccfffab6f718023887f94753b1a5ce63d5311d94
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/g/glmark2/glmark2_2023.01%2bdfsg.orig.tar.xz' glmark2_2023.01+dfsg.orig.tar.xz 7694940 SHA256:42348c91c96b8ae366fbf7334ebd33a2c0f7bf081a9b9a078cd9fa0218d97450
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/g/glmark2/glmark2_2023.01%2bdfsg-2.debian.tar.xz' glmark2_2023.01+dfsg-2.debian.tar.xz 6148 SHA256:7b42ad4423dae8b096c0878db2d057e02644fe69da09009df5c0bd0d49a16be3
+=== glmark2-wayland ===
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/g/glmark2/glmark2_2023.01%2bdfsg-2.dsc' glmark2_2023.01+dfsg-2.dsc 2525 SHA256:994bf9ca8dbad1eebe7c48b5ccfffab6f718023887f94753b1a5ce63d5311d94
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/g/glmark2/glmark2_2023.01%2bdfsg.orig.tar.xz' glmark2_2023.01+dfsg.orig.tar.xz 7694940 SHA256:42348c91c96b8ae366fbf7334ebd33a2c0f7bf081a9b9a078cd9fa0218d97450
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/g/glmark2/glmark2_2023.01%2bdfsg-2.debian.tar.xz' glmark2_2023.01+dfsg-2.debian.tar.xz 6148 SHA256:7b42ad4423dae8b096c0878db2d057e02644fe69da09009df5c0bd0d49a16be3
+=== libevent-2.1-7t64 ===
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libe/libevent/libevent_2.1.13-stable-1%7edeb13u1.dsc' libevent_2.1.13-stable-1~deb13u1.dsc 2366 SHA256:3b463c05c4c3a59bffadb1aebbede846b182a96ecaf0f25a0d248e69315c17bc
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libe/libevent/libevent_2.1.13-stable.orig.tar.gz' libevent_2.1.13-stable.orig.tar.gz 1126525 SHA256:f7e9383b8c0baa81b687e5b5eecc01beefaf1b19b64151d95ed61647fe7a315c
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libe/libevent/libevent_2.1.13-stable.orig.tar.gz.asc' libevent_2.1.13-stable.orig.tar.gz.asc 833 SHA256:d875a6a702adbd0bb28e99e0add5cd9558514d4167068374a3d1676fa9fb31e0
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libe/libevent/libevent_2.1.13-stable-1%7edeb13u1.debian.tar.xz' libevent_2.1.13-stable-1~deb13u1.debian.tar.xz 18148 SHA256:4fe2cae89d3596fb50381f68d1add2ca371f187b6f15c381e16e36e0f89b6102
+=== libfluidsynth3 ===
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/f/fluidsynth/fluidsynth_2.4.4%2bdfsg-1%2bdeb13u3.dsc' fluidsynth_2.4.4+dfsg-1+deb13u3.dsc 2654 SHA256:8ef4a9e7a4edd099a44b0aacb9aeb87a137a9e22f29df7e0f1b08b55d3360503
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/f/fluidsynth/fluidsynth_2.4.4%2bdfsg.orig.tar.xz' fluidsynth_2.4.4+dfsg.orig.tar.xz 1410540 SHA256:f2521f3c5107340e9f652d29f632a98c1f2d1a6e1736dfa0e6cfe2cc76125636
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/f/fluidsynth/fluidsynth_2.4.4%2bdfsg-1%2bdeb13u3.debian.tar.xz' fluidsynth_2.4.4+dfsg-1+deb13u3.debian.tar.xz 21588 SHA256:eca6ad0ba47ae5e68bee8f4d468e914b42a7e40294b883ebf2c7fa92e6f45814
+=== libinstpatch-1.0-2 ===
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libi/libinstpatch/libinstpatch_1.1.6-1.dsc' libinstpatch_1.1.6-1.dsc 2207 SHA256:b63494a11d0f0b2a691499cb8cc8324de98a98babb31ec72d96d6aa407a3cc51
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libi/libinstpatch/libinstpatch_1.1.6.orig.tar.gz' libinstpatch_1.1.6.orig.tar.gz 517513 SHA256:8e9861b04ede275d712242664dab6ffa9166c7940fea3b017638681d25e10299
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libi/libinstpatch/libinstpatch_1.1.6-1.debian.tar.xz' libinstpatch_1.1.6-1.debian.tar.xz 9016 SHA256:34625998f2a5fec9bc5dda1b09c3d382692525e439c5a7d80d8b16f300fbc6dd
+=== libnspr4 ===
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/n/nspr/nspr_4.36-1.dsc' nspr_4.36-1.dsc 2000 SHA256:0654be27e3cbe2ccc704b293effc12d05c6bbcb2c3da90de5c5ebf53734e6064
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/n/nspr/nspr_4.36.orig.tar.gz' nspr_4.36.orig.tar.gz 1036274 SHA256:55dec317f1401cd2e5dba844d340b930ab7547f818179a4002bce62e6f1c6895
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/n/nspr/nspr_4.36-1.debian.tar.xz' nspr_4.36-1.debian.tar.xz 11264 SHA256:f48d96dc446d689aaee085e827d7ef08d5cea850d4eea98080910f378880eeed
+=== libopenal-data ===
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/o/openal-soft/openal-soft_1.24.2-1.dsc' openal-soft_1.24.2-1.dsc 2389 SHA256:af19e9fbd78745f494bb13cfe7a92369c0bc50d60227245e51d606b0b1d3cfd1
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/o/openal-soft/openal-soft_1.24.2.orig.tar.gz' openal-soft_1.24.2.orig.tar.gz 1246875 SHA256:7efd383d70508587fbc146e4c508771a2235a5fc8ae05bf6fe721c20a348bd7c
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/o/openal-soft/openal-soft_1.24.2-1.debian.tar.xz' openal-soft_1.24.2-1.debian.tar.xz 12132 SHA256:81de07bdded43298221f34b43ffcebcd2f1c9a18092b38f0846198d590cc34a8
+=== libopenal1 ===
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/o/openal-soft/openal-soft_1.24.2-1.dsc' openal-soft_1.24.2-1.dsc 2389 SHA256:af19e9fbd78745f494bb13cfe7a92369c0bc50d60227245e51d606b0b1d3cfd1
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/o/openal-soft/openal-soft_1.24.2.orig.tar.gz' openal-soft_1.24.2.orig.tar.gz 1246875 SHA256:7efd383d70508587fbc146e4c508771a2235a5fc8ae05bf6fe721c20a348bd7c
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/o/openal-soft/openal-soft_1.24.2-1.debian.tar.xz' openal-soft_1.24.2-1.debian.tar.xz 12132 SHA256:81de07bdded43298221f34b43ffcebcd2f1c9a18092b38f0846198d590cc34a8
+=== libsdl2-net-2.0-0 ===
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libs/libsdl2-net/libsdl2-net_2.2.0%2bdfsg-3.dsc' libsdl2-net_2.2.0+dfsg-3.dsc 2359 SHA256:92a3f456977743f74f1eb59a2fb43ca38f8cfc6d4abab110847389206a5c2448
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libs/libsdl2-net/libsdl2-net_2.2.0%2bdfsg.orig.tar.xz' libsdl2-net_2.2.0+dfsg.orig.tar.xz 234920 SHA256:b2e3313dd6496041c85af3b2ce1c69c6627e2a7d5111101a9c86c5cfb38a8f61
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libs/libsdl2-net/libsdl2-net_2.2.0%2bdfsg-3.debian.tar.xz' libsdl2-net_2.2.0+dfsg-3.debian.tar.xz 6884 SHA256:c0e28a487053d96352278c5ac364a3898bc4909619b31c577bb34b8324cda68f
+=== libxmp4 ===
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libx/libxmp/libxmp_4.6.2-2.dsc' libxmp_4.6.2-2.dsc 1892 SHA256:5b2576a5104d0dc52fd1730559dac7a3428fa1a2f87f6f91399275e24098a673
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libx/libxmp/libxmp_4.6.2.orig.tar.gz' libxmp_4.6.2.orig.tar.gz 801091 SHA256:acac1705be2c4fb4d2d70dc05759853ba6aab747a83de576b082784d46f5a4b9
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libx/libxmp/libxmp_4.6.2-2.debian.tar.xz' libxmp_4.6.2-2.debian.tar.xz 6552 SHA256:3fe78c8b108101ee2db5d0137d8d247b0a27dfc7516449413f6640ddb2b82fd4
+=== libyyjson0 ===
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/y/yyjson/yyjson_0.10.0%2bds-1.dsc' yyjson_0.10.0+ds-1.dsc 2208 SHA256:8fa84b8b028afc1f74d11f7e193680a4049920b09c9e8b69433cbb76197a6c7c
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/y/yyjson/yyjson_0.10.0%2bds.orig.tar.xz' yyjson_0.10.0+ds.orig.tar.xz 980888 SHA256:ae6fde69a193e10afab426ef13f113d6903446405f9db9ee98bfb572bd6c961a
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/y/yyjson/yyjson_0.10.0%2bds-1.debian.tar.xz' yyjson_0.10.0+ds-1.debian.tar.xz 5528 SHA256:134ed5f62248209a4ec76c01869a004c6527c3e12f7c5342b045034e79d1de15
+=== timgm6mb-soundfont ===
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/t/timgm6mb-soundfont/timgm6mb-soundfont_1.3-5.dsc' timgm6mb-soundfont_1.3-5.dsc 2111 SHA256:e5df6847285db192536358460d70d62963b58a278832b2d17f67b62293351e30
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/t/timgm6mb-soundfont/timgm6mb-soundfont_1.3.orig.tar.gz' timgm6mb-soundfont_1.3.orig.tar.gz 5560953 SHA256:af8f3a00e416dfb262bcaa904a1c84df04a51b72bbc1313aed012bc754bdf99b
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/t/timgm6mb-soundfont/timgm6mb-soundfont_1.3-5.debian.tar.xz' timgm6mb-soundfont_1.3-5.debian.tar.xz 12960 SHA256:993893c5b6265a3f7972a38d055d450d08873d097a2a2c41b010bd1858cc068c
+=== woof-doom ===
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/w/woof-doom/woof-doom_15.2.0%2bdfsg-1.dsc' woof-doom_15.2.0+dfsg-1.dsc 2282 SHA256:d5e0ce8120fc21d1e82234efca12bab306c43c166e8c567272b9015647525bce
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/w/woof-doom/woof-doom_15.2.0%2bdfsg.orig.tar.xz' woof-doom_15.2.0+dfsg.orig.tar.xz 1252912 SHA256:005bbe1c695dfa96368d171d7d8c138dd1a643337bfeb0d5cb5eec2b909c96b2
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/w/woof-doom/woof-doom_15.2.0%2bdfsg-1.debian.tar.xz' woof-doom_15.2.0+dfsg-1.debian.tar.xz 12116 SHA256:3aef0292eb47d27cbe6d14b57f22312c9adc9fdd162837ec77d9d427d65b4276
+
+=== sudo ===
+https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/main/s/sudo/sudo_1.9.16p2-3+deb13u9.dsc sudo_1.9.16p2-3+deb13u9.dsc 2180 SHA256:8fb16ae595af0c04848d9b9cec83bee308c6cc3d61b0d272067217ba46380078
+https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/main/s/sudo/sudo_1.9.16p2.orig.tar.gz sudo_1.9.16p2.orig.tar.gz 5398419 SHA256:976aa56d3e3b2a75593307864288addb748c9c136e25d95a9cc699aafa77239c
+https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/main/s/sudo/sudo_1.9.16p2-3+deb13u9.debian.tar.xz sudo_1.9.16p2-3+deb13u9.debian.tar.xz 92792 SHA256:8e671c82bc011f808be35f73fc68368456d38d934cb371b50a67270513d650ab
+https://snapshot.debian.org/archive/debian-security/20261231T000000Z/pool/main/s/sudo/sudo_1.9.16p2-3+deb13u9_amd64.deb sudo_1.9.16p2-3+deb13u9_amd64.deb 2089364 SHA256:890f4df01c8d753988a4a11a950a34f7e8537e5406605b5451f6293efa4f94af
+Signed snapshot: 20261231T000000Z; Signed-By Debian archive keyring; Check-Valid-Until: no. Source version 1.9.16p2-3+deb13u9 (upstream 1.9.16p2, Debian revision 3+deb13u9). The .dsc is clearsigned; signature key ID 6852D7634180AAE6088C83EAD54D300C376391C9 (mh+debian-packages@zugschlus.de), made 2026-12-23. The Debian Sudo SCD key is not vendored in this tree, so cryptographic gpgv verification with that key is not claimed; the .dsc SHA256 and embedded checksums are recorded.
+
+=== openssh ===
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/o/openssh/openssh_10.0p1-7%2bdeb13u4.dsc' openssh_10.0p1-7+deb13u4.dsc 3763 SHA256:73fed3fd77d60925ed342bcb0afd3c037e4ea0d39333107bf617aa90f859910f
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/o/openssh/openssh_10.0p1.orig.tar.gz' openssh_10.0p1.orig.tar.gz 1972675 SHA256:021a2e709a0edf4250b1256bd5a9e500411a90dddabea830ed59cef90eb9d85c
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/o/openssh/openssh_10.0p1.orig.tar.gz.asc' openssh_10.0p1.orig.tar.gz.asc 833 SHA256:f71cf3240516ce59c2240532143982fcd97e2e286e6eb1eb6c3080a1ec012a04
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/o/openssh/openssh_10.0p1-7%2bdeb13u4.debian.tar.xz' openssh_10.0p1-7+deb13u4.debian.tar.xz 215600 SHA256:102e1065030c6002acabd7f896eeba1462bf54b4d7393bac34b0308312868ec6
+Signed snapshot: 20261231T000000Z; Signed-By Debian archive keyring; Check-Valid-Until: no. Source package openssh, binary version 1:10.0p1-7+deb13u4 (upstream 10.0p1, Debian revision 7+deb13u4), trixie main. The .dsc is clearsigned; signature made 2026-05-06 12:38:14 UTC by RSA key 374D8CE4DB96E9CBD4C0972A606D084E4683C079 ("Debian tag2upload service (key 1) <debian-tag2upload@lists.debian.org>", fingerprint 374D 8CE4 DB96 E9CB D4C0 972A 606D 084E 4683 C079). With the fetched public key, gpg --verify reports a good signature, but that key expired 2026-03-13 (after the signature) and is not vendored in this tree, so a currently valid/key-valid signature is not claimed; the .dsc SHA256 and embedded checksums match the downloaded tarballs. Maintainer: Debian OpenSSH Maintainers <debian-ssh@lists.debian.org>; upstream <https://www.openssh.com/>; license BSD-3-clause. Source offer: the snapshot URI plus `apt-get source openssh=1:10.0p1-7+deb13u4`; the AIO does not vendor the tarballs, and this ledger/NOTICE plus the snapshot is the provision record. The 14-package binary closure is in docs/aio-package-delta.txt.
+
+=== openssh14-closure ===
+# Source entries for the 14-package OpenSSH binary closure (11 source packages;
+# systemd provides systemd + libsystemd-shared, openssh provides the three
+# openssh-* binaries, dh-runit provides runit-helper).  All URIs are from the
+# signed Debian snapshot 20261231T000000Z (trixie/main).  The .dsc/orig/debian
+# hashes below are from the signed Sources index; per-.dsc signature keys are
+# not vendored, so per-file cryptographic verification is not claimed except
+# openssh above (fetched tag2upload key, good signature but key expired
+# 2026-03-13).  The AIO does not vendor source tarballs; the snapshot plus this
+# ledger/NOTICE is the provision record.
+=== libcbor (binary libcbor0.10 0.10.2-2) ===
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libc/libcbor/libcbor_0.10.2-2.dsc' libcbor_0.10.2-2.dsc 2156 SHA256:45d6e3f92a54584c5a19ea861095d04415d1eb380658a0e6ee61f690f378cba3
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libc/libcbor/libcbor_0.10.2.orig.tar.gz' libcbor_0.10.2.orig.tar.gz 289450 SHA256:e75f712215d7b7e5c89ef322a09b701f7159f028b8b48978865725f00f79875b
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libc/libcbor/libcbor_0.10.2-2.debian.tar.xz' libcbor_0.10.2-2.debian.tar.xz 6148 SHA256:85c84ec8bafc8369fddb183ddb4c173cb23b1fc5f57bdd94e2763c4bdbccc6ad
+Signed snapshot: 20261231T000000Z. Source version 0.10.2-2. Source offer: snapshot URI + `apt-get source libcbor=0.10.2-2`.
+=== libfido2 (binary libfido2-1 1.15.0-1+b1) ===
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libf/libfido2/libfido2_1.15.0-1.dsc' libfido2_1.15.0-1.dsc 2585 SHA256:eb792b5b55bfd5421ce9abb30797317767b9b3e5884a071ab31e16a39ba21aba
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libf/libfido2/libfido2_1.15.0.orig.tar.gz' libfido2_1.15.0.orig.tar.gz 670019 SHA256:abaab1318d21d262ece416fb8a7132fa9374bda89f6fa52b86a98a2f5712b61e
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libf/libfido2/libfido2_1.15.0.orig.tar.gz.asc' libfido2_1.15.0.orig.tar.gz.asc 228 SHA256:7b757a545a07c989c75528d884d863a52ba61a4cc94661338dbbb2b7e62560ee
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libf/libfido2/libfido2_1.15.0-1.debian.tar.xz' libfido2_1.15.0-1.debian.tar.xz 52960 SHA256:4c20c21cffd478556f2fd2ab1ab529fd75bc1fc499f0851a45af91f78c3b4626
+Signed snapshot: 20261231T000000Z. Source version 1.15.0-1 (binary +b1). Source offer: snapshot URI + `apt-get source libfido2=1.15.0-1`.
+=== systemd (binaries systemd 257.13-1~deb13u1, libsystemd-shared 257.13-1~deb13u1) ===
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/s/systemd/systemd_257.13-1%7edeb13u1.dsc' systemd_257.13-1~deb13u1.dsc 8696 SHA256:1b3405d671a82d1e20c9d99f52d4336aafe8543b28d04e91b7f1f586d3a667c7
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/s/systemd/systemd_257.13.orig.tar.gz' systemd_257.13.orig.tar.gz 16543653 SHA256:1eb7d5f9ff8a426ff880a3cded9ce819613ba8003ac5ddde9eca162f14ddabe7
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/s/systemd/systemd_257.13-1%7edeb13u1.debian.tar.xz' systemd_257.13-1~deb13u1.debian.tar.xz 183128 SHA256:9c6e435d613b996efcdb3b7dd9a4cebaa745333a3f64dc722f3fad646f1fdc1a
+Signed snapshot: 20261231T000000Z. Source version 257.13-1~deb13u1. Source offer: snapshot URI + `apt-get source systemd=257.13-1~deb13u1`.
+=== libtext-charwidth-perl (binary 0.04-11+b4; source 0.04-11) ===
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libt/libtext-charwidth-perl/libtext-charwidth-perl_0.04-11.dsc' libtext-charwidth-perl_0.04-11.dsc 2162 SHA256:8a4f6e7a44880f8b4dd8f3dc0c97a39c6fef979f99899de4962c9ccfe84a2577
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libt/libtext-charwidth-perl/libtext-charwidth-perl_0.04.orig.tar.bz2' libtext-charwidth-perl_0.04.orig.tar.bz2 8327 SHA256:2990c13c3f4a5479d7dbc5a94b86c23798cf0dc7df54ffe54e065f072558b6ed
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libt/libtext-charwidth-perl/libtext-charwidth-perl_0.04-11.debian.tar.xz' libtext-charwidth-perl_0.04-11.debian.tar.xz 3016 SHA256:2590d0b6ee7b9cea5396debb96190077210874b4847e844f9eb0d8a4d87ba19c
+Signed snapshot: 20261231T000000Z. Source version 0.04-11 (binary 0.04-11+b4). Source offer: snapshot URI + `apt-get source libtext-charwidth-perl=0.04-11`.
+=== libtext-wrapi18n-perl (binary 0.06-10) ===
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libt/libtext-wrapi18n-perl/libtext-wrapi18n-perl_0.06-10.dsc' libtext-wrapi18n-perl_0.06-10.dsc 1829 SHA256:726c08c23af488c28b70600a5c1632468f1535cb50dcd5255cc153a4f8558ed9
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libt/libtext-wrapi18n-perl/libtext-wrapi18n-perl_0.06.orig.tar.gz' libtext-wrapi18n-perl_0.06.orig.tar.gz 3797 SHA256:432c2a801efe9f12d631124c1163439eac4c99449ba13d80133c45ecacc627f5
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/libt/libtext-wrapi18n-perl/libtext-wrapi18n-perl_0.06-10.debian.tar.xz' libtext-wrapi18n-perl_0.06-10.debian.tar.xz 3452 SHA256:751073476ee62cc3430ff0afcab74a4e02b432199d7612e1fd63105fc89ec378
+Signed snapshot: 20261231T000000Z. Source version 0.06-10. Source offer: snapshot URI + `apt-get source libtext-wrapi18n-perl=0.06-10`.
+=== tcp-wrappers (binary libwrap0 7.6.q-36) ===
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/t/tcp-wrappers/tcp-wrappers_7.6.q-36.dsc' tcp-wrappers_7.6.q-36.dsc 1354 SHA256:baefdf5420748c58b9239508d0baf4a04dc6728fb92496af7a55c36578a6b58d
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/t/tcp-wrappers/tcp-wrappers_7.6.q.orig.tar.gz' tcp-wrappers_7.6.q.orig.tar.gz 99438 SHA256:9543d7adedf78a6de0b221ccbbd1952e08b5138717f4ade814039bb489a4315d
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/t/tcp-wrappers/tcp-wrappers_7.6.q-36.debian.tar.xz' tcp-wrappers_7.6.q-36.debian.tar.xz 43656 SHA256:b795bef572b0351d5e707e3d7e8a77b1eb3819ad9b508895ff1fc9a826b6cfa4
+Signed snapshot: 20261231T000000Z. Source version 7.6.q-36. Source offer: snapshot URI + `apt-get source tcp-wrappers=7.6.q-36`.
+=== wtmpdb (binary libwtmpdb0 0.73.0-3+deb13u1) ===
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/w/wtmpdb/wtmpdb_0.73.0-3%2bdeb13u1.dsc' wtmpdb_0.73.0-3+deb13u1.dsc 2342 SHA256:fee4cb945c1ca7ab4fae769bc0545bbb93e3dd2b3725a3a129b5d38dabbfd036
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/w/wtmpdb/wtmpdb_0.73.0.orig.tar.gz' wtmpdb_0.73.0.orig.tar.gz 41082 SHA256:6d77454bf196e07fa3b43c1b4346ce608af147c22486889d61bc1c74fc1a8f5e
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/w/wtmpdb/wtmpdb_0.73.0-3%2bdeb13u1.debian.tar.xz' wtmpdb_0.73.0-3+deb13u1.debian.tar.xz 13084 SHA256:becebb935a760c8cd5cc24113e6a8133fbac685ecbdc649f34470cb98d86a728
+Signed snapshot: 20261231T000000Z. Source version 0.73.0-3+deb13u1. Source offer: snapshot URI + `apt-get source wtmpdb=0.73.0-3+deb13u1`.
+=== dh-runit (binary runit-helper 2.16.4, native) ===
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/d/dh-runit/dh-runit_2.16.4.dsc' dh-runit_2.16.4.dsc 1786 SHA256:92be1e98f447d58e20c312e3876eaddfe78028b8b7e5c9da4e79297b6b901a96
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/d/dh-runit/dh-runit_2.16.4.tar.xz' dh-runit_2.16.4.tar.xz 18432 SHA256:48cf4bd09be628c49aa3081a96a2140164b841ce60be9c91ec3070fa957157bd
+Signed snapshot: 20261231T000000Z. Source version 2.16.4 (native; no debian tar split). Source offer: snapshot URI + `apt-get source dh-runit=2.16.4`.
+=== sensible-utils (binary 0.0.25, native) ===
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/s/sensible-utils/sensible-utils_0.0.25.dsc' sensible-utils_0.0.25.dsc 1718 SHA256:7d0deb8fca88c2e095a838b4ba2443c5c07f1501907b331a7ef051178c90a5a8
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/s/sensible-utils/sensible-utils_0.0.25.tar.xz' sensible-utils_0.0.25.tar.xz 76132 SHA256:b905fcb981397db693bbcdda2ba9af712552a092f3bacd621112ccc98ddce4bd
+Signed snapshot: 20261231T000000Z. Source version 0.0.25 (native; no debian tar split). Source offer: snapshot URI + `apt-get source sensible-utils=0.0.25`.
+=== ucf (binary 3.0052, native) ===
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/u/ucf/ucf_3.0052.dsc' ucf_3.0052.dsc 1512 SHA256:9117f54533d23ad74371e91c3038e13b1aa0fabd51a382f47a5af81e9b5ee591
+'https://snapshot.debian.org/archive/debian/20261231T000000Z/pool/main/u/ucf/ucf_3.0052.tar.xz' ucf_3.0052.tar.xz 71488 SHA256:94130b4840618a65543ca4c12f4de062081008f42f36d0abfbd75098ebe9a7eb
+Signed snapshot: 20261231T000000Z. Source version 3.0052 (native; no debian tar split). Source offer: snapshot URI + `apt-get source ucf=3.0052`.

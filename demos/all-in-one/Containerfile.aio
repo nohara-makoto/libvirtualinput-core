@@ -1,0 +1,143 @@
+# syntax=docker/dockerfile:1
+# All-in-One single OCI image: main (desktop/Sunshine/libvirtualinput) + MWS
+# web application/static, with a single PID1 and /data persistence.
+#
+# Build (rootless, normal user; no host privileges/devices):
+#   podman build -f Containerfile.aio -t localhost/libvirtualinput-aio:dev .
+#
+# The two public 2-container images are immutable inputs.  Only the MWS
+# application binary and static tree are copied; MWS server state/config is
+# deliberately NOT copied and is instead the persistent /data/mws symlink.
+#
+# Input pins: b9dda8e7…/57958393… are the anonymous-verified remote manifests
+# (configs 6cac654d…/9150e2ba…, matching the local platform images).  The
+# literal platform digests da0d5647…/01f17d14… are not anonymously retrievable
+# ("manifest unknown"); they are recorded below as literal fallbacks only.
+FROM ghcr.io/nohara-makoto/libvirtualinput-demo-main@sha256:b9dda8e72c9f9c08b0571509b829de170e955769114781330ebcdb8b2eb674c6 AS main
+FROM ghcr.io/nohara-makoto/libvirtualinput-demo-web@sha256:579583935446db24a32215089402eb726242f38f3585d679a33478db0cbdb2b1 AS mws
+FROM main AS final
+
+# Build-time root for filesystem/layout setup; the final runtime user is 1000.
+USER root
+
+# MWS real application + static only.  The MWS server directory is not copied:
+# /moonlight-web/server is a symlink to the persistent /data/mws below.
+COPY --from=mws /moonlight-web/web-server /moonlight-web/web-server
+COPY --from=mws /moonlight-web/static /moonlight-web/static
+RUN rm -rf /moonlight-web/server && ln -s /data/mws /moonlight-web/server
+
+# Account home stays /home/vinput (passwd), but the real directory is persistent.
+RUN rm -rf /home/vinput && ln -s /data/home /home/vinput
+
+# Sunshine compatibility: the stack uses XDG_STATE_HOME, and legacy scripts
+# may use /tmp/state.  The entrypoint recreates this symlink if /tmp is tmpfs.
+RUN rm -rf /tmp/state && ln -s /data/sunshine /tmp/state
+
+# Persistent data skeleton.  A named volume copies this empty skeleton/ownership
+# up on first use; the entrypoint never recursively chmod/chowns existing data.
+RUN mkdir -p /data/home /data/sunshine /data/mws /data/apps /data/steam \
+    && chown -R 1000:1000 /data
+
+# Reused/adapted public scripts (MPL-2.0): the unified stack, the HTTPS demo
+# setup, and the normal PIN pairing helper.  The AIO PID1 is below.
+COPY aio-entrypoint.sh /usr/local/bin/aio-entrypoint.sh
+COPY launcher/demo-setup.sh /usr/local/bin/demo-setup-https.sh
+COPY launcher/demo-cert.sh /usr/local/bin/demo-cert.sh
+COPY launcher/quickstart-pair.py /usr/local/bin/quickstart-pair.py
+COPY launcher/aio-mws-run.sh /usr/local/bin/aio-mws-run.sh
+COPY launcher/aio-consumer-run.sh /usr/local/bin/aio-consumer-run
+COPY launcher/aio-merge-menu.py /usr/local/bin/aio-merge-menu.py
+# Patched runtime files: mode-aware stack (ephemeral ready/failure, user
+# sunshine.conf preservation), menu-safe session (atomic menu/merge, no .tmp),
+# and the menu helper with generator-absence fallback.
+COPY launcher/stack-unified.sh /usr/local/bin/stack-unified.sh
+COPY launcher/session-unified.sh /usr/local/bin/session-unified.sh
+COPY launcher/labwc-menu-pipe.py /usr/local/bin/labwc-menu-pipe.py
+COPY launcher/aio-merge-rc.py /usr/local/bin/aio-merge-rc.py
+COPY launcher/aio-sunshine-conf-merge.sh /usr/local/bin/aio-sunshine-conf-merge.sh
+# B3/B4 checks: independent GL/Vulkan + desktop/WAD/vkcube args, and the
+# 15-package delta / no-Wine-Emulators / hygiene check used by preflight.
+COPY scripts/aio-menu-check.py /usr/local/bin/aio-menu-check.py
+COPY scripts/aio-image-check.sh /usr/local/bin/aio-image-check.sh
+COPY scripts/aio-mws-state-check.py /usr/local/bin/aio-mws-state-check.py
+# Restored demo applications: playable Doom (Woof + Freedoom), OpenGL
+# (glmark2-wayland), Vulkan (vkcube), web browser, and their menu entries.
+# /data/apps and /data/steam remain the user/persistent app locations.
+RUN apt-get update \
+    && printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d \
+    && chmod 0755 /usr/sbin/policy-rc.d \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        woof-doom freedoom glmark2-wayland vulkan-tools mesa-utils firefox-esr \
+        sudo openssh-server \
+    && rm -f /usr/sbin/policy-rc.d \
+    && rm -f /etc/ssh/ssh_host_* /etc/ssh/ssh_host_*.pub \
+    && rm -f /etc/systemd/system/sshd.service /etc/systemd/system/sshd@.service \
+              /etc/systemd/system/sshd-keygen.service \
+              /etc/systemd/system/multi-user.target.wants/ssh.service \
+              /etc/systemd/system/sshd.service.wants/sshd-keygen.service \
+              /etc/systemd/system/sshd@.service.wants/sshd-keygen.service \
+              /etc/systemd/system/ssh.socket.wants/sshd-keygen.service \
+    && rm -rf /run/sshd /var/run/sshd \
+    && rm -rf /var/lib/apt/lists/*
+# Dedicated SSH guest for public-key terminal/SFTP (default AIO_SSH_USER).
+# vinput remains the standard demo user with rootless sudo; the guest has no
+# sudo, no root login, and password auth is disabled (empty password with
+# PermitEmptyPasswords no).  UID 1001/GID 1000 (free in the pinned base).
+RUN useradd -u 1001 -g 1000 -M -d /home/aio-sftp -s /bin/sh aio-sftp \
+    && passwd -d aio-sftp
+# vinput-only disposable-demo sudoers (NOPASSWD, no fixed root password).
+# Strict runtime (cap-drop ALL/nnp/read-only/user 1000) prohibits this escalation.
+COPY config/sudoers.vinput /etc/sudoers.d/vinput
+# OPTIONAL disposable-sandbox SSH/SFTP launcher (not enabled by default; single
+# 8080 remains the standard port).  Requires the optional openssh-server package.
+COPY launcher/aio-sshd-sandbox.sh /usr/local/bin/aio-sshd-sandbox.sh
+# Built-in explicit demo-shell SSH launcher (AIO_SSH_MODE=demo-shell).  Not
+# started by default; the standard quickstart remains single-port 8080.  The
+# package above is installed in the same build RUN with postinst auto-start/key
+# generation suppressed and all generated host keys removed in that layer.
+COPY launcher/aio-sshd-demo-shell.sh /usr/local/bin/aio-sshd-demo-shell.sh
+COPY apps/desktop/t7g /usr/share/applications/t7g
+COPY scripts/aio-preflight.sh /usr/local/bin/aio-preflight.sh
+RUN chmod 0755 /usr/local/bin/aio-entrypoint.sh \
+              /usr/local/bin/demo-setup-https.sh \
+              /usr/local/bin/demo-cert.sh \
+              /usr/local/bin/quickstart-pair.py \
+              /usr/local/bin/aio-mws-run.sh \
+              /usr/local/bin/aio-consumer-run \
+              /usr/local/bin/aio-merge-menu.py \
+              /usr/local/bin/aio-preflight.sh \
+              /usr/local/bin/stack-unified.sh \
+              /usr/local/bin/session-unified.sh \
+              /usr/local/bin/labwc-menu-pipe.py \
+              /usr/local/bin/aio-merge-rc.py \
+              /usr/local/bin/aio-sunshine-conf-merge.sh \
+              /usr/local/bin/aio-menu-check.py \
+              /usr/local/bin/aio-image-check.sh \
+              /usr/local/bin/aio-mws-state-check.py \
+              /usr/local/bin/aio-sshd-sandbox.sh \
+              /usr/local/bin/aio-sshd-demo-shell.sh \
+    && chmod 0440 /etc/sudoers.d/vinput \
+    && python3 -m py_compile /usr/local/bin/quickstart-pair.py /usr/local/bin/aio-merge-menu.py /usr/local/bin/aio-merge-rc.py /usr/local/bin/labwc-menu-pipe.py /usr/local/bin/aio-menu-check.py /usr/local/bin/aio-mws-state-check.py \
+    && python3 /usr/local/bin/labwc-menu-pipe.py full > /tmp/aio-menu-check.xml \
+    && python3 /usr/local/bin/aio-menu-check.py --root / --menu /tmp/aio-menu-check.xml
+
+# The fixed acceptance image is 462 packages/38 layers and is built from the
+# pinned inputs below; this recipe documents that build.  Do not relabel or
+# rebuild the fixed acceptance image to change its config/diffIDs.
+# Public distribution source label: the fixed acceptance image retains its
+# original private source label/config; a public rebuild from this clean source
+# uses the public repo URL below.  The fixed image config/diffIDs stay unchanged.
+LABEL org.libvirtualinput.aio="1" \
+      org.libvirtualinput.main_platform_digest="sha256:b9dda8e72c9f9c08b0571509b829de170e955769114781330ebcdb8b2eb674c6" \
+      org.libvirtualinput.mws_platform_digest="sha256:579583935446db24a32215089402eb726242f38f3585d679a33478db0cbdb2b1" \
+      org.libvirtualinput.main_literal_platform_digest="sha256:da0d56478f26ca079a1cad4c617d1c7e5e9d6b10a23e6f8ab5153661d732b3c0" \
+      org.libvirtualinput.mws_literal_platform_digest="sha256:01f17d146cf2f6745bd4a2b77d7fa2db33126180de51f42f740525841ab14e0f" \
+      org.libvirtualinput.main_packages="432" \
+      org.libvirtualinput.mws_packages="78" \
+      org.libvirtualinput.aio_packages="462" \
+      org.opencontainers.image.source="https://github.com/nohara-makoto/libvirtualinput-aio-demo" \
+      org.opencontainers.image.licenses="MPL-2.0 AND GPL-3.0 AND MIT AND BSD-3-Clause AND BSD-2-Clause AND Apache-2.0"
+
+USER 1000:1000
+EXPOSE 8080
+ENTRYPOINT ["/usr/local/bin/aio-entrypoint.sh"]

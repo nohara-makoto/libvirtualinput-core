@@ -1,0 +1,11 @@
+# Local disposable-demo sudoers for the vinput user only.
+# NO fixed root password.  NOPASSWD means the vinput user can run the listed
+# (here: all) commands as root inside the container without a password.
+# This is intentional only for the standard editable/sandbox demo (rootless
+# userns, writable rootfs, minimal CAPs for sudo/apt).  The strict profile runs
+# the same image with --cap-drop=ALL --security-opt no-new-privileges
+# --read-only --user 1000:1000, which removes the needed caps/write access and
+# therefore prohibits this sudo escalation.  Do not use this file with a public
+# service/production or a rootful/host-privileged runtime; no direct sshd root
+# login and no fixed credentials are used.
+vinput ALL=(ALL) NOPASSWD: ALL

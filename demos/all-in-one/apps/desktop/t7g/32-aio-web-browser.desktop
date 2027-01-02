@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Web Browser
+Comment=Firefox ESR for the desktop/web UI
+Exec=firefox-esr
+Icon=firefox-esr
+Terminal=false
+Categories=Network;WebBrowser;
+Keywords=browser;internet;web;
+X-T7G-Category=Accessories
