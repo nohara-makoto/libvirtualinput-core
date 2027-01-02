@@ -24,7 +24,7 @@ Actual protocol map observed for the pinned v3 image:
 | `48010` | RTSP TCP | TCP listener is present in the container (`0.0.0.0:48010`) and on the host (`127.0.0.1:48010` via rootlessport).  Idle `OPTIONS /`/`DESCRIBE /` returning empty/connection reset is the expected Sunshine 30662b32 `src/rtsp.cpp` `handle_accept` L514-539 behavior (idle TCP closed without a pending launch), not a fault; actual stream/session requires a native pair/launch.  UDP app session/stream/input/FF remain unconfirmed. |
 | `47990` | HTTPS Sunshine admin/API | HTTP Basic auth `demo:demo` for the admin/API.  `/api/pin` returns 200 with the server certificate as CA and `demo:demo` (`{"pairings":[]}`); `/api/apps` returns 200 JSON; `/` returns the 200 Sunshine SPA HTML.  `/api/hosts` returns 404 in this build (route/auth note; the MWS API is separate and works on its own port). |
 | `47998`-`48000` UDP | Media/control UDP | The container's UDP media/control ports were not bound before or after the RTSP attempt.  Host UDP `47998`-`48000` are rootlessport forwards (port forwarding), not application media/control sockets. |
-| `18096` | Optional Web/admin -> container `8080` (the same-port exception) | MWS web server.  The MWS API inside the container on `8080` works (`/api/login` 200, `/api/hosts` 200 NDJSON, `/api/apps` 200).  A published `18096` `/api/hosts` with the session cookie returned 401 in the worker test; that 401 means the published 18096 web UI/API was not actually verified through that path.  Use the container's `8080` or the web UI flow.  The default single 8080 web service is unchanged. |
+| `18096` | Optional Web/admin -> container `8080` (the same-port exception) | MWS web server.  The MWS API inside the container on `8080` works (`/api/login` 200, `/api/hosts` 200 NDJSON, `/api/apps` 200).  A published `18096` `/api/hosts` with the session cookie returned 401 in the test run; that 401 means the published 18096 web UI/API was not actually verified through that path.  Use the container's `8080` or the web UI flow.  The default single 8080 web service is unchanged. |
 
 The image metadata inspected for the fixed AIO image declares `8080/tcp`
 only; the entrypoint defaults `PORT=47989` and
@@ -69,7 +69,7 @@ persists.  For a persistent container, omit `--rm` or restart with the same
 volume.  The container is the trial handoff artifact; do not reuse the owner
 18095 AIO/data or other in-use volumes/ports.
 
-## Readiness / endpoint check / handoff (this iteration)
+## Readiness / endpoint check / handoff
 
 1. Before starting, check that the target TCP/UDP ports are free and that the
    named volume is new/empty.  Start the complete command above, then wait for
@@ -183,7 +183,10 @@ label means the assembly unit did not run the source build, not that the
 patch is absent; the provenance is mixed/inherited (self-patched production
 81c32f38... vs the old strip result 874d83df...), and the functional
 evdev_legacy measurement is pending.  No separate build is asserted for the
-current v3.  The #6454 body's "includes separate compatibility patches" is
+current v3.  The existing v3 image is used as-is; no rebuild/registry
+update; the only rebuild is the small ff_producer fixture.  The upstream
+PR description is not re-posted; it should distinguish patch provenance
+from functional unmeasured.  The #6454 body's "includes separate compatibility patches" is
 supported for the production/two-container build 81c32f38... (self-patched
 P13b per NOTICE/FILE-LICENSES/REPRO-MANIFEST); the AIO runtime 874d83df...
 has the P13-related strings, but full functional inclusion is not measured.
@@ -207,8 +210,11 @@ Existing FF tester/producer (current public v3; no rebuild/FF sent):
 
 - `tests/upstream/p13c/ff_producer.c` / `run.sh`: E2E producer; usage
   `ff_producer <node> <scenario> [args...]`.  The `pulse S W [hold_ms]`
-  scenario (source L165-170; optional hold_ms added and compile-verified)
-  plays S/W, stops, observes zero, and erases.  The default `pulse S W` is
+  scenario (source L165-170) has an optional hold_ms; the hold/argument
+  validation now runs before device open/upload/play.  Invalid hold/args
+  (non-integer, outside 500-3000, too many/missing S/W) exit with the
+  usage/error before the open; valid/default pass validation then open.
+  It plays S/W, stops, observes zero, and erases.  The default `pulse S W` is
   500 ms play -> STOP -> ERASE; `pulse S W <hold_ms>` (bounded 500-3000 ms)
   uses the same fd, explicit STOP, a 900 ms zero observation, ERASE, and a
   300 ms tail.  `explicit_stop` is left-only play/STOP/zero/ERASE;
@@ -225,10 +231,19 @@ Existing FF tester/producer (current public v3; no rebuild/FF sent):
   left-only-stop-right-only-stop; `pulse`/`explicit_stop` cover the
   left-only stop and `seq_rl`/`seq` cover right/left sequences.  A single
   invocation for that exact order would need a new scenario (not added).
-  The modified ff_producer compiles as a glibc dynamic x86-64 ELF
-  (`/tmp/opencode/ff_producer_hold`, BuildID
-  9f16246e9662a952a7187aaeb0e8d495dd907d7f77de...) and the existing p13c
-  parser selftests pass.
+  The modified ff_producer compiles as a glibc dynamic x86-64 ELF.  The
+  current owner prebuilt `/tmp/opencode/ff_producer_hold2` (BuildID
+  18db3a85ef536b30bbd6b2497d47b4e250ebad3f, SHA
+  32e07fe56c2e8602a0a8b2247cd043a693387730387c2ea089cd0a7b8d16e37a,
+  size 16992) was used for the invalid-arg/usage/compile/parser checks
+  without a real device: hold 400/abc and too-many/missing S/W exited with
+  the usage/error before the open (no open perror), while valid/default
+  passed validation then failed at the open with no real device.  The
+  existing p13c parser selftests pass.  General-user build: from source,
+  `gcc -O2 -Wall -Wextra -o ff_producer
+  tests/upstream/p13c/ff_producer.c` (glibc dynamic); the current owner
+  procedure uses the prebuilt `/tmp/opencode/ff_producer_hold2`, while
+  general users should build from source.
 - Actual container tool/path/compatibility (read-only): vinputd/vinputctl are
   present at `/opt/libvirtualinput/public-core-0.1.0/bin/` (and
   `/opt/libvirtualinput/current/bin/vinputctl` via
@@ -238,16 +253,18 @@ Existing FF tester/producer (current public v3; no rebuild/FF sent):
   `/opt/libvirtualinput/public-core-0.1.0/lib/libvinput-preload.so` (and
   i386).  ff_producer/pad_rumble are not in the container.  After the
   owner's trial ends, copy the built binary in (e.g.
-  `podman cp /tmp/opencode/ff_producer_hold lvi-native-check:/tmp/ff_producer`)
+  `podman cp /tmp/opencode/ff_producer_hold2 lvi-native-check:/tmp/ff_producer`)
   and run as UID 1000 through the container's consumer path, e.g.
   `podman exec -u 1000 lvi-native-check /usr/local/bin/aio-consumer-run /tmp/ff_producer <node> pulse 40000 0`
   (or the direct env with the correct 64-bit preload and
   `VINPUT_SOCKET=/tmp/aio-runtime/control.sock`), select the real virtual pad
   FF node with `vinputctl list --json`, and use left/right `pulse` once each
   with a gap; `pulse 40000 0 2000` / `pulse 0 40000 2000` for a 2 s hold if
-  needed.  Do not write the host-only relative `build/pad_rumble` path as
-  the container command.  Do not send FF to the real node during the owner's
-  session.
+  needed.  General users should build their own `ff_producer` from source
+  as above and copy that binary; the current owner procedure uses the
+  prebuilt `/tmp/opencode/ff_producer_hold2`.  Do not write the host-only
+  relative `build/pad_rumble` path as the container command.  Do not send
+  FF to the real node during the owner's session.
 - `tests/tools/pad_rumble.c` / built `build/pad_rumble`: SDL gamecontroller
   rumble by index, usage `pad_rumble <index> <strong> <weak> [ms]`, prints
   `RUMBLE_RC`.  It closes/quits immediately after SDL_GameControllerRumble
@@ -262,6 +279,28 @@ Existing FF tester/producer (current public v3; no rebuild/FF sent):
   or send is made.  The current trial container/stream is not touched.  No
   unnecessary rebuild/re-pull/endpoint retest was done; preserve the existing
   Web 18095/other environment.
+
+### Post-trial FF switching runbook (do not run now)
+
+After the owner's native stream trial ends, and only with the owner's
+permission:
+1. Stop only the current container (`podman stop lvi-native-check`; with
+   `--rm` it is removed; the dedicated volume `lvi-native-check-data`
+   remains).  Do not touch other containers/18095/other environment.
+2. Run the same exact v3 digest, same loopback ports, and same dedicated
+   volume, adding
+   `-e SUNSHINE_SWITCH_RUMBLE_MODE=evdev_legacy -e GAMEPAD=switch` to the
+   run command; wait for `LVI_READY` and read back the real config
+   (`gamepad=switch`, `switch_rumble_mode=evdev_legacy`).
+3. Copy the fixture into the container (post-trial only), reconnect the
+   owner, and run the real physical FF test with the owner selecting the
+   real virtual pad node during the native stream.
+
+Do not run this now.  Until the owner's permission, do not restart on the
+same port or start another pair/stream.  The FF trial is operated by the
+owner during the native stream with the real node selection.  First trial:
+expect the existing pairing to be saved; if it fails, use a new PIN.  The
+owner's operation is later.
 
 Physical FF notes:
 
@@ -324,9 +363,19 @@ Physical FF notes:
   production/two-container build 81c32f38...; the AIO runtime 874d83df...
   has the P13-related strings but full functional inclusion is not measured.
   If truly missing, prepare the diff reason/next build proposal only; no
-  public changes now.  The ff_producer optional hold_ms was compile-verified
-  (glibc dynamic ELF, BuildID 9f16246e...) and the existing p13c parser
-  selftests pass; the container has vinputd/vinputctl at
+  public changes now.  The ff_producer optional hold_ms validation was
+  moved before device open/upload/play; the modified source compiles as a
+  glibc dynamic x86-64 ELF, the current owner prebuilt
+  `/tmp/opencode/ff_producer_hold2` (BuildID 18db3a85ef536b30bbd6b2497d47b4e250ebad3f)
+  passed the invalid-arg/usage/compile/parser checks without a real device
+  (invalid hold/args exited before the open; valid/default passed validation
+  then failed at the open with no real device), and the existing p13c parser
+  selftests pass.  The existing v3 image is used as-is; no rebuild/registry
+  update; the only rebuild is the small ff_producer fixture.  The upstream
+  PR description is not re-posted; it should distinguish patch provenance
+  from functional unmeasured.  The post-trial runbook is documented but not
+  executed; the current container must not be stopped, and no restart
+  without the owner's permission.  The container has vinputd/vinputctl at
   `/opt/libvirtualinput/public-core-0.1.0/bin`, UID 1000,
   `/tmp/aio-runtime/control.sock`, and the 64-bit preload, but no
   ff_producer/pad_rumble; the post-trial podman cp/consumer-run procedure is
@@ -340,4 +389,5 @@ Physical FF notes:
   containers/volumes/ports/GPU/LFM3; the disposable `lvi-native-check` /
   `lvi-native-check-data` are new and owned by this test.  No deletions of
   owner resources; no public image/tag changes.  No FF was sent; no
-  rebuild/re-pull/endpoint retest was done.
+  rebuild/re-pull/endpoint retest was done except the small ff_producer
+  fixture compile/usage checks; no registry update.
