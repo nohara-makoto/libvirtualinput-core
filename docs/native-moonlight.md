@@ -19,12 +19,12 @@ Actual protocol map observed for the pinned v3 image:
 
 | Host port | Protocol / service | Notes |
 |---|---|---|
-| `47984` | HTTPS Sunshine endpoint | Client certificate required.  Without one the TLS handshake fails with `tlsv13 alert certificate required`.  The AIO demo certificate is self-signed (`CA:FALSE`, SAN `localhost`/`127.0.0.1`).  `/serverinfo` returns 200 XML when presented with the MWS pair client certificate.  `/serverinfo.xml` is not the route (it returns a 404 XML). |
-| `47989` | HTTP Sunshine endpoint | `/serverinfo` returns 200 XML.  `/serverinfo.xml` is not the route (it returns a 404 XML).  The XML reports `HttpsPort` 47984 and `ExternalPort` 47989. |
-| `47990` | HTTPS Sunshine admin/API | `/api/pin` returns 200 with the server certificate as CA and `demo:demo` (`{"pairings":[]}`); `/api/apps` returns 200 JSON; `/` returns the 200 Sunshine SPA HTML.  `/api/hosts` returns 404 in this build (route/auth note; the MWS API is separate and works on its own port). |
-| `48010` | RTSP TCP | TCP listener is present in the container (`0.0.0.0:48010`) and on the host (`127.0.0.1:48010` via rootlessport).  Worker-side `OPTIONS /` and `DESCRIBE /` returned empty responses/connection reset, so the RTSP application handshake on `/` was not obtained in this test.  Actual stream/session requires the Moonlight client/token. |
+| `47989` | HTTP Sunshine endpoint | `/serverinfo` returns 200 XML; `/serverinfo.xml` is not the route (404 XML).  The XML reports `HttpsPort` 47984 and `ExternalPort` 47989. |
+| `47984` | HTTPS Sunshine endpoint | Client certificate required; without one the TLS handshake fails with `tlsv13 alert certificate required`.  The AIO demo certificate is self-signed (`CA:FALSE`, SAN `localhost`/`127.0.0.1`).  `/serverinfo` returns 200 XML with the MWS pair client certificate; `/serverinfo.xml` is not the route (404 XML). |
+| `48010` | RTSP TCP | TCP listener is present in the container (`0.0.0.0:48010`) and on the host (`127.0.0.1:48010` via rootlessport).  Idle `OPTIONS /`/`DESCRIBE /` returning empty/connection reset is the expected Sunshine 30662b32 `src/rtsp.cpp` `handle_accept` L514-539 behavior (idle TCP closed without a pending launch), not a fault; actual stream/session requires a native pair/launch.  UDP app session/stream/input/FF remain unconfirmed. |
+| `47990` | HTTPS Sunshine admin/API | HTTP Basic auth `demo:demo` for the admin/API.  `/api/pin` returns 200 with the server certificate as CA and `demo:demo` (`{"pairings":[]}`); `/api/apps` returns 200 JSON; `/` returns the 200 Sunshine SPA HTML.  `/api/hosts` returns 404 in this build (route/auth note; the MWS API is separate and works on its own port). |
 | `47998`-`48000` UDP | Media/control UDP | The container's UDP media/control ports were not bound before or after the RTSP attempt.  Host UDP `47998`-`48000` are rootlessport forwards (port forwarding), not application media/control sockets. |
-| `18096` | Optional Web/admin -> container `8080` | MWS web server.  The MWS API inside the container on `8080` works (`/api/login` 200, `/api/hosts` 200 NDJSON, `/api/apps` 200).  A published `18096` `/api/hosts` with the session cookie returned 401 in the worker test; use the container's `8080` or the web UI flow.  The default single 8080 web service is unchanged. |
+| `18096` | Optional Web/admin -> container `8080` (the same-port exception) | MWS web server.  The MWS API inside the container on `8080` works (`/api/login` 200, `/api/hosts` 200 NDJSON, `/api/apps` 200).  A published `18096` `/api/hosts` with the session cookie returned 401 in the worker test; that 401 means the published 18096 web UI/API was not actually verified through that path.  Use the container's `8080` or the web UI flow.  The default single 8080 web service is unchanged. |
 
 The image metadata inspected for the fixed AIO image declares `8080/tcp`
 only; the entrypoint defaults `PORT=47989` and
@@ -62,7 +62,7 @@ podman run --rm -d --name lvi-native-check --network bridge \
   ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:bd7c67d9a0b2b7dfbd45163082c27da771667ddef49a137adeb3345a778cb173
 ```
 
-All mappings are same-port.  `18096` is the optional Web/admin publish; the
+All native-profile TCP/UDP mappings are same-port; the only exception is the optional Web `18096 -> 8080` publish.  The
 default single 8080 web service is unchanged.  If `--rm` is used, note that
 it removes the container on stop; the named volume `lvi-native-check-data`
 persists.  For a persistent container, omit `--rm` or restart with the same
@@ -93,21 +93,26 @@ volume.  The container is the trial handoff artifact; do not reuse the owner
      MWS pair client certificate/private key were extracted from the disposable
      volume for this worker check; the private key was not printed and should
      not be copied into a public doc.
-   - `curl -ksS --cacert <MWS server cert> -u demo:demo
+   - `curl -sS --cacert <MWS server cert> -u demo:demo
      https://127.0.0.1:47990/api/pin` -> 200 `{"pairings":[]}`.
      `/api/apps` -> 200 JSON; `/` -> 200 SPA HTML; `/api/hosts` -> 404 in
-     this build (route/auth note; the MWS API is separate).
+     this build (route/auth note, not a verified admin API; the MWS API is
+     separate).  Do not combine `-k` with `--cacert` in certificate commands.
    - MWS API inside the container on `8080`: `/api/login` (demo/demo) 200,
      `/api/hosts` 200 NDJSON, `/api/apps?host_id=...` 200.  The published
      `18096` `/api/hosts` with the session cookie returned 401 in the worker
-     test; use the container's `8080` or the web UI flow.
+     test; that 401 means the published 18096 web UI/API was not actually
+     verified through that path.  Use the container's `8080` or the web UI
+     flow; do not treat 18096 as verified.
    - RTSP: TCP 48010 is listening in the container and on the host before and
-     after the attempt.  Worker-side `OPTIONS /` and `DESCRIBE /` returned
-     empty responses/connection reset; the RTSP application handshake on `/`
-     was not obtained.  Container UDP 47998-48000 was not bound before or
-     after; host UDP 47998-48000 are rootlessport forwards, not application
-     media/control sockets.  Actual stream/session requires the Moonlight
-     client/token; this is not a native stream PASS.
+     after the attempt.  Idle `OPTIONS /` and `DESCRIBE /` returned empty
+     responses/connection reset; this is the expected Sunshine 30662b32
+     `src/rtsp.cpp` `handle_accept` L514-539 behavior (idle TCP closed without
+     a pending launch), not a fault.  Actual stream/session requires a native
+     pair/launch.  Container UDP 47998-48000 was not bound before or after;
+     host UDP 47998-48000 are rootlessport forwards, not application
+     media/control sockets.  UDP app session/stream/input/FF remain
+     unconfirmed; this is not a native stream PASS.
 4. Diagnosis: the previous run's reset/inconclusive probes used
    `/serverinfo.xml` and did not wait for `LVI_READY`; this run waited for
    `LVI_READY` and used `/serverinfo` (200).  The 47984 no-client-cert result
@@ -122,10 +127,12 @@ volume.  The container is the trial handoff artifact; do not reuse the owner
    and 18096, UDP 47998-48000) is kept running for the owner's client trial.
    Stop with `podman stop lvi-native-check` (with `--rm`, the container is
    removed; the volume remains; for persistence, restart without `--rm` or
-   with the volume).  The owner's client should use the same host loopback,
-   manual `127.0.0.1`, PIN `demo/demo` at `https://127.0.0.1:47990`, and a
-   separate client's individual PIN (not MWS auto-pair).  A separate-PC LAN
-   test is a separate scope; do not publish/unannounced WAN exposure.
+   with the volume).  The Sunshine admin/API uses HTTP Basic auth `demo:demo`
+   at `https://127.0.0.1:47990`; the Moonlight client pairing uses a new
+   individual PIN (not the admin auth and not MWS auto-pair).  A separate-PC
+   LAN test is a separate scope; do not publish/unannounced WAN exposure.
+   During the owner's trial, do not stop/change config/restart/insert another
+   auto-pair/stream; the FF settings/restart wait for the trial to end.
 
 ## Owner native vibration trial / FF preparation
 
@@ -138,9 +145,76 @@ file/version/extract check only, not a GUI start and not a system-wide
 install.  The owner's physical client/pad trial remains on the owner's side.
 
 For the physical trial, use a separate Moonlight client with its own individual
-PIN (same host loopback, manual `127.0.0.1`, admin
-`https://127.0.0.1:47990` with `demo/demo`; not MWS auto-pair).  A separate-PC
-LAN connection is a separate scope; do not publish without permission.
+PIN (same host loopback, manual `127.0.0.1`; the Sunshine admin/API uses
+HTTP Basic auth `demo/demo` at `https://127.0.0.1:47990`, and the client
+pairing uses a new PIN, not the admin auth and not MWS auto-pair).  A
+separate-PC LAN connection is a separate scope; do not publish without
+permission.
+### FF settings / read-only evidence and short commands
+
+Read-only current values in the running trial container (no changes made):
+`/data/sunshine/sunshine.conf` has `gamepad = switch` and no
+`switch_rumble_mode` key (unset/default); the Sunshine process environment
+has `GAMEPAD=switch` and no `SUNSHINE_SWITCH_RUMBLE_MODE`.  The installed
+binary reports `0.0.0` / "Third Party Publisher" (commit blank), with image
+label `org.libvirtualinput.sunshine_binary_sha=874d83df147971da13853e580899297028aefa6cf064d68a65f76ceba949e9a5`,
+`sunshine_source_build=not-run-in-this-unit`, build
+`assembly-of-pinned-build` / recipe `clean-cpu-main`; the P13 patch is not
+evidenced as installed in this running container.  The canonical
+`aio-sunshine-conf-merge.sh` manages `switch_rumble_mode` and only emits it
+when `SUNSHINE_SWITCH_RUMBLE_MODE` is non-empty (lines 15/45).  Because the
+current value is not `evdev_legacy`, wait for the owner's trial to end before
+changing it; the current container is handed to the owner and must not be
+stopped/changed/restarted during the trial.  For a future separate run/restart,
+use the supported env vars, e.g. add
+`-e SUNSHINE_SWITCH_RUMBLE_MODE=evdev_legacy -e GAMEPAD=switch` to the run
+command, then read back the real config; manual editing may be overwritten on
+the next start.  If the P13-patched binary/build is required for the FF path,
+use the appropriate patched build/separate run; the current clean/package
+0.0.0 binary is not that patched build.  A safe settings-UI procedure after
+the trial: open `https://127.0.0.1:47990` with Basic `demo/demo`, set the
+Switch Pro profile and `evdev_legacy` rumble mode through the UI, save/apply
+only when the stream is stopped, then verify the readback; prefer the future
+run env vars over direct file edits.
+
+Existing FF tester/producer (current public v3; no rebuild/FF sent):
+
+- `tests/upstream/p13c/ff_producer.c` / `run.sh`: E2E producer; usage
+  `ff_producer <node> <scenario> [args...]`.  `explicit_stop` is left-only
+  play, STOP, observe zero, ERASE; `seq_rl` is right -> left -> stop;
+  `seq` is left -> right -> both -> stop -> both -> stop; `single S W
+  LEN_MS [sleep_ms]` is one effect without an explicit stop.  Run it with
+  `LD_PRELOAD=<libvinput-preload.so> VINPUT_MODE=virtual
+  VINPUT_ROLE=consumer VINPUT_REAL_INPUT=deny` against the broker socket
+  (same UID), select the virtual FF node with `vinputctl list --json` after
+  the real gamepad is connected, and do not confuse the generated virtual
+  pad with the physical pad.  The p13c README/run.sh reports L1/L2 PASS,
+  L3 BLOCKED, L4/L5 out of scope.  There is no single existing ff_producer
+  scenario that is exactly left-only-stop-right-only-stop; `explicit_stop`
+  covers the left-only stop and `seq_rl`/`seq` cover right/left sequences.
+  If a single ff_producer invocation for that exact order is required, that
+  would need a new scenario (not added here).
+- `tests/tools/pad_rumble.c` / built `build/pad_rumble`: SDL gamecontroller
+  rumble by index, usage `pad_rumble <index> <strong> <weak> [ms]`, prints
+  `RUMBLE_RC`.  Shortest exact left-only -> stop -> right-only -> stop:
+
+  ```sh
+  build/pad_rumble <index> 40000 0 2000
+  build/pad_rumble <index> 0 0 1000
+  build/pad_rumble <index> 0 40000 2000
+  build/pad_rumble <index> 0 0 1000
+  ```
+
+  Select the index/device after the real gamepad is connected; do not confuse
+  it with another pad/generation.  The built fixture's usage was verified; no
+  rebuild and no FF were sent.  The p13c machine-side expectations
+  (`40000/0 -> 40809/0`, `0/40000 -> 0/40809`, stop `0/0`, dedup) are
+  separate from what the owner feels; record both.
+
+  No FF is sent until a real device is connected; no device/stream/FF change
+  or send is made.  The current trial container/stream is not touched.  No
+  unnecessary rebuild/re-pull/endpoint retest was done; preserve the existing
+  Web 18095/other environment.
 
 Physical FF notes:
 
@@ -173,15 +247,31 @@ Physical FF notes:
   with the MWS pair client certificate (and the expected client-cert-required
   TLS diagnostic without it), and 47990 `/api/pin` 200 / `/api/apps` 200 /
   admin SPA 200 were verified.  48010 TCP listening was verified in the
-  container and on the host.  The RTSP application handshake on `/` was not
-  obtained (empty/reset), container UDP 47998-48000 was not bound before or
-  after, and host UDP 47998-48000 are rootlessport forwards.  The trial
-  container is kept running for handoff.
+  container and on the host.  Idle RTSP `OPTIONS /`/`DESCRIBE /` empty/reset
+  is the expected Sunshine 30662b32 `rtsp.cpp` `handle_accept` L514-539
+  idle-close behavior, not a fault; actual app session/stream requires a
+  native pair/launch.  Container UDP 47998-48000 was not bound before/after;
+  host UDP are rootlessport forwards.  UDP app session/stream/input/FF remain
+  unconfirmed.  The trial container is kept running and handed to the owner;
+  it was not stopped/changed/restarted.
 - Native stream/keyboard/mouse/pad/FF: not performed (UNC) without the
   owner's native client and physical pad.  Port/listener checks and the MWS
-  API are not native PASS.  A real-device/native-client experience may be a
-  separate proposal.
+  API are not native PASS.  FF config/producer evidence: read-only current
+  config `gamepad=switch`, `switch_rumble_mode` unset; env `GAMEPAD=switch`,
+  `SUNSHINE_SWITCH_RUMBLE_MODE` unset; binary `0.0.0` Third Party Publisher
+  (SHA `874d83df147971da13853e580899297028aefa6cf064d68a65f76ceba949e9a5`,
+  source build not-run); the merge script manages `switch_rumble_mode` but
+  only emits it when `SUNSHINE_SWITCH_RUMBLE_MODE` is non-empty; the P13
+  patch is not evidenced installed in this running container.  The p13c
+  `ff_producer` and `pad_rumble` paths/usage were confirmed; no FF was sent
+  and no rebuild/re-pull/endpoint retest was done.  FF settings/restart wait
+  for the owner's trial to end; use a future separate run with
+  `-e SUNSHINE_SWITCH_RUMBLE_MODE=evdev_legacy -e GAMEPAD=switch` for the
+  real readback (manual edits may be overwritten).  The current
+  container/stream is not touched.  A real-device/native-client/FF experience
+  may be a separate proposal.
 - No new image build; no changes to the owner 18095 AIO/data/other
   containers/volumes/ports/GPU/LFM3; the disposable `lvi-native-check` /
   `lvi-native-check-data` are new and owned by this test.  No deletions of
-  owner resources; no public image/tag changes.
+  owner resources; no public image/tag changes.  No FF was sent; no
+  rebuild/re-pull/endpoint retest was done.
