@@ -87,7 +87,7 @@ input/rumble hardware.
   40000/0 -> quantized left 40809/right 0, 0/40000 -> left 0/right 40809,
   stop 0/0, and dedup stages; these are not a native controller-output claim.
 - Port checking or MWS alone is not native PASS.  No new image build; no
-  existing installation/data/LFM3/old GPU/in-use ports were touched; no
+  existing deployment/data/other services/in-use ports were touched; no
   deletions.
 
 ## Validation status (honest)
