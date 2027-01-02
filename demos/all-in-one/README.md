@@ -26,7 +26,7 @@ clean public AIO source/recipe and the management-web fix recipe under
   from `--generate`/`--force-generate` (modified/extra files fail; existing
   manifests are not overwritten).  `demos/all-in-one/CLEAN-MANIFEST.sha256` and
   `REPRO-MANIFEST.tsv` include the full `fix-web/` tree (86 entries each) and
-  pass the real manifest checker (167 tracked / 166 CLEAN / 165 REPRO).
+  pass the real manifest checker (168 tracked / 167 CLEAN / 166 REPRO).
 - Isolated CPU 1-cycle: v2 (published) quickstart AV-only PASS (59.52 fps,
   900 frames, audio delivered) and focused PASS (token `lvi5e1dbf`, mouse
   positive 13.054 vs negative 0.482); v3 quickstart AV-only PASS (58.69 fps,
@@ -38,6 +38,33 @@ clean public AIO source/recipe and the management-web fix recipe under
   The canonical `tests/playwright/stream.py` aliases `_open_keyboard` to
   `_enable_physical_keyboard`, fixing the old quickstart input NameError; the
   strict PASS is not DOM-only.  GPU not run; no binary/libvirtualinput rebuild.
+
+## Google Cloud Shell quickstart (detailed notes)
+
+Owner manual smoke (2027-01-02 21:37-21:38 JST, Google Cloud Shell): the
+public AIO CPU image ran with the same command as the top-level README:
+
+```bash
+docker run --rm -d --name lvi-cloud-demo \
+  -p 127.0.0.1:8080:8080 \
+  -v lvi-cloud-data:/data \
+  ghcr.io/nohara-makoto/libvirtualinput-aio-demo:latest
+
+docker logs -f lvi-cloud-demo
+```
+Wait for `LVI_READY`, Ctrl+C the log follow (the container keeps running with
+`-d`), open Cloud Shell Web Preview port 8080, then `demo/demo`.  The owner
+reported it started smoothly but was heavy, with the gamepad and Doom working.
+This is an owner-reported manual smoke, not collected CPU/frame/GPU/FF data and
+not a formal support/performance/FF claim.
+
+Cloud Shell constraints (official docs):
+- HTTP Web Preview with user-restricted HTTPS; short-time technical validation.
+- Ephemeral VM/volume; `$HOME` about 5 GB; CPU only; no privileged mode/device
+  passthrough.  Docker here is rootful; rootless is a separate proof.
+- See the official Using Web Preview / How Cloud Shell Works pages.
+No personal Cloud Shell image/URL/account/IP is included.
+
 ## SSH/SFTP /data import (optional)
 
 SSH/SFTP is optional and off by default.  See `docs/SFTP-IMPORT.md` for the

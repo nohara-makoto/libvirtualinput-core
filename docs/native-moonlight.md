@@ -323,11 +323,20 @@ same-LAN Windows native connection.
   native pairing/stream/FF; no host physical-pad FF.  MWS pair is not the
   Windows client PIN; the Windows client needs a new individual PIN via the
   loopback admin.  The new container is left running/handed to the owner.
-- Real Windows connection/stream/FF and left/right/strength comparison remain
-  owner-measured; the agent did not connect Windows or send FF.  18095/other
-  data/GPU/LFM3/old archives/public packages unchanged; no rebuild/re-pull/
-  public image/upstream repost.  Docs updated generically (no personal IP/
-  secret/raw log); next owner Windows physical test.
+- The owner's 21:28-21:29 report accepted Windows native Moonlight
+  connection/operation; vibration strength still felt random, while the
+  Windows browser felt correct.  This is owner observation, not a quantitative
+  PASS; the Linux-driver-alone cause was not determined.  At 21:30 the owner
+  said further rumble pursuit is unnecessary (environment-dependent, no known
+  correct answer); an earlier additional-investigation note was withdrawn/
+  overridden.  No additional rumble/source/tests/fixes; existing tests/results/
+  prior upstream PRs retained.  The current Windows lvi-native-check container
+  and its volume/digest/config/ports are preserved; no restart/cleanup/public
+  changes.  The 21:37-21:38 Google Cloud Shell manual smoke is documented in
+  the top-level/AIO READMEs and is a separate manual technical check, not a
+  support/performance/FF claim.  18095/other data/GPU/LFM3/old archives/public
+  packages unchanged; no rebuild/re-pull/public image/upstream repost.  Docs
+  updated generically (no personal IP/secret/raw log).
 
 Existing FF tester/producer (current public v3; no rebuild/FF sent):
 

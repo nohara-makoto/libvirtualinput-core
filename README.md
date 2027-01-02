@@ -59,6 +59,37 @@ environment or streaming protocol.
 2. **Core**: the v0.1.0 GitHub Release tarball and `docs/quick-start.md`
    (broker/C ABI/preload/udev/CLI), independent of the OCI demo.
 
+## Google Cloud Shell quickstart (owner-verified manual smoke)
+
+The public AIO CPU image was run in Google Cloud Shell (`shell.cloud.google.com`)
+by the owner on 2027-01-02 21:37-21:38 JST as a manual smoke test.  This is a
+short technical validation, not a formal support, performance, or FF claim.
+
+```bash
+docker run --rm -d --name lvi-cloud-demo \
+  -p 127.0.0.1:8080:8080 \
+  -v lvi-cloud-data:/data \
+  ghcr.io/nohara-makoto/libvirtualinput-aio-demo:latest
+
+docker logs -f lvi-cloud-demo
+```
+Wait for `LVI_READY`, press Ctrl+C to leave the log follow (the `-d` container
+keeps running), then use Cloud Shell Web Preview on port 8080 and open
+`demo/demo`.  The owner reported "さっくり動いた" and that it was heavy, but
+the gamepad and Doom worked; this is owner-reported manual smoke, with no
+collected CPU/frame/GPU/FF data.
+
+Google Cloud Shell notes (official docs):
+- Web Preview is HTTP on the preview URL with user-restricted HTTPS; short-time
+  technical validation only.
+- The Cloud Shell VM/volume is ephemeral; `$HOME` is about 5 GB; CPU only; no
+  privileged mode/device passthrough.  Docker here is rootful; a rootless proof
+  is separate.  See
+  https://docs.cloud.google.com/shell/docs/using-web-preview and
+  https://docs.cloud.google.com/shell/docs/how-cloud-shell-works.
+Do not use this as a full-environment/support guarantee; no personal Cloud
+Shell image/URL/account/IP is included.
+
 ## P13a upstream PR status (public facts)
 
 LizardByte/libvirtualhid PR #270 is **OPEN and NOT merged**
