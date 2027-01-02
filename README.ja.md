@@ -37,15 +37,29 @@
 AIO デモの canonical 公開入口は本リポジトリの `demos/` ツリーです。Core v0.1.0
 製品は上記のライブラリ/daemon/preload/udev 面と prebuilt tarball のままです。
 
+- 2 つの主系統:
+  1. **AIO デモ（管理Web修正済み）**: `demos/all-in-one/` と公開パッケージの
+     `latest` / `webfix-8297956028-r1`（完全 digest
+     `bd7c67d9a0b2b7dfbd45163082c27da771667ddef49a137adeb3345a778cb173`）。
+     tag または完全 digest を使う。旧 base `d93b4c94...` は下の履歴/再現欄。
+  2. **Core**: v0.1.0 GitHub Release の tarball と `docs/quick-start.md`
+     （ブローカー/C ABI/preload/udev/CLI）。OCI デモとは独立。
 - 標準 AIO（推奨）: `demos/all-in-one/` — クリーンな all-in-one ソース/レシピと
   管理Web修正レシピ（`fix-web/`）。一行起動/ビルド/試験状況は
-  `demos/all-in-one/README.md` を参照。固定公開 OCI パッケージは
-  `ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:d93b4c94...` のまま
-  （旧 base/tag 不変）。Web 修正 v2/v3 は同一パッケージの新tag
-  （`webfix-8297956028` / `webfix-8297956028-r1`）として公開済み。
+  `demos/all-in-one/README.md` を参照。現行の推奨は v3
+  `webfix-8297956028-r1`（上記 latest/完全 digest）。Web 修正 v2/v3 は同一
+  パッケージの新tag（`webfix-8297956028` / `webfix-8297956028-r1`）として
+  公開済み。
 - Core: 本リポジトリ — v0.1.0 broker/C ABI/preload/udev/CLI と tarball。
 - 旧 2-container 互換: `demos/two-container/` — 別 main/MWS ソース/レシピを
   互換用に保持。README を参照。
+
+### 履歴 / 再現入力（現行ではない）
+
+- 元の AIO base `d93b4c94...`（38 layers、image ID `a0ac7d49...`）と旧
+  2-container レシピは、再現/FROM 入力のために保持しており、現行の推奨では
+  ない。fix-web のビルドは設計上旧 base を `BASE_IMAGE` に使う。旧公開
+  tag/digest は不変。
 
 ## できること / できないこと
 

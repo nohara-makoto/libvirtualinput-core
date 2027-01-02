@@ -239,16 +239,25 @@ add_test(NAME p1_container
 
 # P23 round 4: independent observer process regression and formal launcher
 # config/FAIL-path test (no GPU/real desktop required).
-add_test(NAME p23c_observer_process
-  COMMAND /usr/bin/python3
-          ${CMAKE_CURRENT_SOURCE_DIR}/tests/playwright/observer_process_test.py
-)
-set_tests_properties(p23c_observer_process PROPERTIES TIMEOUT 120)
-add_test(NAME p23c_run_unified_config
-  COMMAND /bin/sh
-          ${CMAKE_CURRENT_SOURCE_DIR}/tests/oci/run_unified_config_test.sh
-)
-set_tests_properties(p23c_run_unified_config PROPERTIES TIMEOUT 60)
+# Register only when the test files and their runtime dependencies exist.
+# Missing suites are reported with a reason and are NOT registered/PASS-claimed.
+set(P23C_OBSERVER_TEST "${CMAKE_CURRENT_SOURCE_DIR}/tests/playwright/observer_process_test.py")
+set(P23C_CONFIG_TEST "${CMAKE_CURRENT_SOURCE_DIR}/tests/oci/run_unified_config_test.sh")
+if(EXISTS "${P23C_OBSERVER_TEST}" AND EXISTS "${P23C_CONFIG_TEST}"
+   AND EXISTS "/usr/bin/python3" AND EXISTS "/bin/sh")
+  add_test(NAME p23c_observer_process
+    COMMAND /usr/bin/python3 "${P23C_OBSERVER_TEST}"
+  )
+  set_tests_properties(p23c_observer_process PROPERTIES TIMEOUT 120)
+  add_test(NAME p23c_run_unified_config
+    COMMAND /bin/sh "${P23C_CONFIG_TEST}"
+  )
+  set_tests_properties(p23c_run_unified_config PROPERTIES TIMEOUT 60)
+else()
+  message(STATUS "p23c tests not registered: required test file(s) and/or runtime dependencies missing "
+                 "(observer_process_test.py and/or run_unified_config_test.sh); "
+                 "these suites are intentionally not run and not PASS-claimed")
+endif()
 
 find_package(PkgConfig QUIET)
 if(PkgConfig_FOUND)

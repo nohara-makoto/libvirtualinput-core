@@ -20,23 +20,37 @@ environment or streaming protocol.
   maturity, and this is not the AIO browser real acceptance.
 - **Steam/gaming experimental layer**: experimental only; no formal
   Steam/Proton/Sunshine compatibility claim.
-- **Status**: Core v0.1.0 is publicly released (repository is public; the
-  v0.1.0 GitHub Release provides the prebuilt tarball and notices).
-  The separate AIO demo OCI package
-  `ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:d93b4c945e0bc8557ff286699393f54fa2538d3d59b921dfdc83ba174cd96790`
-  (source: https://github.com/nohara-makoto/libvirtualinput-aio-demo)
-  is public: an empty-authfile anonymous pull succeeded with image ID
-  `a0ac7d49c3023fa498b26a0f4917072ea1fc124a14f63f07a03e50ae547da37d`,
-  amd64/linux, 38 layers, and equal config/labels/ordered diffIDs to the
-  fixed image.  OCI public TRUE; anonymous pull ATTESTED.  This Core
-  repository is distributed via the v0.1.0 GitHub Release tarballs and makes
-  no separate OCI package claim.
+- **Status**: Core v0.1.0 is publicly released via the v0.1.0 GitHub Release
+  (prebuilt tarball and notices).  The AIO demo is published as new tags on
+  the existing package; current recommended is v3
+  `webfix-8297956028-r1`
+  (`ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:bd7c67d9a0b2b7dfbd45163082c27da771667ddef49a137adeb3345a778cb173`,
+  40 layers; the stable `latest` tag points to this digest), with v2
+  `webfix-8297956028` (`sha256:31c659780d37083079ff821d35e13d89af33937859b7514fd7d20a279f798c1f`)
+  also available.  The original base
+  `sha256:d93b4c945e0bc8557ff286699393f54fa2538d3d59b921dfdc83ba174cd96790`
+  (38 layers, image ID `a0ac7d49c3023fa498b26a0f4917072ea1fc124a14f63f07a03e50ae547da37d`)
+  is retained as history/repro input and as the fix-web build base, not as the
+  current distribution.  Anonymous pulls of `latest`/v3 and the old base were
+  verified.  This Core repository is distributed via the v0.1.0 GitHub Release
+  tarballs and makes no separate OCI package claim.
+
+## Two primary tracks
+
+1. **AIO demo (management-web fixed)**: `demos/all-in-one/` plus the public
+   package `latest` / `webfix-8297956028-r1` (full digest
+   `bd7c67d9a0b2b7dfbd45163082c27da771667ddef49a137adeb3345a778cb173`).
+   Use the tag or the full digest; the old base `d93b4c94...` is in the
+   history/repro section below.
+2. **Core**: the v0.1.0 GitHub Release tarball and `docs/quick-start.md`
+   (broker/C ABI/preload/udev/CLI), independent of the OCI demo.
 
 ## Demos / canonical entry
 
 The canonical public entry point for the AIO demos is this repository's
 `demos/` tree; the Core v0.1.0 product remains the library/daemon/preload/udev
-surface above and the prebuilt tarball.
+surface above and the prebuilt tarball.  The two primary tracks above are the
+first-read flow; the details are:
 
 - Standard AIO (recommended): `demos/all-in-one/` — the clean all-in-one
   source/recipe plus the management-web fix recipe (`fix-web/`).  See
@@ -53,6 +67,13 @@ surface above and the prebuilt tarball.
 - Core: this repository — v0.1.0 broker/C ABI/preload/udev/CLI and tarball.
 - Old 2-container compatibility: `demos/two-container/` — the separate main/MWS
   source/recipe kept for compatibility; see its README.
+
+### History / repro input (not current)
+
+- Original AIO base `d93b4c94...` (38 layers, image ID `a0ac7d49...`) and the
+  old 2-container recipe are retained for reproduction/FROM inputs; they are
+  not the current recommendation.  The fix-web build uses the old base as
+  `BASE_IMAGE` by design.  Old public tags/digests remain unchanged.
 
 ## What it is / is not
 
