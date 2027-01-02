@@ -59,6 +59,15 @@ environment or streaming protocol.
 2. **Core**: the v0.1.0 GitHub Release tarball and `docs/quick-start.md`
    (broker/C ABI/preload/udev/CLI), independent of the OCI demo.
 
+## P13a upstream PR status (public facts)
+
+LizardByte/libvirtualhid PR #270 is **OPEN and NOT merged**
+(`per-side-switch-rumble` @ `5abdd887`, base `master` @ `1c82d771`,
+4 files/+201).  The 0x73 negative case was re-verified as valid and retained;
+the earlier "removed" wording was corrected.  P13b (Sunshine) is a separate PR
+awaiting P13a merge/API commits.  See
+`docs/p13a-upstream-pr-status.md`; no merge claim is made.
+
 ## Demos / canonical entry
 
 The canonical public entry point for the AIO demos is this repository's

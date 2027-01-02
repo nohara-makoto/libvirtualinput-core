@@ -38,6 +38,15 @@
   詳細は `docs/acceptance-8299959313.md`。対象はデモ/管理UIの流れのみで、
   未測定のゲーム/性能/個別 FF は主張しない。再build/再pushなし。
 
+## P13a 上流PR状況（公開事実）
+
+LizardByte/libvirtualhid の PR #270 は **OPEN かつ未マージ**です
+（`per-side-switch-rumble` @ `5abdd887`、base `master` @ `1c82d771`、
+4 ファイル/+201）。0x73 の negative ケースは有効と再確認して維持し、以前の
+「除去した」という記述を訂正しました。P13b（Sunshine）は P13a のマージ/API
+コミット待ちの別PRです。詳細は `docs/p13a-upstream-pr-status.md` を参照。
+マージ主張はしません。
+
 ## デモ / canonical entry
 
 AIO デモの canonical 公開入口は本リポジトリの `demos/` ツリーです。Core v0.1.0
