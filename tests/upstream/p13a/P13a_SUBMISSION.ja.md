@@ -24,10 +24,14 @@ Switch の振動をアクチュエータ別に復号する API と legacy 変換
 - 現行 HEAD への適用: パッチは `1c82d771...` にきれいに適用できる（対象は
   2 ファイルのみ）。`tests/upstream/p13a/run_current_head.sh` は固定 runner を
   この SHA に適応したもの。
-- 現行 HEAD の focused 実行: original ctest 199/199。patched build/ABI/new API/
-  existing API/ASan の結果は `docs/P13-current-head-8299183646.md` に記録
-  （この単位。実行ログを確認した後の PASS/BLOCKED をそこに明記し、ここで
-  既定はしない）。
+- 現行 HEAD の focused 実行（上流ネイティブ回帰テスト拡張版）: original
+  ctest 199/199。patched ctest 203/203（失敗 0、既存の skip 1）で、per-side/
+  left-only/right-only/stop/invalid/id01/legacy convert の新規ケースを含む
+  （量子化 40809、40000 は raw グリッドに正確な値がないため独立した直接
+  コンバーター試験）。patched SwitchRumble フィルタ 4/4、ABI と既存 API 出力
+  は一致、ASan/UBSan クリーン。ログは `tests/upstream/p13a/results/
+  p13a_extended_*`、要約は `p13a_extended_summary.md`、SHA-256 は
+  `tests/upstream/p13a/MANIFEST.sha256`。
 
 ## 公開文脈 / 直接 2 コマンド実証
 
@@ -36,7 +40,7 @@ Switch の振動をアクチュエータ別に復号する API と legacy 変換
   （tag `webfix-8297956028-r1`; local build manifest `9e02e026...` は OCI
   archive/index 別名）。canonical 公開 core:
   `nohara-makoto/libvirtualinput-core` main
-  `3863bbe1f296efd8f974b1f60945b6c8070cabfd`。
+  `d85367ebd4c431fd7e3538925c8d250c0a7b5d9a`。
 - 直接の仮想デバイス実証（公開 core ビルド、2 コマンド）:
   1. `target/debug/vinputd --socket "$VINPUT_SOCKET" &`
   2. `target/debug/vinputctl demo` →

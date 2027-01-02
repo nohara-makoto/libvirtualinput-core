@@ -23,10 +23,15 @@ libvirtualhid, preserving the existing GamepadOutput ABI and default behavior.
 - Current-HEAD apply: the patch applies cleanly to `1c82d771...` (only the two
   intended files); `tests/upstream/p13a/run_current_head.sh` adapts the pinned
   runner to this SHA.
-- Current-HEAD focused run: original ctest 199/199; patched build/ABI/new API/
-  existing API/ASan results are recorded in
-  `docs/P13-current-head-8299183646.md` (this unit; final PASS/BLOCKED is
-  stated there after the run log is reviewed, not assumed here).
+- Current-HEAD focused run (extended upstream regression tests): original
+  ctest 199/199; patched ctest 203/203 (0 failed, 1 pre-existing skip),
+  including per-side/left-only/right-only/stop/invalid/id01/legacy-convert
+  cases (quantized 40809; 40000 is a separate direct-converter case because
+  the raw grid has no exact 40000); patched SwitchRumble filter 4/4; ABI and
+  existing-API outputs identical; ASan/UBSan clean.  Logs:
+  `tests/upstream/p13a/results/p13a_extended_*`; summary
+  `p13a_extended_summary.md`; SHA-256 in
+  `tests/upstream/p13a/MANIFEST.sha256`.
 
 ## Public context / direct 2-command proof
 
@@ -36,7 +41,7 @@ libvirtualhid, preserving the existing GamepadOutput ABI and default behavior.
   (tag `webfix-8297956028-r1`; local build manifest `9e02e026...` is the OCI
   archive/index alias).  Canonical public core:
   `nohara-makoto/libvirtualinput-core` main
-  `3863bbe1f296efd8f974b1f60945b6c8070cabfd`.
+  `d85367ebd4c431fd7e3538925c8d250c0a7b5d9a`.
 - Direct virtual-device proof (public core build, two commands):
   1. `target/debug/vinputd --socket "$VINPUT_SOCKET" &`
   2. `target/debug/vinputctl demo` →
