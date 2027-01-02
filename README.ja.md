@@ -19,14 +19,18 @@
   宣言しません。
 - **状態**: Core v0.1.0 は公開済み（リポジトリ public、v0.1.0 Release に
   prebuilt tarball と notices）。AIO デモ OCI パッケージも公開済みで、
-  空authfileの匿名pullを確認済み。旧 public digest `d93b4c94...`（38 layers）
-  に加え、管理Web修正 v2（tag `webfix-8297956028`, manifest
-  `31c65978...`, 40 layers）と v3 ライセンスnotice 層（tag
-  `webfix-8297956028-r1`, public working digest `bd7c67d9...`
-  （local build manifest `9e02e026...` は OCI archive/index の別名）、40 layers）を同一公開
-  パッケージの新tagとして公開。v3 の isolated 1-cycle も PASS（quickstart
-  AV-only/focused）。旧 digest/tag は不変で、新しいパッケージは作成して
-  いない。
+  空authfileの匿名pullを確認済み。現行の推奨は v3
+  （tag `webfix-8297956028-r1`、public working digest
+  `bd7c67d9a0b2b7dfbd45163082c27da771667ddef49a137adeb3345a778cb173`、40 layers）。
+  v2（tag `webfix-8297956028`, public working manifest
+  `31c659780d37083079ff821d35e13d89af33937859b7514fd7d20a279f798c1f`,
+  40 layers）も同一パッケージにある。旧 public digest
+  `d93b4c945e0bc8557ff286699393f54fa2538d3d59b921dfdc83ba174cd96790`
+  （38 layers、fix-web の build base）は履歴/再現入力として公開のまま残し、
+  現行の推奨ではない。v3 の isolated 1-cycle も PASS（quickstart
+  AV-only/focused）。local build manifest `9e02e026...` は v3 の OCI
+  archive/index 別名で、公開 manifest digest ではない。新しいパッケージは
+  作成していない。
 
 ## デモ / canonical entry
 
@@ -60,6 +64,17 @@ AIO デモの canonical 公開入口は本リポジトリの `demos/` ツリー�
 Core は Sunshine、Moonlight、Labwc、特定の GPU、特定デスクトップに依存しません。
 これらはアプリケーション/統合層で、Wayland/Labwc デスクトップと Steam/ゲーミング
 層は別の成熟度（プレビュー/実験）です。
+
+**直接 LD_PRELOAD のスコープと実測結果。** Web-fix レシピは preload/
+LD_PRELOAD をアプリケーション/セッション内（ラッパーまたは明示的な
+`VINPUT_MODE=virtual LD_PRELOAD=...`）にのみ適用し、`/etc/ld.so.preload` による
+システム全体の適用はしません。標準クイックスタートは LD_PRELOAD 不要で、
+preload なし/ありの両コマンドを記載しています。CPU フルスタック（固定イメージ、
+使い捨てボリューム）は 29/0 緑。GPU フォーカス標準 editable/1 ポートは
+SUCCESS で AV PASS（NVENC create/`fallback=no`/`h264_nvenc` ログ、レンダラ
+列挙のみで GL 描画実測なし）。Woof 終了/プロンプトは UNC（プロンプト未確立、
+送信なし）で PASS として残しません。これらの AIO 実測は P13 上流 FF 作業とは
+別であり、P13 の主張ではありません。
 
 ## 実装済み / 実験 / 計画
 
@@ -192,10 +207,12 @@ Sunshine/Moonlight はアプリケーション/プレビュー統合で、Core �
 | D. Steam/ゲーミング実験 | 実験用途のみの条件付き GO。正式互換の宣言なし、P13c L4/Moonlight 実通信 BLOCKED、P14 LED 未検証 |
 
 Core v0.1.0 は公開済み。B/C/D は条件付き/プレビューのままで、公開を遅らせません。
-AIO デモ OCI は公開済み/匿名pull確認済み。旧 d93b4c94...（38 layers）に加え、
-v2/v3 の新tag（public working manifest `31c65978...` / `bd7c67d9...`,
-  40 layers。local build manifest 9e02e026 は v3 の OCI archive/index 別名）を同一
-パッケージに公開。旧 digest/tag は不変で、新しいパッケージはありません。
+AIO デモ OCI は公開済み/匿名pull確認済み。現行推奨は v3
+（public working digest `bd7c67d9a0b2b7dfbd45163082c27da771667ddef49a137adeb3345a778cb173`,
+  40 layers）、v2 は public working manifest `31c659780d37083079ff821d35e13d89af33937859b7514fd7d20a279f798c1f`
+  （40 layers）。旧 d93b4c94...（38 layers、build base）は履歴/再現入力。
+  local build manifest 9e02e026 は v3 の OCI archive/index 別名。
+  新しいパッケージはありません。
 
 ## 既知の制限
 

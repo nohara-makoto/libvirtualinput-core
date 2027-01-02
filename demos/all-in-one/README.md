@@ -7,14 +7,15 @@ clean public AIO source/recipe and the management-web fix recipe under
 
 - One-line launch / quickstart: see the clean AIO README/REPRO in this directory
   and the public AIO repository
-  (https://github.com/nohara-makoto/libvirtualinput-aio-demo).  The fixed public
-  OCI package is
-  `ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:d93b4c94...` (old
-  base, unchanged).  The management-web fixes are new tags on that same
-  package: v2 `webfix-8297956028` (manifest `31c65978...`) and v3
-  `webfix-8297956028-r1` (public working digest `bd7c67d9...`; local build
-  manifest `9e02e026...` is the OCI archive/index alias); see
-  `fix-web/README.md`.
+  (https://github.com/nohara-makoto/libvirtualinput-aio-demo).  Current
+  recommended: v3 `webfix-8297956028-r1` (public working digest
+  `bd7c67d9a0b2b7dfbd45163082c27da771667ddef49a137adeb3345a778cb173`;
+  tag or full digest); v2 `webfix-8297956028` (public working manifest
+  `31c659780d37083079ff821d35e13d89af33937859b7514fd7d20a279f798c1f`).
+  The original public base `d93b4c945e0bc8557ff286699393f54fa2538d3d59b921dfdc83ba174cd96790`
+  remains public as history/repro input (fix-web build base), not as the
+  current recommendation.  Local build manifest `9e02e026...` is the v3 OCI
+  archive/index alias, not a public manifest digest; see `fix-web/README.md`.
 - The fix recipe builds a candidate from the fixed base with the complete
   upstream-standard Sunshine web dist (pin 30662b32...).  v2 is the minimal
   web layer; v3 adds `web-THIRD-PARTY-NOTICES.md`, the updated notice/source,

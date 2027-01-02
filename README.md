@@ -41,13 +41,15 @@ surface above and the prebuilt tarball.
 - Standard AIO (recommended): `demos/all-in-one/` — the clean all-in-one
   source/recipe plus the management-web fix recipe (`fix-web/`).  See
   `demos/all-in-one/README.md` for the one-line launch and build/test status.
-  The fixed public OCI package remains
-  `ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:d93b4c94...`
-  (old base/tag unchanged).  The management-web fixes are new tags on that
-  same package: v2 `webfix-8297956028` (manifest `31c65978...`) and v3
-  `webfix-8297956028-r1` (public working digest `bd7c67d9...`; local build
-  manifest `9e02e026...` is the OCI archive/index alias); both 40 layers, with
-  isolated quickstart AV-only/focused PASS.  No new package.
+  Current recommended: v3 `webfix-8297956028-r1`
+  (public working digest `bd7c67d9a0b2b7dfbd45163082c27da771667ddef49a137adeb3345a778cb173`;
+  use the tag or this full digest).  v2 `webfix-8297956028`
+  (public working manifest `31c659780d37083079ff821d35e13d89af33937859b7514fd7d20a279f798c1f`)
+  is also on the same package.  The original public base
+  `d93b4c945e0bc8557ff286699393f54fa2538d3d59b921dfdc83ba174cd96790`
+  remains public as history/repro input (and as the fix-web build base); it is
+  not the current recommendation.  v2/v3 are 40 layers, with isolated
+  quickstart AV-only/focused PASS.  No new package.
 - Core: this repository — v0.1.0 broker/C ABI/preload/udev/CLI and tarball.
 - Old 2-container compatibility: `demos/two-container/` — the separate main/MWS
   source/recipe kept for compatibility; see its README.
@@ -69,6 +71,17 @@ privilege, explicit scopes, and `--real-input=deny` where appropriate.
 Core is independent of Sunshine, Moonlight, Labwc, a specific GPU, or a specific
 desktop environment. Those are integration/application layers; the Wayland/Labwc
 desktop and Steam/gaming layer are separately matured/preview/experimental.
+
+**Direct LD_PRELOAD scope and measured AIO results.** The web-fix recipe applies
+`LD_PRELOAD`/preload only in the application/session (wrapper or explicit
+`VINPUT_MODE=virtual LD_PRELOAD=...`), never system-wide via
+`/etc/ld.so.preload`; the standard quickstart needs no LD_PRELOAD, and the
+preload-less and preload commands are both documented. CPU full-stack (fixed
+image, disposable volume) is 29/0 green. GPU focused standard editable/1-port is
+SUCCESS with AV PASS (NVENC create/`fallback=no`/`h264_nvenc` logs; renderer
+enumeration only, no GL rendering measurement). Woof quit/prompt is UNC (prompt
+not established, no send) and is not retained as a PASS. These AIO measurements
+are separate from the P13 upstream FF work and are not a P13 claim.
 
 ## Implemented / experimental / planned
 
@@ -219,16 +232,22 @@ document.
 
 Core v0.1.0 is publicly released; B/C/D remain conditional or preview and do
 not delay it.  The separate AIO demo OCI package
-`ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:d93b4c945e0bc8557ff286699393f54fa2538d3d59b921dfdc83ba174cd96790`
+`ghcr.io/nohara-makoto/libvirtualinput-aio-demo`
 (source: https://github.com/nohara-makoto/libvirtualinput-aio-demo)
-is public (anonymous pull ATTESTED; old image ID `a0ac7d49...`, amd64/linux,
-38 layers, equal config/labels/ordered diffIDs to the fixed image).  New tags
-on the same package: `webfix-8297956028` (v2, manifest `31c65978...`,
-image ID `b7d19542...`, 40 layers) and `webfix-8297956028-r1` (v3, public working digest
-`bd7c67d9...`, local build manifest `9e02e026...` (OCI archive/index),
-image ID `392c4407...`, 40 layers); both were verified with
-isolated quickstart AV-only/focused PASS.  This Core repository is distributed
-via the v0.1.0 GitHub Release tarballs and makes no separate OCI package claim.
+is public (anonymous pull ATTESTED).  Current recommended v3
+`webfix-8297956028-r1`: public working digest
+`sha256:bd7c67d9a0b2b7dfbd45163082c27da771667ddef49a137adeb3345a778cb173`,
+image ID `392c4407...`, 40 layers; v2 `webfix-8297956028`: public working
+manifest `sha256:31c659780d37083079ff821d35e13d89af33937859b7514fd7d20a279f798c1f`,
+image ID `b7d19542...`, 40 layers.  Both were verified with isolated
+quickstart AV-only/focused PASS.  The original base
+`sha256:d93b4c945e0bc8557ff286699393f54fa2538d3d59b921dfdc83ba174cd96790`
+(image ID `a0ac7d49...`, amd64/linux, 38 layers, equal
+config/labels/ordered diffIDs to the fixed image) remains public as
+history/repro input (fix-web build base).  Local build manifests are OCI
+archive/index aliases, not the public manifest digests (`9e02e026...` for v3).
+This Core repository is distributed via the v0.1.0 GitHub Release tarballs and
+makes no separate OCI package claim.
 
 ## Known constraints / limitations
 

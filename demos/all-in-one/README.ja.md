@@ -13,12 +13,20 @@
 任意 30、sudo `1.9.16p2-3+deb13u9`、User `1000:1000`、entrypoint
 `/usr/local/bin/aio-entrypoint.sh`、公開 `8080/tcp`)。
 
-クイックスタートで使うイメージ参照:
+クイックスタートで使うイメージ参照（現行推奨 v3）:
+`ghcr.io/nohara-makoto/libvirtualinput-aio-demo:webfix-8297956028-r1`
+（public working digest `sha256:bd7c67d9a0b2b7dfbd45163082c27da771667ddef49a137adeb3345a778cb173`、
+40 層）。完全 digest を明示する場合は
+`ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:bd7c67d9a0b2b7dfbd45163082c27da771667ddef49a137adeb3345a778cb173`。
+旧 fixed base
 `ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:d93b4c945e0bc8557ff286699393f54fa2538d3d59b921dfdc83ba174cd96790`
-(amd64/linux、38 層)。これはレジストリのマニフェスト参照で、固定イメージの
-ローカルマニフェストダイジェスト
+（amd64/linux、38 層）は履歴/再現入力（fix-web の build base）として残し、
+現行の推奨ではない。local build manifest `sha256:9e02e0262471dd4544c894190a669a4efa3a71295ee7f74c3513b5147d19cf0c`
+は v3 の OCI archive/index 別名で、公開 manifest digest ではない。旧
+local fixed image の manifest digest
 `sha256:a7371793a56f1d93a8a81f8c469f16d4d6ca0a169b172c0ae0e58b9c9e5474f6`
-とは transport/manifest encoding のため異なります。公開手順で匿名 pull 結果を
+はレジストリの transport/manifest encoding によりレジストリ digest と
+異なります。公開手順で匿名 pull 結果を
 記録し、最終 doc commit でこの README を同期します。
 
 ## 検証結果（現在の固定イメージ）
@@ -54,7 +62,7 @@
 新しい名前付きボリュームでの 1 OCI コマンド、CPU 既定:
 
 ```sh
-podman run --rm --name lvi-demo -p 127.0.0.1:18080:8080 -v libvirtualinput-data:/data ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:d93b4c945e0bc8557ff286699393f54fa2538d3d59b921dfdc83ba174cd96790
+podman run --rm --name lvi-demo -p 127.0.0.1:18080:8080 -v libvirtualinput-data:/data ghcr.io/nohara-makoto/libvirtualinput-aio-demo:webfix-8297956028-r1
 ```
 
 `http://127.0.0.1:18080/` を開き `demo`/`demo` でログインし、初回セットアップ
@@ -73,7 +81,7 @@ CPU/libx264）。
 禁止）:
 
 ```sh
-podman run --rm --name lvi-demo-strict --cap-drop=ALL --security-opt no-new-privileges --read-only --tmpfs /tmp --tmpfs /dev/shm --user 1000:1000 -p 127.0.0.1:18080:8080 -v libvirtualinput-data:/data ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:d93b4c945e0bc8557ff286699393f54fa2538d3d59b921dfdc83ba174cd96790
+podman run --rm --name lvi-demo-strict --cap-drop=ALL --security-opt no-new-privileges --read-only --tmpfs /tmp --tmpfs /dev/shm --user 1000:1000 -p 127.0.0.1:18080:8080 -v libvirtualinput-data:/data ghcr.io/nohara-makoto/libvirtualinput-aio-demo:webfix-8297956028-r1
 ```
 
 `/tmp` と `/dev/shm` は書き込み可能な tmpfs 例外、rootfs は read-only、
@@ -93,7 +101,7 @@ podman run --rm --name lvi-demo-gpu \
   --device nvidia.com/gpu=0 \
   -e LVI_ACCELERATION=gpu -e LVI_ENCODER=nvenc \
   -p 127.0.0.1:18080:8080 -v libvirtualinput-data:/data \
-  ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:d93b4c945e0bc8557ff286699393f54fa2538d3d59b921dfdc83ba174cd96790
+  ghcr.io/nohara-makoto/libvirtualinput-aio-demo:webfix-8297956028-r1
 ```
 
 GPU レンダラは列挙のみで、GL 描画の実測は主張しません。GPU プロファイルは
@@ -107,7 +115,7 @@ podman run --rm -d --name lvi-demo-ssh --network bridge \
   -p 127.0.0.1:18080:8080 -p 127.0.0.1:2222:2222 \
   -e AIO_SSH_MODE=demo-shell -e AIO_SSH_DEMO_PASSWORD=demo \
   -v libvirtualinput-data:/data \
-  ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:d93b4c945e0bc8557ff286699393f54fa2538d3d59b921dfdc83ba174cd96790
+  ghcr.io/nohara-makoto/libvirtualinput-aio-demo:webfix-8297956028-r1
 ```
 
 コンテナ内 0.0.0.0:2222 で OpenSSH を起動し、ホストのループバック 2222
