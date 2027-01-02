@@ -35,6 +35,20 @@ environment or streaming protocol.
   verified.  This Core repository is distributed via the v0.1.0 GitHub Release
   tarballs and makes no separate OCI package claim.
 
+
+- **Owner acceptance (2027-01-02 15:10 JST)**: the owner confirmed the public
+  v3/`latest` demo and the standard Sunshine admin UI ("問題なしです。これで
+  行こう！"); see `docs/acceptance-8299959313.md`.  This covers the demo/admin
+  UI flow only; untested games, performance, and individual FF are not
+  claimed.  No rebuild/repush.
+
+
+- **Owner acceptance (2027-01-02 15:10 JST)**: the owner confirmed the public
+  v3/`latest` demo and the standard Sunshine admin UI ("問題なしです。これで
+  行こう！"); see `docs/acceptance-8299959313.md`.  This covers the demo/admin
+  UI flow only; untested games, performance, and individual FF are not
+  claimed.  No rebuild/repush.
+
 ## Two primary tracks
 
 1. **AIO demo (management-web fixed)**: `demos/all-in-one/` plus the public

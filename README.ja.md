@@ -32,6 +32,12 @@
   archive/index 別名で、公開 manifest digest ではない。新しいパッケージは
   作成していない。
 
+
+- **本人受入（2027-01-02 15:10 JST）**: 公開 v3/`latest` のデモと標準
+  Sunshine 管理画面を本人確認・採用（「問題なしです。これで行こう！」）。
+  詳細は `docs/acceptance-8299959313.md`。対象はデモ/管理UIの流れのみで、
+  未測定のゲーム/性能/個別 FF は主張しない。再build/再pushなし。
+
 ## デモ / canonical entry
 
 AIO デモの canonical 公開入口は本リポジトリの `demos/` ツリーです。Core v0.1.0
