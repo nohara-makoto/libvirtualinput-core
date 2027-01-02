@@ -1,21 +1,22 @@
 // SPDX-License-Identifier: MIT
-// Upstream regression tests for the P13a per-actuator Switch rumble API.
-// These run in the upstream test_libvirtualhid binary when the P13a patch is
+// Upstream regression tests for the per-actuator Switch Pro rumble API.
+// These run in the upstream test_libvirtualhid binary when the patch is
 // applied; they are not part of the unpatched upstream tree.
 #include <libvirtualhid/report.hpp>
 
 #include <cstddef>
 #include <cstdint>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include <gmock/gmock.h>
 
 namespace {
-std::vector<std::uint8_t> hex(const std::string &v) {
+std::vector<std::uint8_t> hex(std::string_view v) {
   std::vector<std::uint8_t> out;
   for (std::size_t i = 0; i < v.size(); i += 2)
-    out.push_back(static_cast<std::uint8_t>(std::stoul(v.substr(i, 2), nullptr, 16)));
+    out.push_back(static_cast<std::uint8_t>(std::stoul(std::string(v.substr(i, 2)), nullptr, 16)));
   return out;
 }
 std::vector<std::uint8_t> report10(const std::vector<std::uint8_t> &rumble8) {

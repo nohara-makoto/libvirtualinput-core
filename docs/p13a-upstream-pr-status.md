@@ -4,8 +4,8 @@
   https://github.com/LizardByte/libvirtualhid/pull/270
 - Base: `master` @ `1c82d77124cdb304c693557c1f3d56455ccd203f`.
 - Head: `nohara-makoto/libvirtualhid:per-side-switch-rumble`
-  @ `5abdd887737f2f2a795ddaee560720106daccbe4`.
-- Changed files: 4 (+201/-0): `src/core/report.cpp`,
+  @ `bc4c62bfd526deb772c5f86dced34d2663668d43`.
+- Changed files: 4 (+202/-0): `src/core/report.cpp`,
   `src/include/libvirtualhid/report.hpp`, `tests/CMakeLists.txt`,
   `tests/unit/test_switch_rumble_components.cpp`.
 - The necessary fork `nohara-makoto/libvirtualhid` is accepted/preserved
@@ -15,13 +15,14 @@
   `EXPECT_FALSE` is valid and was retained; the earlier "removed" wording was
   corrected.  Strict counts: original ctest 199 registered = 198 passed + 1
   pre-existing skip; patched 203 registered = 202 passed + 1 skip.
-- PR CLA assistant comment 8303183368 is unsigned; the owner was notified.
-  The agent does not sign CLA/DCO or give legal consent.  Upstream response,
-  CI, and merge are monitored by Dot; this document makes **no merge claim**.
+- No merge claim; upstream response/CI/merge are not asserted here.
+  (CLA/signature status is tracked in the PR, not in this public document.)
+- SonarQube Cloud S6009 (test file, line ~15) was fixed minimally in the
+  same PR: `hex(std::string_view)` with an explicit `std::string` for the
+  2-char `std::stoul` argument.  Focused 4/4 and ctest 203/203 (1 skip) were
+  re-run; the new Sonar analysis is pending and is not asserted.
 - P13b (Sunshine) is a separate PR, awaiting P13a merge/API commits.  Current
   same-pin evidence: 6/10 → 10/10 and 54/58 → 58/58 with the same 4 failures
   overlapping; no unbuildable Sunshine PR was created.
-- The private evidence ledger (ID 1519378131) was archived private after
-  restore/preservation checks; past reports remain inside it, and future
-  working reports go to the private nohara-notebook.  Public images/trial
-  data/LFM3 unchanged; no deletions.
+- Private evidence/ledger state is handled out-of-band (not documented here);
+  public images/trial data/LFM3 unchanged; no deletions.

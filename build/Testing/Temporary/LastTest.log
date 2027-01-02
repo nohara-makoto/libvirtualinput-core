@@ -1,0 +1,21 @@
+Start testing: Jan 02 14:59 JST
+----------------------------------------------------------
+55/83 Testing: p9_sdl_hotplug
+55/83 Test: p9_sdl_hotplug
+Command: "/tmp/opencode/core-compare-8297500253/public-core/tests/integration/p9_sdl_hotplug.sh"
+Directory: /tmp/opencode/core-compare-8297500253/public-core/build
+"p9_sdl_hotplug" start time: Jan 02 14:59 JST
+Output:
+----------------------------------------------------------
+initial=1
+expected 0 initial pads
+FAIL sdl-hotplug
+<end of output>
+Test time =   1.20 sec
+----------------------------------------------------------
+Test Failed.
+"p9_sdl_hotplug" end time: Jan 02 14:59 JST
+"p9_sdl_hotplug" time elapsed: 00:00:01
+----------------------------------------------------------
+
+End testing: Jan 02 14:59 JST
