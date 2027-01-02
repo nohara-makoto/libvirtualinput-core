@@ -52,6 +52,28 @@ client with its own PIN; do not use the MWS auto-pair flow.  A real native
 stream, keyboard/mouse/pad, and FF require a native client and physical
 input/rumble hardware.
 
+## Runtime check (this iteration)
+
+- Host ports 47984/47989/47990/48010 TCP and 47998-48000 UDP were free
+  (no listeners).  The current v3 AIO image was present locally
+  (`ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:bd7c67d9...`,
+  image ID `392c440768e3b740dda0650f63523ff956e8806ca767905a33e70a4f4c1c7bfd`).
+- A disposable rootless container (`lvi-native-check`, new volume
+  `lvi-native-check`) was started with the optional profile using 127.0.0.1
+  binds only: 47989/47984/48010 -> 47989, 47990 -> 47990, UDP
+  47998-48000, and Web 8080 on host 18096.  All five host listeners were
+  confirmed (pasta rootless forwarding) and the logs showed the AIO data
+  layout, demo certificate, CPU/libx264 fallback, and unified stack start.
+  The container/volume were then stopped/removed; nothing was left running.
+- No Moonlight native client was available (no CLI/flatpak install), so
+  pairing, an actual native stream, keyboard/mouse/pad input, and FF were not
+  performed (UNC).  Machine-side P13c/P12 FF fixture expectations remain:
+  40000/0 -> quantized left 40809/right 0, 0/40000 -> left 0/right 40809,
+  stop 0/0, and dedup stages; these are not a native controller-output claim.
+- Port checking or MWS alone is not native PASS.  No new image build; the
+  owner 18095 AIO/data/LFM3/old GPU/in-use ports were not touched; no
+  deletions.
+
 ## Validation status (honest)
 
 - Config-level review: done (entrypoint defaults, image exposed port, profile
