@@ -26,12 +26,15 @@ Switch の振動をアクチュエータ別に復号する API と legacy 変換
   `libvirtualhid-p13a-extended.patch`、4 ファイル gate）が固定 runner を
   この SHA に適応したもの。
 - 現行 HEAD の focused 実行（上流ネイティブ回帰テスト拡張版）: original
-  ctest 199/199。patched ctest は 203 登録 = 202 成功 + 既存 skip 1
-  （失敗 0）で、per-side/left-only/right-only/stop/invalid/id01/legacy
-  convert の追加 4 ケースを含む
+  ctest は 199 登録 = 198 成功 + 既存 skip 1。patched ctest は 203 登録 =
+  202 成功 + 既存 skip 1（失敗 0）で、per-side/left-only/right-only/stop/
+  invalid/id01/legacy convert の追加 4 ケースを含む
   （量子化 40809、40000 は raw グリッドに正確な値がないため独立した直接
-  コンバーター試験）。patched SwitchRumble フィルタ 4/4、ABI と既存 API 出力
-  は一致、ASan/UBSan クリーン。ログは `tests/upstream/p13a/results/
+  コンバーター試験）。0x73 の negative ケースは有効: デコーダーは low-value
+  0x40–0x72 を受け付ける（probe: 0x73/0x74/0x7F → nullopt、0x72 → 値）。
+  その EXPECT_FALSE は維持し、public patch/test は試験済みソースと byte 一致。
+  patched SwitchRumble フィルタ 4/4、ABI と既存 API 出力は一致、ASan/UBSan
+  クリーン。ログは `tests/upstream/p13a/results/
   p13a_extended_*`、要約は `p13a_extended_summary.md`、SHA-256 は
   `tests/upstream/p13a/MANIFEST.sha256`。
 

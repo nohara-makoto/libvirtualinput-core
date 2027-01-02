@@ -25,12 +25,16 @@ libvirtualhid, preserving the existing GamepadOutput ABI and default behavior.
   `libvirtualhid-p13a-extended.patch`, 4-file gate) adapts the pinned runner
   to this SHA.
 - Current-HEAD focused run (extended upstream regression tests): original
-  ctest 199/199; patched ctest 203 registered = 202 passed + 1 pre-existing
-  skip, including the 4 added SwitchRumbleComponentsTest cases
+  ctest 199 registered = 198 passed + 1 pre-existing skip; patched ctest
+  203 registered = 202 passed + 1 pre-existing skip, including the 4 added
+  SwitchRumbleComponentsTest cases
   (per-side/left-only/right-only/stop/invalid/id01/legacy-convert
   cases (quantized 40809; 40000 is a separate direct-converter case because
-  the raw grid has no exact 40000); patched SwitchRumble filter 4/4; ABI and
-  existing-API outputs identical; ASan/UBSan clean.  Logs:
+  the raw grid has no exact 40000).  The 0x73 negative case is valid: the
+  decoder accepts low-value codes 0x40–0x72 (probe: 0x73/0x74/0x7F → nullopt,
+  0x72 → value), so that EXPECT_FALSE was retained and the public patch/test
+  are byte-identical to the tested source.  Patched SwitchRumble filter 4/4;
+  ABI and existing-API outputs identical; ASan/UBSan clean.  Logs:
   `tests/upstream/p13a/results/p13a_extended_*`; summary
   `p13a_extended_summary.md`; SHA-256 in
   `tests/upstream/p13a/MANIFEST.sha256`.
