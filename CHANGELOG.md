@@ -54,11 +54,13 @@
   inventory is retained in the private ledger, not in this public document.
 - The separate AIO demo OCI package
   `ghcr.io/nohara-makoto/libvirtualinput-aio-demo@sha256:d93b4c945e0bc8557ff286699393f54fa2538d3d59b921dfdc83ba174cd96790`
+  (source: https://github.com/nohara-makoto/libvirtualinput-aio-demo)
   is public (anonymous pull ATTESTED; image ID `a0ac7d49c3023fa498b26a0f4917072ea1fc124a14f63f07a03e50ae547da37d`,
   amd64/linux, 38 layers, equal config/labels/ordered diffIDs to the fixed
   image).  This Core repository is distributed via the v0.1.0 GitHub Release
-  tarballs and makes no separate OCI package claim.  Public source URL:
-  https://github.com/nohara-makoto/libvirtualinput-core
+  tarballs and makes no separate OCI package claim.  Public source URLs:
+  https://github.com/nohara-makoto/libvirtualinput-core and
+  https://github.com/nohara-makoto/libvirtualinput-aio-demo
 - glibc 最小値を `docs/distribution.md` に記載: 最大 GLIBC は
   libvirtualinput 2.14 / libvinput-udev 2.34 / libvinput-preload 2.38
   (build baseline 2.41)。
