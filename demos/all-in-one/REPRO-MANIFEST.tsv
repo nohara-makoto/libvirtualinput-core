@@ -5,8 +5,8 @@ recipe	Containerfile.aio	Containerfile.aio	42ef17a7bb065daccddc2c24e8f58aa8082eb
 doc	DATA-CONTRACT.md	DATA-CONTRACT.md	373943657b937692ec0f4c68e4be5aba1a39f33743b25ac23667ecc1ad8076bd	12291	data layout/fresh-existing/permissions/SSH/import contract
 doc	LICENSE	LICENSE	1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5	16725	MPL-2.0 full text
 doc	NOTICE.md	NOTICE.md	724b993578ce29b1bfedf81d964dd1c77bb08e9d45b7c1c735aa44ab9445bc4f	8289	license/source/NOTICE and source-provision conditions
-source	README.ja.md	README.ja.md	22d2623338428186ef502efd6880f931f50a400a23a57e91b8bb5d277cd83421	20713	public AIO clean-source file; current efd2ab1
-doc	README.md	README.md	af1b0091bf7da0823e2f211b8dad9b039e327c830f44297b4b86544db133604e	2832	clean AIO source/doc/test file; current 91d23cd
+source	README.ja.md	README.ja.md	44d32cceb3ad820a5ee10abe6c7bed3fc953b1af488d052df5dd3e5af3a39d82	21122	public AIO clean-source file; current 2c98abe
+doc	README.md	README.md	b4c4ffaee3624b30dfa2e33b52e76d393785441c0781e97a681f3d7a5c3ed5a0	3114	clean AIO source/doc/test file; current 2c98abe
 source	REPRO.md	REPRO.md	a950ef8d55d211e17e4094175612b1f16678457611e7964c243fea2643a4e47c	9666	clean distribution/repro/package-staging recipe; 8297500253: OCI public status synced, section 1 updated
 source	aio-entrypoint.sh	aio-entrypoint.sh	a4a97abfcbaaf90d4c58a312bfe8c69aca70e06cfcbcd557699fc03d67ae1fb7	27490	PID1 entrypoint/mode selection/pair/data handling
 payload	10-aio-woof-freedoom-phase1.desktop	apps/desktop/t7g/10-aio-woof-freedoom-phase1.desktop	d08db606710eb1881c5a59a9bc7199d46f99ea9028ff2c19e762f083c75995a0	377	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
@@ -17,7 +17,7 @@ payload	32-aio-web-browser.desktop	apps/desktop/t7g/32-aio-web-browser.desktop	9
 payload	33-aio-terminal.desktop	apps/desktop/t7g/33-aio-terminal.desktop	dfd8515fad36bce5b793026600da4bf985e199707debc7d410717fd071018f2e	218	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
 payload	34-aio-file-manager.desktop	apps/desktop/t7g/34-aio-file-manager.desktop	918f878263c6d47fbeaccf69d189def2bca258af52bf4f24732b3f50c827ca2e	190	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
 source	sudoers.vinput	config/sudoers.vinput	5ca9fe243c0837773d65bd0aabc63215350261d83777be2429e71386a230702b	744	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
-doc	B4-AUDIT.md	docs/B4-AUDIT.md	4e935185d3c2b135944c091d33554422244fc5f0753f5ef3cc92bacb651049a7	6502	fixed image layer/package/hygiene audit summary; 8297500253: OCI public status synced
+doc	B4-AUDIT.md	docs/B4-AUDIT.md	ad41a040f7dda2f7dc3197292801b1b8488436fa8324546f903ba96ad0428b32	6702	fixed image layer/package/hygiene audit summary; 8297500253: OCI public status synced
 doc	B4-LAYER-DIFFIDS.txt	docs/B4-LAYER-DIFFIDS.txt	2a1d63927ffd6c099fe04330fdf2458e3e3bf8f39388f82497e36fbe2ec76e24	2797	fixed image ordered uncompressed layer diffIDs (38)
 doc	B4-SOURCE-LEDGER.txt	docs/B4-SOURCE-LEDGER.txt	15680c8588bbf78e10e05a9a0fd3e55acfd704d27497156f291dc521634e9a81	52077	pinned Debian snapshot source ledger/URIs/SHA-256
 doc	B4-SOURCE-SUMMARY.md	docs/B4-SOURCE-SUMMARY.md	601c24979d868efdee51a0e01da0e3aaaee13e9bfad2f449c818c2ae1c03da08	12127	B4 source ledger summary/15-package mapping
@@ -27,7 +27,7 @@ doc	SFTP-IMPORT.md	docs/SFTP-IMPORT.md	e78c69b5cbed92afaeb0f655e4ec4ef7cabca3ed0
 doc	SOURCE-PROVENANCE.md	docs/SOURCE-PROVENANCE.md	b66781a62e11da5b18f7c984d42e2e996a71846ec95f4004c28b16be2c976386	2786	clean source/doc/test file (mode/sha in CLEAN-MANIFEST.sha256)
 doc	aio-package-delta.txt	docs/aio-package-delta.txt	089779716ee1097f97d5198cbb99f996092f44b8700f534086e317df1c47e6b9	7278	30-package binary delta/versions/SHA-256/snapshot URIs
 recipe	Containerfile.fix-web-v2	fix-web/Containerfile.fix-web-v2	d95fecd51ce6fe9a6e32a2928d3e7e19ff7eaac3fc9e9a5fa925d7ed2b750ef2	1334	management-web fix recipe v2/v3; default public-digest BASE_IMAGE; v2 published tag/digest and v3 license-audit/notice layer
-doc	README.md	fix-web/README.md	a351d1a3e8767d349ce0610b191512b7d57c7f19e502fde67266f1f7026d1c83	4995	fix recipe build/preflight/license-audit/publication status
+doc	README.md	fix-web/README.md	2916136e4fa98466e3068793ba0b30f066751c3af5ceec7a02a58e77a8ddd4ea	5191	fix recipe build/preflight/license-audit/publication status
 script	web-asset-preflight.sh	fix-web/web-asset-preflight.sh	47e76472a759dc2795ed94a951cd4982ef2ec0426b9795d99d2f94cf2a04e20d	6542	static preflight: default manifest verify; separate --generate/--force-generate; modified/extra files fail; RED/GREEN
 doc	README.md	fix-web/web-build/README.md	41515c570b2ef2896a81085b8151e5e4c2af96b6c75ddc2bcb22488a0dce66b1	1552	build instructions/toolchain/EBADENGINE/output/license pointers
 build	package-lock.json	fix-web/web-build/package-lock.json	f42ddfc23607567e9058085c1ea153bb81cd68fb6bf0d364bd22027de39538c2	140478	pinned root lockfile for web build (293 packages)
