@@ -3,5 +3,10 @@
 # Patch: libvirtualhid-p13a-extended.patch (2 product files + upstream test + CMake registration)
 # Repro: apply the extended patch to a pristine 1c82d771 worktree, build
 #   test_libvirtualhid with BUILD_TESTS=ON, run ctest and the SwitchRumble filter.
+
 # License: product MIT; test harness MPL-2.0 (see UPSTREAM_SUBMISSION.md).
 sha256  file
+a0015a6859d9f1d7b783be5b147dddf33c0a0c06df600abaaadb6419ff444f22  tests/upstream/p13a/libvirtualhid-p13a-extended.patch
+13cb1febcce821932ea5c8c5f5523cdbc12d8b91a04fa94de10d2eef7dae37b2  tests/upstream/p13a/p13a_focus_40000_stop_test.cpp
+1368040fa6b55772899100d533baa8452e3a49276b7db7cb3b9fe0a0c4321d6e  tests/upstream/p13a/run_extended.sh
+d3d38ae6b8399c405e5980f93b8ef9b40bf06ff24f2b7cb81c5edc2c3b9798fe  tests/upstream/p13a/results/p13a_focus_40000_stop.out
