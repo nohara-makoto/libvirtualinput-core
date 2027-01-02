@@ -99,7 +99,7 @@ TEST(SwitchRumbleComponentsTest, RejectsInvalidReports) {
   EXPECT_FALSE(lvh::reports::decode_switch_rumble_components(high_oob).has_value());
   auto low_low = base; low_low[5] = 0x3F;
   EXPECT_FALSE(lvh::reports::decode_switch_rumble_components(low_low).has_value());
-  auto low_high = base; low_low[5] = 0x73;
+  auto low_high = base; low_high[5] = 0x73;
   EXPECT_FALSE(lvh::reports::decode_switch_rumble_components(low_high).has_value());
   auto index_oob = base; index_oob[4] = 0xC0;
   EXPECT_FALSE(lvh::reports::decode_switch_rumble_components(index_oob).has_value());

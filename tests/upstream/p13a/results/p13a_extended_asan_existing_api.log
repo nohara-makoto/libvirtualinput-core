@@ -1,0 +1,31 @@
+golden outputs=1
+  [0] kind=0 low=65535 high=65535 red=0 green=0 blue=0 player_leds=0000 flashing=0000 raw=100000c9407200014040
+golden outputs=1
+  [0] kind=0 low=65535 high=65535 red=0 green=0 blue=0 player_leds=0000 flashing=0000 raw=10000001404000c94072
+golden outputs=1
+  [0] kind=0 low=32861 high=32861 red=0 green=0 blue=0 player_leds=0000 flashing=0000 raw=10000089406200894062
+golden outputs=1
+  [0] kind=0 low=65535 high=65535 red=0 green=0 blue=0 player_leds=0000 flashing=0000 raw=100000c9407200894062
+golden outputs=1
+  [0] kind=0 low=65535 high=65535 red=0 green=0 blue=0 player_leds=0000 flashing=0000 raw=10000089406200c94072
+golden outputs=1
+  [0] kind=0 low=20405 high=20405 red=0 green=0 blue=0 player_leds=0000 flashing=0000 raw=1000002fc04b005d4057
+golden outputs=1
+  [0] kind=0 low=60268 high=60268 red=0 green=0 blue=0 player_leds=0000 flashing=0000 raw=100000c1407000094042
+golden outputs=1
+  [0] kind=0 low=0 high=0 red=0 green=0 blue=0 player_leds=0000 flashing=0000 raw=10000001404000014040
+native outputs=1
+  [0] kind=0 low=22251 high=5213 red=0 green=0 blue=0 player_leds=0000 flashing=0000 raw=1007741a3d59741a3d59
+native_asym outputs=1
+  [0] kind=0 low=22251 high=14119 red=0 green=0 blue=0 player_leds=0000 flashing=0000 raw=1000001a0059003c0045
+bad_id outputs=1
+  [0] kind=3 low=0 high=0 red=0 green=0 blue=0 player_leds=0000 flashing=0000 raw=000000c9407200014040
+short outputs=1
+  [0] kind=3 low=0 high=0 red=0 green=0 blue=0 player_leds=0000 flashing=0000 raw=100000c94072000140
+id01_player_lights outputs=2
+  [0] kind=0 low=65535 high=65535 red=0 green=0 blue=0 player_leds=0000 flashing=0000 raw=010000c94072000140403011
+  [1] kind=5 low=0 high=0 red=0 green=0 blue=0 player_leds=1000 flashing=1000 raw=010000c94072000140403011
+id01_home_light outputs=2
+  [0] kind=0 low=65535 high=65535 red=0 green=0 blue=0 player_leds=0000 flashing=0000 raw=010000c94072000140403800f00000
+  [1] kind=1 low=0 high=0 red=255 green=255 blue=255 player_leds=0000 flashing=0000 raw=010000c94072000140403800f00000
+p13a existing api compare ok

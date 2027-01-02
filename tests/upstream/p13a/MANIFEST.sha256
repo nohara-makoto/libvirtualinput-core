@@ -2,12 +2,20 @@
 # Sources: LizardByte/libvirtualhid @ 1c82d77124cdb304c693557c1f3d56455ccd203f
 # Patch: libvirtualhid-p13a-extended.patch (2 product files + upstream test + CMake registration)
 # Repro: apply the extended patch to a pristine 1c82d771 worktree, build
-#   test_libvirtualhid with BUILD_TESTS=ON, run ctest and the SwitchRumble filter.
+#   test_libvirtualhid with BUILD_TESTS=ON, run ctest and the SwitchRumble filter;
+#   then the ASan/UBSan library + API compare.
+# Result: original 199/199; patched 203/203 (1 pre-existing skip); filter 4/4;
+#   ABI/existing API identical; ASan/UBSan clean (see results/).
 # License: product MIT; test harness MPL-2.0 (see UPSTREAM_SUBMISSION.md).
 
 sha256  file
 2410773c5267a420c406e1228face9becef0addf56a76292afe14107b864a0e1  tests/upstream/p13a/libvirtualhid-p13a-extended.patch
 29d7894db4b53a1fb8b22bc4a3e6ff5647a769d63a99fb4a20aec14f1079f8a5  tests/upstream/p13a/test_switch_rumble_components.cpp
-1368040fa6b55772899100d533baa8452e3a49276b7db7cb3b9fe0a0c4321d6e  tests/upstream/p13a/run_extended.sh
+7d1af1bcd35b682d93bcdc447c07e5c2727eefd8bb78eefea792c156724bf806  tests/upstream/p13a/run_extended.sh
 13cb1febcce821932ea5c8c5f5523cdbc12d8b91a04fa94de10d2eef7dae37b2  tests/upstream/p13a/p13a_focus_40000_stop_test.cpp
 d3d38ae6b8399c405e5980f93b8ef9b40bf06ff24f2b7cb81c5edc2c3b9798fe  tests/upstream/p13a/results/p13a_focus_40000_stop.out
+fb49010699172100d8b6e639c825db0e5062de47fe033bcefaa48edfda6cb367  tests/upstream/p13a/results/p13a_extended_patched_ctest.log
+60b7374cc39243b81536a26c61c208e0a0ea528a3faac3a7f796d15a985d9763  tests/upstream/p13a/results/p13a_extended_patched_filter.log
+b80d4d375560da994f7f6c039f82f1d5cec47a2b87146c71390d8e6298d7b407  tests/upstream/p13a/results/p13a_extended_asan_new_api.log
+46c6d8fd186fb7cd5ff0c3a1795a54d9080326f652155c617d5cd01fb0d202c6  tests/upstream/p13a/results/p13a_extended_asan_existing_api.log
+9a32ed7e403e2728c6d92498bee01512913190e35aebe5e61a0b605cfc9705a3  tests/upstream/p13a/results/p13a_extended_summary.md

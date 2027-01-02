@@ -1,0 +1,414 @@
+Test project /tmp/opencode/p13a_run.ex0pm5/patched/build
+        Start   1: GamepadAdapterTest.ReportsProfileSupport
+  1/203 Test   #1: GamepadAdapterTest.ReportsProfileSupport ..............................................................   Passed    0.03 sec
+        Start   2: GamepadAdapterTest.ChecksButtonsAndOutputsByProfile
+  2/203 Test   #2: GamepadAdapterTest.ChecksButtonsAndOutputsByProfile ...................................................   Passed    0.03 sec
+        Start   3: GamepadAdapterTest.XboxProfilesAcceptAndClearBatteryUpdates
+  3/203 Test   #3: GamepadAdapterTest.XboxProfilesAcceptAndClearBatteryUpdates ...........................................   Passed    0.03 sec
+        Start   4: GamepadAdapterTest.CachesAndSubmitsPartialUpdates
+  4/203 Test   #4: GamepadAdapterTest.CachesAndSubmitsPartialUpdates .....................................................   Passed    0.03 sec
+        Start   5: GamepadAdapterTest.RejectsUnsupportedPartialUpdates
+  5/203 Test   #5: GamepadAdapterTest.RejectsUnsupportedPartialUpdates ...................................................   Passed    0.03 sec
+        Start   6: GamepadAdapterTest.RejectsInvalidCreationAndClosedAdapterUpdates
+  6/203 Test   #6: GamepadAdapterTest.RejectsInvalidCreationAndClosedAdapterUpdates ......................................   Passed    0.03 sec
+        Start   7: GamepadAdapterTest.ReplacesStateAndClearsOptionalInputs
+  7/203 Test   #7: GamepadAdapterTest.ReplacesStateAndClearsOptionalInputs ...............................................   Passed    0.03 sec
+        Start   8: GamepadAdapterTest.MovesAdaptersAndClosesOwnedGamepadOnDestruction
+  8/203 Test   #8: GamepadAdapterTest.MovesAdaptersAndClosesOwnedGamepadOnDestruction ....................................   Passed    0.03 sec
+        Start   9: GamepadLifecycleTest.ExercisesArrivalUpdateFeedbackAndRemoval
+  9/203 Test   #9: GamepadLifecycleTest.ExercisesArrivalUpdateFeedbackAndRemoval .........................................   Passed    0.03 sec
+        Start  10: LicenseStatusTest.LicensedReflectsCurrentState
+ 10/203 Test  #10: LicenseStatusTest.LicensedReflectsCurrentState ........................................................   Passed    0.02 sec
+        Start  11: BrokerLicensePolicyTest.AcceptsOnlyConfiguredBenefits
+ 11/203 Test  #11: BrokerLicensePolicyTest.AcceptsOnlyConfiguredBenefits .................................................   Passed    0.03 sec
+        Start  12: BrokerLicensePolicyTest.EnforcesSubscriptionAndOutageBoundaries
+ 12/203 Test  #12: BrokerLicensePolicyTest.EnforcesSubscriptionAndOutageBoundaries .......................................   Passed    0.03 sec
+        Start  13: BrokerLicensePolicyTest.RetainsOneDeviceAfterAnOutage
+ 13/203 Test  #13: BrokerLicensePolicyTest.RetainsOneDeviceAfterAnOutage .................................................   Passed    0.03 sec
+        Start  14: GitHubActionsEvaluationTest.IsActiveOnlyInsideFiveMinuteWindow
+ 14/203 Test  #14: GitHubActionsEvaluationTest.IsActiveOnlyInsideFiveMinuteWindow ........................................   Passed    0.03 sec
+        Start  15: GitHubActionsEvaluationTest.RemainingTimeClampsAtWindowBoundaries
+ 15/203 Test  #15: GitHubActionsEvaluationTest.RemainingTimeClampsAtWindowBoundaries .....................................   Passed    0.03 sec
+        Start  16: LicenseApiTest.UnsupportedPlatformReturnsExplicitFailure
+ 16/203 Test  #16: LicenseApiTest.UnsupportedPlatformReturnsExplicitFailure ..............................................   Passed    0.03 sec
+        Start  17: ProfileTest.BuiltInProfilesHaveDescriptors
+ 17/203 Test  #17: ProfileTest.BuiltInProfilesHaveDescriptors ............................................................   Passed    0.03 sec
+        Start  18: ProfileTest.BuiltInProfilesUseDefaultDeviceNames
+ 18/203 Test  #18: ProfileTest.BuiltInProfilesUseDefaultDeviceNames ......................................................   Passed    0.03 sec
+        Start  19: ProfileTest.StreamingControllerProfilesArePresent
+ 19/203 Test  #19: ProfileTest.StreamingControllerProfilesArePresent .....................................................   Passed    0.02 sec
+        Start  20: ProfileTest.NativeControllerDescriptorsUseContiguousButtonUsages
+ 20/203 Test  #20: ProfileTest.NativeControllerDescriptorsUseContiguousButtonUsages ......................................   Passed    0.03 sec
+        Start  21: ProfileTest.NativeControllerPackedButtonsUseExpectedBitSlots
+ 21/203 Test  #21: ProfileTest.NativeControllerPackedButtonsUseExpectedBitSlots ..........................................   Passed    0.03 sec
+        Start  22: ProfileTest.SwitchProPacksNativeFullControllerState
+ 22/203 Test  #22: ProfileTest.SwitchProPacksNativeFullControllerState ...................................................   Passed    0.03 sec
+        Start  23: ProfileTest.RumbleProfilesExposeOutputReports
+ 23/203 Test  #23: ProfileTest.RumbleProfilesExposeOutputReports .........................................................   Passed    0.03 sec
+        Start  24: ProfileTest.CanFindProfileByKind
+ 24/203 Test  #24: ProfileTest.CanFindProfileByKind ......................................................................   Passed    0.03 sec
+        Start  25: ProfileTest.PointerProfilesArePresent
+ 25/203 Test  #25: ProfileTest.PointerProfilesArePresent .................................................................   Passed    0.02 sec
+        Start  26: ReportTest.NormalizesAxesAndTriggers
+ 26/203 Test  #26: ReportTest.NormalizesAxesAndTriggers ..................................................................   Passed    0.03 sec
+        Start  27: ReportTest.EncodesHatSwitch
+ 27/203 Test  #27: ReportTest.EncodesHatSwitch ...........................................................................   Passed    0.03 sec
+        Start  28: ReportTest.PacksCommonGamepadReport
+ 28/203 Test  #28: ReportTest.PacksCommonGamepadReport ...................................................................   Passed    0.03 sec
+        Start  29: ReportTest.PacksStandardGamepadReport
+ 29/203 Test  #29: ReportTest.PacksStandardGamepadReport .................................................................   Passed    0.03 sec
+        Start  30: ReportTest.PacksXboxGipReport
+ 30/203 Test  #30: ReportTest.PacksXboxGipReport .........................................................................   Passed    0.02 sec
+        Start  31: ReportTest.PacksSwitchProReport
+ 31/203 Test  #31: ReportTest.PacksSwitchProReport .......................................................................   Passed    0.03 sec
+        Start  32: ReportTest.AdvancesSwitchProPacketTimerForEachInputReport
+ 32/203 Test  #32: ReportTest.AdvancesSwitchProPacketTimerForEachInputReport .............................................   Passed    0.03 sec
+        Start  33: ReportTest.PacksSwitchProMotionInEveryImuSample
+ 33/203 Test  #33: ReportTest.PacksSwitchProMotionInEveryImuSample .......................................................   Passed    0.03 sec
+        Start  34: ReportTest.PacksXboxGipNeutralReport
+ 34/203 Test  #34: ReportTest.PacksXboxGipNeutralReport ..................................................................   Passed    0.03 sec
+        Start  35: ReportTest.PacksDualSenseUsbReport
+ 35/203 Test  #35: ReportTest.PacksDualSenseUsbReport ....................................................................   Passed    0.03 sec
+        Start  36: ReportTest.AdvancesDualSenseSensorMetadata
+ 36/203 Test  #36: ReportTest.AdvancesDualSenseSensorMetadata ............................................................   Passed    0.03 sec
+        Start  37: ReportTest.PacksDualSenseBluetoothReportWithCrc
+ 37/203 Test  #37: ReportTest.PacksDualSenseBluetoothReportWithCrc .......................................................   Passed    0.03 sec
+        Start  38: ReportTest.PacksDualShock4UsbReport
+ 38/203 Test  #38: ReportTest.PacksDualShock4UsbReport ...................................................................   Passed    0.03 sec
+        Start  39: ReportTest.PacksDualShock4BluetoothReportWithCrc
+ 39/203 Test  #39: ReportTest.PacksDualShock4BluetoothReportWithCrc ......................................................   Passed    0.03 sec
+        Start  40: ReportTest.ParsesRumbleOutputReport
+ 40/203 Test  #40: ReportTest.ParsesRumbleOutputReport ...................................................................   Passed    0.02 sec
+        Start  41: ReportTest.ParsesPidRumbleReports
+ 41/203 Test  #41: ReportTest.ParsesPidRumbleReports .....................................................................   Passed    0.03 sec
+        Start  42: ReportTest.PidRumbleHonorsEnableMaskAndDuration
+ 42/203 Test  #42: ReportTest.PidRumbleHonorsEnableMaskAndDuration .......................................................   Passed    0.03 sec
+        Start  43: ReportTest.KeepsMalformedPidRumbleReportRaw
+ 43/203 Test  #43: ReportTest.KeepsMalformedPidRumbleReportRaw ...........................................................   Passed    0.03 sec
+        Start  44: ReportTest.ParsesDualSenseOutputReportEvents
+ 44/203 Test  #44: ReportTest.ParsesDualSenseOutputReportEvents ..........................................................   Passed    0.03 sec
+        Start  45: ReportTest.ParsesDualSenseBluetoothOutputReportEvents
+ 45/203 Test  #45: ReportTest.ParsesDualSenseBluetoothOutputReportEvents .................................................   Passed    0.03 sec
+        Start  46: ReportTest.ParsesDualShock4OutputReportEvents
+ 46/203 Test  #46: ReportTest.ParsesDualShock4OutputReportEvents .........................................................   Passed    0.03 sec
+        Start  47: ReportTest.ParsesDualShock4BluetoothOutputReportEvents
+ 47/203 Test  #47: ReportTest.ParsesDualShock4BluetoothOutputReportEvents ................................................   Passed    0.03 sec
+        Start  48: ReportTest.KeepsUnrecognizedOutputReportsRaw
+ 48/203 Test  #48: ReportTest.KeepsUnrecognizedOutputReportsRaw ..........................................................   Passed    0.03 sec
+        Start  49: ReportTest.ParsesSwitchProRumbleOnlyReport
+ 49/203 Test  #49: ReportTest.ParsesSwitchProRumbleOnlyReport ............................................................   Passed    0.03 sec
+        Start  50: ReportTest.ParsesSwitchProRumbleFromSubcommandReport
+ 50/203 Test  #50: ReportTest.ParsesSwitchProRumbleFromSubcommandReport ..................................................   Passed    0.03 sec
+        Start  51: ReportTest.ParsesSwitchProPlayerLightsAlongsideRumble
+ 51/203 Test  #51: ReportTest.ParsesSwitchProPlayerLightsAlongsideRumble .................................................   Passed    0.03 sec
+        Start  52: ReportTest.ParsesSwitchProPlayerLightsWithMalformedRumbleData
+ 52/203 Test  #52: ReportTest.ParsesSwitchProPlayerLightsWithMalformedRumbleData .........................................   Passed    0.03 sec
+        Start  53: ReportTest.ParsesSwitchProHomeLightAlongsideRumble
+ 53/203 Test  #53: ReportTest.ParsesSwitchProHomeLightAlongsideRumble ....................................................   Passed    0.03 sec
+        Start  54: ReportTest.ParsesSwitchProHomeLightWithMalformedRumbleData
+ 54/203 Test  #54: ReportTest.ParsesSwitchProHomeLightWithMalformedRumbleData ............................................   Passed    0.03 sec
+        Start  55: ReportTest.ParsesSwitchProHomeLightIntensityCurve
+ 55/203 Test  #55: ReportTest.ParsesSwitchProHomeLightIntensityCurve .....................................................   Passed    0.03 sec
+        Start  56: ReportTest.ParsesSwitchProNeutralRumbleReport
+ 56/203 Test  #56: ReportTest.ParsesSwitchProNeutralRumbleReport .........................................................   Passed    0.03 sec
+        Start  57: ReportTest.KeepsMalformedSwitchProRumbleReportRaw
+ 57/203 Test  #57: ReportTest.KeepsMalformedSwitchProRumbleReportRaw .....................................................   Passed    0.03 sec
+        Start  58: SwitchRumbleComponentsTest.DecodesPerSideAndBoundaries
+ 58/203 Test  #58: SwitchRumbleComponentsTest.DecodesPerSideAndBoundaries ................................................   Passed    0.03 sec
+        Start  59: SwitchRumbleComponentsTest.AcceptsId01WithSameComponents
+ 59/203 Test  #59: SwitchRumbleComponentsTest.AcceptsId01WithSameComponents ..............................................   Passed    0.03 sec
+        Start  60: SwitchRumbleComponentsTest.RejectsInvalidReports
+ 60/203 Test  #60: SwitchRumbleComponentsTest.RejectsInvalidReports ......................................................   Passed    0.03 sec
+        Start  61: SwitchRumbleComponentsTest.LegacyConvertQuantizedValues
+ 61/203 Test  #61: SwitchRumbleComponentsTest.LegacyConvertQuantizedValues ...............................................   Passed    0.03 sec
+        Start  62: RuntimeTest.FakeBackendReportsCapabilities
+ 62/203 Test  #62: RuntimeTest.FakeBackendReportsCapabilities ............................................................   Passed    0.03 sec
+        Start  63: RuntimeTest.MoveAssignmentClosesReplacedDevices
+ 63/203 Test  #63: RuntimeTest.MoveAssignmentClosesReplacedDevices .......................................................   Passed    0.03 sec
+        Start  64: RuntimeTest.SelfMoveAssignmentKeepsDevicesOpen
+ 64/203 Test  #64: RuntimeTest.SelfMoveAssignmentKeepsDevicesOpen ........................................................   Passed    0.03 sec
+        Start  65: RuntimeTest.RoutesDiagnosticsToConsumerCallback
+ 65/203 Test  #65: RuntimeTest.RoutesDiagnosticsToConsumerCallback .......................................................   Passed    0.03 sec
+        Start  66: RuntimeTest.DisablesConsumerDiagnosticsAfterException
+ 66/203 Test  #66: RuntimeTest.DisablesConsumerDiagnosticsAfterException .................................................   Passed    0.03 sec
+        Start  67: RuntimeTest.PlatformDefaultReportsCurrentPlatformCapabilities
+ 67/203 Test  #67: RuntimeTest.PlatformDefaultReportsCurrentPlatformCapabilities .........................................   Passed    0.03 sec
+        Start  68: RuntimeTest.CreatesSubmitsAndClosesGamepad
+ 68/203 Test  #68: RuntimeTest.CreatesSubmitsAndClosesGamepad ............................................................   Passed    0.03 sec
+        Start  69: RuntimeTest.DispatchesOutputCallback
+ 69/203 Test  #69: RuntimeTest.DispatchesOutputCallback ..................................................................   Passed    0.03 sec
+        Start  70: RuntimeTest.CreatesSubmitsAndClosesKeyboard
+ 70/203 Test  #70: RuntimeTest.CreatesSubmitsAndClosesKeyboard ...........................................................   Passed    0.03 sec
+        Start  71: RuntimeTest.CreatesSubmitsAndClosesMouse
+ 71/203 Test  #71: RuntimeTest.CreatesSubmitsAndClosesMouse ..............................................................   Passed    0.02 sec
+        Start  72: RuntimeTest.RejectsIncompleteMouseViewport
+ 72/203 Test  #72: RuntimeTest.RejectsIncompleteMouseViewport ............................................................   Passed    0.03 sec
+        Start  73: RuntimeTest.CreatesSubmitsAndClosesTouchDevices
+ 73/203 Test  #73: RuntimeTest.CreatesSubmitsAndClosesTouchDevices .......................................................   Passed    0.03 sec
+        Start  74: RuntimeTest.CreatesSubmitsAndClosesPenTablet
+ 74/203 Test  #74: RuntimeTest.CreatesSubmitsAndClosesPenTablet ..........................................................   Passed    0.03 sec
+        Start  75: LinuxRuntimeTest.LinuxUhidSmokeTestRequiresPrerequisites
+ 75/203 Test  #75: LinuxRuntimeTest.LinuxUhidSmokeTestRequiresPrerequisites ..............................................   Passed    0.22 sec
+        Start  76: LinuxRuntimeTest.LinuxUinputSmokeTestRequiresPrerequisites
+ 76/203 Test  #76: LinuxRuntimeTest.LinuxUinputSmokeTestRequiresPrerequisites ............................................   Passed    0.62 sec
+        Start  77: WindowsBrokerValidationTest.ValidatesStatusHeaderAndReservedField
+ 77/203 Test  #77: WindowsBrokerValidationTest.ValidatesStatusHeaderAndReservedField .....................................   Passed    0.02 sec
+        Start  78: WindowsBrokerValidationTest.RejectsMalformedCreateFields
+ 78/203 Test  #78: WindowsBrokerValidationTest.RejectsMalformedCreateFields ..............................................   Passed    0.03 sec
+        Start  79: WindowsBrokerValidationTest.ValidatesMouseCreateFields
+ 79/203 Test  #79: WindowsBrokerValidationTest.ValidatesMouseCreateFields ................................................   Passed    0.03 sec
+        Start  80: WindowsBrokerValidationTest.ValidatesKeyboardCreateFields
+ 80/203 Test  #80: WindowsBrokerValidationTest.ValidatesKeyboardCreateFields .............................................   Passed    0.03 sec
+        Start  81: WindowsBrokerValidationTest.RejectsMalformedDestroyFields
+ 81/203 Test  #81: WindowsBrokerValidationTest.RejectsMalformedDestroyFields .............................................   Passed    0.03 sec
+        Start  82: WindowsBrokerValidationTest.RequiresBoundedActivationStrings
+ 82/203 Test  #82: WindowsBrokerValidationTest.RequiresBoundedActivationStrings ..........................................   Passed    0.03 sec
+        Start  83: WindowsBrokerValidationTest.RequiresEmptyValidationAndDeactivationPayloads
+ 83/203 Test  #83: WindowsBrokerValidationTest.RequiresEmptyValidationAndDeactivationPayloads ............................   Passed    0.03 sec
+        Start  84: WindowsBrokerValidationTest.RejectsInvalidLicenseHeadersAndRequestTypes
+ 84/203 Test  #84: WindowsBrokerValidationTest.RejectsInvalidLicenseHeadersAndRequestTypes ...............................   Passed    0.03 sec
+        Start  85: WindowsVhfInputReportQueueTest.CollapsesAnAxisBurstToItsLatestState
+ 85/203 Test  #85: WindowsVhfInputReportQueueTest.CollapsesAnAxisBurstToItsLatestState ...................................   Passed    0.03 sec
+        Start  86: WindowsVhfInputReportQueueTest.PreservesButtonTransitionsWhileCoalescingTheirAxes
+ 86/203 Test  #86: WindowsVhfInputReportQueueTest.PreservesButtonTransitionsWhileCoalescingTheirAxes .....................   Passed    0.03 sec
+        Start  87: WindowsVhfInputReportQueueTest.RecognizesContinuousAndDiscreteStateForEveryVhfProfile
+ 87/203 Test  #87: WindowsVhfInputReportQueueTest.RecognizesContinuousAndDiscreteStateForEveryVhfProfile .................   Passed    0.03 sec
+        Start  88: WindowsVhfInputReportQueueTest.CoalescesContinuousTriggerMovementAndPreservesNativeThresholdChanges
+ 88/203 Test  #88: WindowsVhfInputReportQueueTest.CoalescesContinuousTriggerMovementAndPreservesNativeThresholdChanges ...   Passed    0.03 sec
+        Start  89: WindowsVhfInputReportQueueTest.PrioritizesSwitchProtocolRepliesWithoutCoalescingThem
+ 89/203 Test  #89: WindowsVhfInputReportQueueTest.PrioritizesSwitchProtocolRepliesWithoutCoalescingThem ..................   Passed    0.03 sec
+        Start  90: WindowsVhfInputReportQueueTest.BoundsSwitchProtocolReplyHistory
+ 90/203 Test  #90: WindowsVhfInputReportQueueTest.BoundsSwitchProtocolReplyHistory .......................................   Passed    0.03 sec
+        Start  91: WindowsVhfInputReportQueueTest.KeepsOnlyTheNewestBoundedTransitionHistory
+ 91/203 Test  #91: WindowsVhfInputReportQueueTest.KeepsOnlyTheNewestBoundedTransitionHistory .............................   Passed    0.03 sec
+        Start  92: WindowsVhfInputReportQueueTest.KeepsMalformedAndUnknownReportsDistinctAndCanClearThem
+ 92/203 Test  #92: WindowsVhfInputReportQueueTest.KeepsMalformedAndUnknownReportsDistinctAndCanClearThem .................   Passed    0.03 sec
+        Start  93: WindowsVhfInputReportQueueTest.AccumulatesRelativeMouseReportsWithoutLosingLargeDeltas
+ 93/203 Test  #93: WindowsVhfInputReportQueueTest.AccumulatesRelativeMouseReportsWithoutLosingLargeDeltas ................   Passed    0.03 sec
+        Start  94: WindowsVhfInputReportQueueTest.PreservesKeyboardTransitions
+ 94/203 Test  #94: WindowsVhfInputReportQueueTest.PreservesKeyboardTransitions ...........................................   Passed    0.03 sec
+        Start  95: WindowsVhfInputReportQueueTest.PreservesMouseButtonTransitions
+ 95/203 Test  #95: WindowsVhfInputReportQueueTest.PreservesMouseButtonTransitions ........................................   Passed    0.03 sec
+        Start  96: WindowsProtocolTest.ExposesStableProtocolConstants
+ 96/203 Test  #96: WindowsProtocolTest.ExposesStableProtocolConstants ....................................................   Passed    0.03 sec
+        Start  97: WindowsProtocolTest.MapsBusTypesAndGamepadKinds
+ 97/203 Test  #97: WindowsProtocolTest.MapsBusTypesAndGamepadKinds .......................................................   Passed    0.03 sec
+        Start  98: WindowsProtocolTest.BuildsCapabilityFlags
+ 98/203 Test  #98: WindowsProtocolTest.BuildsCapabilityFlags .............................................................   Passed    0.03 sec
+        Start  99: WindowsProtocolTest.CopyHelpersTruncateAndZeroFill
+ 99/203 Test  #99: WindowsProtocolTest.CopyHelpersTruncateAndZeroFill ....................................................   Passed    0.03 sec
+        Start 100: WindowsProtocolTest.PacksGamepadCreateRequest
+100/203 Test #100: WindowsProtocolTest.PacksGamepadCreateRequest .........................................................   Passed    0.03 sec
+        Start 101: WindowsProtocolTest.PacksMouseCreateRequestWithoutGamepadPolicy
+101/203 Test #101: WindowsProtocolTest.PacksMouseCreateRequestWithoutGamepadPolicy .......................................   Passed    0.03 sec
+        Start 102: WindowsProtocolTest.PacksKeyboardCreateRequestWithoutGamepadPolicy
+102/203 Test #102: WindowsProtocolTest.PacksKeyboardCreateRequestWithoutGamepadPolicy ....................................   Passed    0.03 sec
+        Start 103: WindowsProtocolTest.UsesUsbFramingForPlayStationProfilesOnVhf
+103/203 Test #103: WindowsProtocolTest.UsesUsbFramingForPlayStationProfilesOnVhf .........................................   Passed    0.03 sec
+        Start 104: WindowsProtocolTest.PacksGenericUnknownBusGamepadCreateRequestWithoutOptionalFlags
+104/203 Test #104: WindowsProtocolTest.PacksGenericUnknownBusGamepadCreateRequestWithoutOptionalFlags ....................   Passed    0.03 sec
+        Start 105: WindowsProtocolTest.PresentsXboxSeriesNativeWindowsIdentityAndReportShape
+105/203 Test #105: WindowsProtocolTest.PresentsXboxSeriesNativeWindowsIdentityAndReportShape .............................   Passed    0.03 sec
+        Start 106: WindowsProtocolTest.KeepsXboxSeriesNativeReportShape
+106/203 Test #106: WindowsProtocolTest.KeepsXboxSeriesNativeReportShape ..................................................   Passed    0.03 sec
+        Start 107: WindowsProtocolTest.PresentsBuiltInGenericControllerAsDirectInputPidJoystick
+107/203 Test #107: WindowsProtocolTest.PresentsBuiltInGenericControllerAsDirectInputPidJoystick ..........................   Passed    0.03 sec
+        Start 108: WindowsProtocolTest.InvertsOnlyWindowsGenericTriggerBytes
+108/203 Test #108: WindowsProtocolTest.InvertsOnlyWindowsGenericTriggerBytes .............................................   Passed    0.03 sec
+        Start 109: WindowsProtocolTest.ImplementsGenericPidFeatureAllocationHandshake
+109/203 Test #109: WindowsProtocolTest.ImplementsGenericPidFeatureAllocationHandshake ....................................   Passed    0.03 sec
+        Start 110: WindowsProtocolTest.DecodesGenericPidConstantAndPeriodicEffectsAsRumble
+110/203 Test #110: WindowsProtocolTest.DecodesGenericPidConstantAndPeriodicEffectsAsRumble ...............................   Passed    0.03 sec
+        Start 111: WindowsProtocolTest.HonorsGenericPidStartDelayDurationLoopCountAndExplicitStop
+111/203 Test #111: WindowsProtocolTest.HonorsGenericPidStartDelayDurationLoopCountAndExplicitStop ........................   Passed    0.03 sec
+        Start 112: WindowsProtocolTest.TruncatesOversizedGamepadCreateRequestFields
+112/203 Test #112: WindowsProtocolTest.TruncatesOversizedGamepadCreateRequestFields ......................................   Passed    0.03 sec
+        Start 113: WindowsProtocolTest.PacksSubmitAndDestroyRequests
+113/203 Test #113: WindowsProtocolTest.PacksSubmitAndDestroyRequests .....................................................   Passed    0.03 sec
+        Start 114: WindowsProtocolTest.PacksNativeXbox360InputState
+114/203 Test #114: WindowsProtocolTest.PacksNativeXbox360InputState ......................................................   Passed    0.03 sec
+        Start 115: WindowsProtocolTest.CompatibilityRequestHelpersUseEmptySessionToken
+115/203 Test #115: WindowsProtocolTest.CompatibilityRequestHelpersUseEmptySessionToken ...................................   Passed    0.03 sec
+        Start 116: WindowsProtocolTest.SubmitInputReportTruncatesAndZeroFills
+116/203 Test #116: WindowsProtocolTest.SubmitInputReportTruncatesAndZeroFills ............................................   Passed    0.03 sec
+        Start 117: VirtualHidControlModelTest.NamesKnownAndFallbackEnumValues
+117/203 Test #117: VirtualHidControlModelTest.NamesKnownAndFallbackEnumValues ............................................   Passed    0.03 sec
+        Start 118: VirtualHidControlModelTest.NormalizesPastedLicenseKeys
+118/203 Test #118: VirtualHidControlModelTest.NormalizesPastedLicenseKeys ................................................   Passed    0.03 sec
+        Start 119: VirtualHidControlModelTest.MapsProfileChoicesToProfiles
+119/203 Test #119: VirtualHidControlModelTest.MapsProfileChoicesToProfiles ...............................................   Passed    0.03 sec
+        Start 120: VirtualHidControlModelTest.ExposesGamepadAndMouseDeviceChoices
+120/203 Test #120: VirtualHidControlModelTest.ExposesGamepadAndMouseDeviceChoices ........................................   Passed    0.03 sec
+        Start 121: VirtualHidControlModelTest.MapsKeyboardMouseActionsToEvents
+121/203 Test #121: VirtualHidControlModelTest.MapsKeyboardMouseActionsToEvents ...........................................   Passed    0.03 sec
+        Start 122: VirtualHidControlModelTest.BuildsMomentaryMouseButtonEvents
+122/203 Test #122: VirtualHidControlModelTest.BuildsMomentaryMouseButtonEvents ...........................................   Passed    0.03 sec
+        Start 123: VirtualHidControlModelTest.ConvertsSliderValues
+123/203 Test #123: VirtualHidControlModelTest.ConvertsSliderValues .......................................................   Passed    0.03 sec
+        Start 124: VirtualHidControlModelTest.MapsBatteryComboChoices
+124/203 Test #124: VirtualHidControlModelTest.MapsBatteryComboChoices ....................................................   Passed    0.03 sec
+        Start 125: VirtualHidControlModelTest.FormatsRawHex
+125/203 Test #125: VirtualHidControlModelTest.FormatsRawHex ..............................................................   Passed    0.03 sec
+        Start 126: VirtualHidControlModelTest.SummarizesProfileFeatures
+126/203 Test #126: VirtualHidControlModelTest.SummarizesProfileFeatures ..................................................   Passed    0.03 sec
+        Start 127: VirtualHidControlModelTest.UpdatesVisibleControlsForProfiles
+127/203 Test #127: VirtualHidControlModelTest.UpdatesVisibleControlsForProfiles ..........................................   Passed    0.03 sec
+        Start 128: VirtualHidControlModelTest.SummarizesOutputState
+128/203 Test #128: VirtualHidControlModelTest.SummarizesOutputState ......................................................   Passed    0.03 sec
+        Start 129: VirtualHidControlModelTest.RecordsOutputsAndMaintainsLatestSummaryFields
+129/203 Test #129: VirtualHidControlModelTest.RecordsOutputsAndMaintainsLatestSummaryFields ..............................   Passed    0.03 sec
+        Start 130: LinuxBackendTest.TranslatesKeyboardKeys
+130/203 Test #130: LinuxBackendTest.TranslatesKeyboardKeys ...............................................................   Passed    0.03 sec
+        Start 131: LinuxBackendTest.TranslatesMouseButtonsAndBusTypes
+131/203 Test #131: LinuxBackendTest.TranslatesMouseButtonsAndBusTypes ....................................................   Passed    0.03 sec
+        Start 132: LinuxBackendTest.ScalesAbsoluteAxesAndScrollSteps
+132/203 Test #132: LinuxBackendTest.ScalesAbsoluteAxesAndScrollSteps .....................................................   Passed    0.03 sec
+        Start 133: LinuxBackendTest.DecodesTextHelpers
+133/203 Test #133: LinuxBackendTest.DecodesTextHelpers ...................................................................   Passed    0.03 sec
+        Start 134: LinuxBackendTest.CoversLinuxDiscoveryAndIdentityHelpers
+134/203 Test #134: LinuxBackendTest.CoversLinuxDiscoveryAndIdentityHelpers ...............................................   Passed    0.03 sec
+        Start 135: LinuxBackendTest.HandlesUhidInvalidFileDescriptorPaths
+135/203 Test #135: LinuxBackendTest.HandlesUhidInvalidFileDescriptorPaths ................................................   Passed    0.03 sec
+        Start 136: LinuxBackendTest.HandlesUinputKeyboardInvalidFileDescriptorPaths
+136/203 Test #136: LinuxBackendTest.HandlesUinputKeyboardInvalidFileDescriptorPaths ......................................   Passed    0.03 sec
+        Start 137: LinuxBackendTest.PipeBackedUinputKeyboardEmitsEvents
+137/203 Test #137: LinuxBackendTest.PipeBackedUinputKeyboardEmitsEvents ..................................................   Passed    0.03 sec
+        Start 138: LinuxBackendTest.PipeBackedUinputKeyboardEmitsComposeKey
+138/203 Test #138: LinuxBackendTest.PipeBackedUinputKeyboardEmitsComposeKey ..............................................   Passed    0.03 sec
+        Start 139: LinuxBackendTest.UinputKeyboardEmitsOnlySubmittedKeyTransitions
+139/203 Test #139: LinuxBackendTest.UinputKeyboardEmitsOnlySubmittedKeyTransitions .......................................   Passed    0.32 sec
+        Start 140: LinuxBackendTest.PipeBackedUinputGamepadsUseCanonicalLinuxEvents
+140/203 Test #140: LinuxBackendTest.PipeBackedUinputGamepadsUseCanonicalLinuxEvents ......................................   Passed    0.04 sec
+        Start 141: LinuxBackendTest.UinputGamepadsNormalizeForceFeedback
+141/203 Test #141: LinuxBackendTest.UinputGamepadsNormalizeForceFeedback .................................................   Passed    1.65 sec
+        Start 142: LinuxBackendTest.UinputGamepadKeepsInfiniteRumbleActiveUntilExplicitStop
+142/203 Test #142: LinuxBackendTest.UinputGamepadKeepsInfiniteRumbleActiveUntilExplicitStop ..............................   Passed    0.13 sec
+        Start 143: LinuxBackendTest.UinputGamepadRecalculatesActiveRumbleEndAfterReupload
+143/203 Test #143: LinuxBackendTest.UinputGamepadRecalculatesActiveRumbleEndAfterReupload ................................   Passed    0.14 sec
+        Start 144: LinuxBackendTest.UinputGamepadRestartsTimingForEachRumblePlaybackCycle
+144/203 Test #144: LinuxBackendTest.UinputGamepadRestartsTimingForEachRumblePlaybackCycle ................................   Passed    0.03 sec
+        Start 145: LinuxBackendTest.HandlesUinputMouseInvalidFileDescriptorPaths
+145/203 Test #145: LinuxBackendTest.HandlesUinputMouseInvalidFileDescriptorPaths .........................................   Passed    0.03 sec
+        Start 146: LinuxBackendTest.PipeBackedUinputMouseEmitsEvents
+146/203 Test #146: LinuxBackendTest.PipeBackedUinputMouseEmitsEvents .....................................................   Passed    0.03 sec
+        Start 147: LinuxBackendTest.PipeBackedUinputMouseMapsConfiguredViewport
+147/203 Test #147: LinuxBackendTest.PipeBackedUinputMouseMapsConfiguredViewport ..........................................   Passed    0.03 sec
+        Start 148: LinuxBackendTest.PipeBackedUinputMouseRoutesMotionAndButtonsAcrossSplitDevices
+148/203 Test #148: LinuxBackendTest.PipeBackedUinputMouseRoutesMotionAndButtonsAcrossSplitDevices ........................   Passed    0.03 sec
+        Start 149: LinuxBackendTest.PipeBackedUinputMouseScrollsOnLastMotionDevice
+149/203 Test #149: LinuxBackendTest.PipeBackedUinputMouseScrollsOnLastMotionDevice .......................................   Passed    0.03 sec
+        Start 150: LinuxBackendTest.PipeBackedUinputMouseAccumulatesLegacyScrollDetentsPerAxis
+150/203 Test #150: LinuxBackendTest.PipeBackedUinputMouseAccumulatesLegacyScrollDetentsPerAxis ...........................   Passed    0.03 sec
+        Start 151: LinuxBackendTest.PipeBackedUinputTouchDevicesEmitEvents
+151/203 Test #151: LinuxBackendTest.PipeBackedUinputTouchDevicesEmitEvents ...............................................   Passed    0.03 sec
+        Start 152: LinuxBackendTest.PipeBackedUinputTouchDevicesCoverStateTransitions
+152/203 Test #152: LinuxBackendTest.PipeBackedUinputTouchDevicesCoverStateTransitions ....................................   Passed    0.03 sec
+        Start 153: LinuxBackendTest.PipeBackedUinputTouchDevicesReuseSlotsWithNewTrackingIds
+153/203 Test #153: LinuxBackendTest.PipeBackedUinputTouchDevicesReuseSlotsWithNewTrackingIds .............................   Passed    0.03 sec
+        Start 154: LinuxBackendTest.SocketpairBackedUhidGamepadRoundTripsEvents
+154/203 Test #154: LinuxBackendTest.SocketpairBackedUhidGamepadRoundTripsEvents ..........................................   Passed    0.15 sec
+        Start 155: LinuxBackendTest.XboxOneAndSeriesPreferBluetoothUhidWithUinputFallback
+155/203 Test #155: LinuxBackendTest.XboxOneAndSeriesPreferBluetoothUhidWithUinputFallback ................................   Passed    4.77 sec
+        Start 156: LinuxBackendTest.SocketpairBackedSwitchProUsesNativeUhidProtocol
+156/203 Test #156: LinuxBackendTest.SocketpairBackedSwitchProUsesNativeUhidProtocol ......................................   Passed    0.18 sec
+        Start 157: LinuxBackendTest.SwitchProStreamsIdleAndLatestStateUntilClosed
+157/203 Test #157: LinuxBackendTest.SwitchProStreamsIdleAndLatestStateUntilClosed ........................................   Passed    0.18 sec
+        Start 158: LinuxBackendTest.SocketpairBackedDualSenseRepliesToFeatureReports
+158/203 Test #158: LinuxBackendTest.SocketpairBackedDualSenseRepliesToFeatureReports .....................................   Passed    0.15 sec
+        Start 159: LinuxBackendTest.SocketpairBackedDualSenseBluetoothFramesReports
+159/203 Test #159: LinuxBackendTest.SocketpairBackedDualSenseBluetoothFramesReports ......................................   Passed    0.16 sec
+        Start 160: LinuxBackendTest.SocketpairBackedDualShock4RepliesToFeatureReports
+160/203 Test #160: LinuxBackendTest.SocketpairBackedDualShock4RepliesToFeatureReports ....................................   Passed    0.16 sec
+        Start 161: LinuxBackendTest.SocketpairBackedDualShock4BluetoothFramesReports
+161/203 Test #161: LinuxBackendTest.SocketpairBackedDualShock4BluetoothFramesReports .....................................   Passed    0.16 sec
+        Start 162: LinuxBackendTest.FakeLinuxBackendCreatesAllDeviceTypes
+162/203 Test #162: LinuxBackendTest.FakeLinuxBackendCreatesAllDeviceTypes ................................................   Passed    0.15 sec
+        Start 163: LinuxBackendTest.OpensUhidGamepadsNonblocking
+163/203 Test #163: LinuxBackendTest.OpensUhidGamepadsNonblocking .........................................................   Passed    0.03 sec
+        Start 164: LinuxBackendTest.FakeUhidSyscallsCoverFailureBranches
+164/203 Test #164: LinuxBackendTest.FakeUhidSyscallsCoverFailureBranches .................................................   Passed    0.03 sec
+        Start 165: LinuxBackendTest.FakeUinputConstructionCoversCapabilitiesAndFailureBranches
+165/203 Test #165: LinuxBackendTest.FakeUinputConstructionCoversCapabilitiesAndFailureBranches ...........................   Passed    0.54 sec
+        Start 166: LinuxBackendTest.XTestPreservesPhysicalPositionsButTypesTextBySymbol
+166/203 Test #166: LinuxBackendTest.XTestPreservesPhysicalPositionsButTypesTextBySymbol ..................................   Passed    0.03 sec
+        Start 167: LinuxBackendTest.XTestFallbackCoversKeyboardAndMousePaths
+167/203 Test #167: LinuxBackendTest.XTestFallbackCoversKeyboardAndMousePaths .............................................   Passed    0.03 sec
+        Start 168: LinuxBackendTest.PlatformRuntimeReportsUnavailableDeviceCreationWhenNodesAreMissing
+168/203 Test #168: LinuxBackendTest.PlatformRuntimeReportsUnavailableDeviceCreationWhenNodesAreMissing ...................   Passed    0.03 sec
+        Start 169: LinuxConsumerTest.SdlSeesGenericCanonicalButtons
+169/203 Test #169: LinuxConsumerTest.SdlSeesGenericCanonicalButtons ......................................................   Passed    0.80 sec
+        Start 170: LinuxConsumerTest.SdlSeesXbox360CanonicalButtons
+170/203 Test #170: LinuxConsumerTest.SdlSeesXbox360CanonicalButtons ......................................................   Passed    0.78 sec
+        Start 171: LinuxConsumerTest.SdlSeesXboxOneCanonicalButtons
+171/203 Test #171: LinuxConsumerTest.SdlSeesXboxOneCanonicalButtons ......................................................   Passed    0.75 sec
+        Start 172: LinuxConsumerTest.SdlSeesXboxGuideChordsWithXpadneoShiftMode
+172/203 Test #172: LinuxConsumerTest.SdlSeesXboxGuideChordsWithXpadneoShiftMode ..........................................***Skipped   0.03 sec
+        Start 173: LinuxConsumerTest.SdlSeesXboxSeriesCanonicalButtons
+173/203 Test #173: LinuxConsumerTest.SdlSeesXboxSeriesCanonicalButtons ...................................................   Passed    0.75 sec
+        Start 174: LinuxConsumerTest.Sdl3SeesXboxOneIdentityMappingsAndFourMotorRumble
+174/203 Test #174: LinuxConsumerTest.Sdl3SeesXboxOneIdentityMappingsAndFourMotorRumble ...................................   Passed    2.51 sec
+        Start 175: LinuxConsumerTest.Sdl3SeesXboxSeriesIdentityMappingsAndFourMotorRumble
+175/203 Test #175: LinuxConsumerTest.Sdl3SeesXboxSeriesIdentityMappingsAndFourMotorRumble ................................   Passed    2.46 sec
+        Start 176: LinuxConsumerTest.SdlSeesSwitchProCanonicalButtons
+176/203 Test #176: LinuxConsumerTest.SdlSeesSwitchProCanonicalButtons ....................................................   Passed    0.71 sec
+        Start 177: LinuxConsumerTest.SdlKeepsIdleSwitchProConnected
+177/203 Test #177: LinuxConsumerTest.SdlKeepsIdleSwitchProConnected ......................................................   Passed    4.65 sec
+        Start 178: LinuxConsumerTest.SdlSeesDualSenseUsbControllerBehavior
+178/203 Test #178: LinuxConsumerTest.SdlSeesDualSenseUsbControllerBehavior ...............................................   Passed    0.93 sec
+        Start 179: LinuxConsumerTest.SdlSeesDualShock4UsbControllerBehavior
+179/203 Test #179: LinuxConsumerTest.SdlSeesDualShock4UsbControllerBehavior ..............................................   Passed    0.91 sec
+        Start 180: LinuxConsumerTest.SdlSeesDualShock4BluetoothControllerBehavior
+180/203 Test #180: LinuxConsumerTest.SdlSeesDualShock4BluetoothControllerBehavior ........................................   Passed    0.75 sec
+        Start 181: LinuxConsumerTest.SdlSeesDualSenseBluetoothControllerDiscovery
+181/203 Test #181: LinuxConsumerTest.SdlSeesDualSenseBluetoothControllerDiscovery ........................................   Passed    0.74 sec
+        Start 182: LinuxConsumerTest.LibinputSeesUinputKeyboardKeys
+182/203 Test #182: LinuxConsumerTest.LibinputSeesUinputKeyboardKeys ......................................................   Passed    0.33 sec
+        Start 183: LinuxConsumerTest.UinputKeyboardKeepsReleasedKeyUpUnderRapidTransitions
+183/203 Test #183: LinuxConsumerTest.UinputKeyboardKeepsReleasedKeyUpUnderRapidTransitions ...............................   Passed    2.50 sec
+        Start 184: LinuxConsumerTest.LibinputSeesSplitUinputMouseMotionAndButtons
+184/203 Test #184: LinuxConsumerTest.LibinputSeesSplitUinputMouseMotionAndButtons ........................................   Passed    0.49 sec
+        Start 185: LinuxConsumerTest.LibinputSeesUinputTouchscreenContacts
+185/203 Test #185: LinuxConsumerTest.LibinputSeesUinputTouchscreenContacts ...............................................   Passed    0.29 sec
+        Start 186: LinuxConsumerTest.LibinputSeesUinputTrackpadButton
+186/203 Test #186: LinuxConsumerTest.LibinputSeesUinputTrackpadButton ....................................................   Passed    0.29 sec
+        Start 187: LinuxConsumerTest.LibinputSeesUinputPenTabletTool
+187/203 Test #187: LinuxConsumerTest.LibinputSeesUinputPenTabletTool .....................................................   Passed    0.30 sec
+        Start 188: KWinMappingTest.MapsOnlyTheOwnedTouchscreenAndCachesTheAssignment
+188/203 Test #188: KWinMappingTest.MapsOnlyTheOwnedTouchscreenAndCachesTheAssignment .....................................   Passed    0.05 sec
+        Start 189: KWinMappingTest.MapsPenToOneOutputAndDisablesWorkspaceMapping
+189/203 Test #189: KWinMappingTest.MapsPenToOneOutputAndDisablesWorkspaceMapping .........................................   Passed    0.06 sec
+        Start 190: KWinMappingTest.LeavesEmptyTargetsAndSessionsWithoutInputManagerUnchanged
+190/203 Test #190: KWinMappingTest.LeavesEmptyTargetsAndSessionsWithoutInputManagerUnchanged .............................   Passed    0.06 sec
+        Start 191: KWinMappingTest.RetriesCapabilityProbeAfterManagerBecomesAvailable
+191/203 Test #191: KWinMappingTest.RetriesCapabilityProbeAfterManagerBecomesAvailable ....................................   Passed    0.05 sec
+        Start 192: KWinMappingTest.MapsWaylandDeviceWithoutWaylandDisplayEnvironment
+192/203 Test #192: KWinMappingTest.MapsWaylandDeviceWithoutWaylandDisplayEnvironment .....................................   Passed    0.05 sec
+        Start 193: KWinMappingTest.LeavesOtherCompositorsUnchanged
+193/203 Test #193: KWinMappingTest.LeavesOtherCompositorsUnchanged .......................................................   Passed    0.06 sec
+        Start 194: KWinMappingTest.RejectsInvalidDeviceNodesAndDisplayNames
+194/203 Test #194: KWinMappingTest.RejectsInvalidDeviceNodesAndDisplayNames ..............................................   Passed    0.06 sec
+        Start 195: KWinMappingTest.RetriesFailedAssignments
+195/203 Test #195: KWinMappingTest.RetriesFailedAssignments ..............................................................   Passed    0.05 sec
+        Start 196: KWinMappingTest.ReportsTabletWorkspaceMappingFailureAndRetries
+196/203 Test #196: KWinMappingTest.ReportsTabletWorkspaceMappingFailureAndRetries ........................................   Passed    0.06 sec
+        Start 197: KWinMappingTest.WaitsForNewDeviceRegistration
+197/203 Test #197: KWinMappingTest.WaitsForNewDeviceRegistration .........................................................   Passed    0.08 sec
+        Start 198: KWinMappingTest.BoundsTheWaitWhenCompositorReportsUnknownObject
+198/203 Test #198: KWinMappingTest.BoundsTheWaitWhenCompositorReportsUnknownObject .......................................   Passed    0.15 sec
+        Start 199: KWinMappingTest.BoundsTheWaitForAnUnregisteredDevice
+199/203 Test #199: KWinMappingTest.BoundsTheWaitForAnUnregisteredDevice ..................................................   Passed    0.15 sec
+        Start 200: KWinMappingTest.TouchAndPenKeepMonitorLocalCoordinatesAfterAssignment
+200/203 Test #200: KWinMappingTest.TouchAndPenKeepMonitorLocalCoordinatesAfterAssignment .................................   Passed    0.06 sec
+        Start 201: KWinMappingTest.FailedAssignmentEmitsNoTouchOrPenInput
+201/203 Test #201: KWinMappingTest.FailedAssignmentEmitsNoTouchOrPenInput ................................................   Passed    0.06 sec
+        Start 202: KWinMappingTest.UnresolvedOwnedDeviceCannotSendInputToAnotherDisplay
+202/203 Test #202: KWinMappingTest.UnresolvedOwnedDeviceCannotSendInputToAnotherDisplay ..................................   Passed    0.06 sec
+        Start 203: OutputMappingFallbackTest.LeavesASessionWithoutDBusUsable
+203/203 Test #203: OutputMappingFallbackTest.LeavesASessionWithoutDBusUsable .............................................   Passed    0.03 sec
+
+100% tests passed, 0 tests failed out of 203
+
+Total Test time (real) =  36.16 sec
+
+The following tests did not run:
+	172 - LinuxConsumerTest.SdlSeesXboxGuideChordsWithXpadneoShiftMode (Skipped)

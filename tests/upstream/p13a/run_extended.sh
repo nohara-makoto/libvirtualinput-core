@@ -171,4 +171,4 @@ grep -E "runtime error|ERROR:" "$WORK/p13a_existing_asan.log" > /dev/null && { c
 grep -q "p13a switch rumble components test ok" "$WORK/p13a_new_asan.log" || { cat "$WORK/p13a_new_asan.log" >&2; die "asan new API test: unexpected output"; }
 grep -q "p13a existing api compare ok" "$WORK/p13a_existing_asan.log" || { cat "$WORK/p13a_existing_asan.log" >&2; die "asan existing API compare: unexpected output"; }
 
-echo "PASS: p13a (source verified, patch limited to 2 files, ctest 166/166 on original and patched, ABI identical, new API test ok, existing API compare ok, ASan/UBSan clean)"
+echo "PASS: p13a extended (source verified, patch limited to intended files, original/patched ctest all passed [patched 203/203 incl. 4 new SwitchRumbleComponentsTest, 1 pre-existing skip], ABI identical, new API test ok, existing API compare ok, ASan/UBSan clean)"

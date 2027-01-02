@@ -113,7 +113,7 @@ index f3a2a0f..e701798 100644
    "${CMAKE_CURRENT_SOURCE_DIR}/unit/test_windows_vhf_input_report_queue.cpp"
 diff --git a/tests/unit/test_switch_rumble_components.cpp b/tests/unit/test_switch_rumble_components.cpp
 new file mode 100644
-index 0000000..d260766
+index 0000000..0db5197
 --- /dev/null
 +++ b/tests/unit/test_switch_rumble_components.cpp
 @@ -0,0 +1,126 @@
@@ -218,7 +218,7 @@ index 0000000..d260766
 +  EXPECT_FALSE(lvh::reports::decode_switch_rumble_components(high_oob).has_value());
 +  auto low_low = base; low_low[5] = 0x3F;
 +  EXPECT_FALSE(lvh::reports::decode_switch_rumble_components(low_low).has_value());
-+  auto low_high = base; low_low[5] = 0x73;
++  auto low_high = base; low_high[5] = 0x73;
 +  EXPECT_FALSE(lvh::reports::decode_switch_rumble_components(low_high).has_value());
 +  auto index_oob = base; index_oob[4] = 0xC0;
 +  EXPECT_FALSE(lvh::reports::decode_switch_rumble_components(index_oob).has_value());
