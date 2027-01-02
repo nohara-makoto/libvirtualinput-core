@@ -24,7 +24,7 @@
 set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PATCH_FILE="$SCRIPT_DIR/libvirtualhid-p13a-components.patch"
+PATCH_FILE="$SCRIPT_DIR/libvirtualhid-p13a-extended.patch"
 SHA="1c82d77124cdb304c693557c1f3d56455ccd203f"
 SRC="${1:-/tmp/opencode/lvh-compare/upstream}"
 AUDIT_DIR="${P13A_AUDIT_DIR:-/tmp/opencode/p13a-audit}"

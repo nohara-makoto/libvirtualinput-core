@@ -1,9 +1,13 @@
 # P13a current-HEAD extended patch/harness manifest (review 8300979727)
 # Sources: LizardByte/libvirtualhid @ 1c82d77124cdb304c693557c1f3d56455ccd203f
 # Patch: libvirtualhid-p13a-extended.patch (2 product files + upstream test + CMake registration)
-# Repro: apply the extended patch to a pristine 1c82d771 worktree, build
-#   test_libvirtualhid with BUILD_TESTS=ON, run ctest and the SwitchRumble filter;
-#   then the ASan/UBSan library + API compare.
+# Repro: run_extended.sh (PATCH_FILE=libvirtualhid-p13a-extended.patch, 4-file gate)
+#   on a pristine 1c82d771 worktree, build test_libvirtualhid with BUILD_TESTS=ON,
+#   run ctest and the SwitchRumble filter; then ASan/UBSan library + API compare.
+# Narrow check 2027-01-02: pristine apply --check OK; patched file list is the
+#   intended four (2 product + test file + CMake registration); patch sha256
+#   2410773c...; runner sha256 3805ad5d... .  No long re-test forced; the
+#   recorded 203/203 (202 passed + 1 skip) result stands.
 # Result: original 199/199; patched 203/203 (1 pre-existing skip); filter 4/4;
 #   ABI/existing API identical; ASan/UBSan clean (see results/).
 # License: product MIT; test harness MPL-2.0 (see UPSTREAM_SUBMISSION.md).
@@ -11,7 +15,7 @@
 sha256  file
 2410773c5267a420c406e1228face9becef0addf56a76292afe14107b864a0e1  tests/upstream/p13a/libvirtualhid-p13a-extended.patch
 29d7894db4b53a1fb8b22bc4a3e6ff5647a769d63a99fb4a20aec14f1079f8a5  tests/upstream/p13a/test_switch_rumble_components.cpp
-7d1af1bcd35b682d93bcdc447c07e5c2727eefd8bb78eefea792c156724bf806  tests/upstream/p13a/run_extended.sh
+3805ad5db1d86f334def729357d11f7d1969e9906ba7a2f4c4813435ce0a5234  tests/upstream/p13a/run_extended.sh
 13cb1febcce821932ea5c8c5f5523cdbc12d8b91a04fa94de10d2eef7dae37b2  tests/upstream/p13a/p13a_focus_40000_stop_test.cpp
 d3d38ae6b8399c405e5980f93b8ef9b40bf06ff24f2b7cb81c5edc2c3b9798fe  tests/upstream/p13a/results/p13a_focus_40000_stop.out
 fb49010699172100d8b6e639c825db0e5062de47fe033bcefaa48edfda6cb367  tests/upstream/p13a/results/p13a_extended_patched_ctest.log

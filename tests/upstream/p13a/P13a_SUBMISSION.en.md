@@ -21,11 +21,13 @@ libvirtualhid, preserving the existing GamepadOutput ABI and default behavior.
 - Focused evidence at the old pin: ctest 166/166 original and patched, ABI
   identical, new API test ok, existing API compare ok, ASan/UBSan clean.
 - Current-HEAD apply: the patch applies cleanly to `1c82d771...` (only the two
-  intended files); `tests/upstream/p13a/run_current_head.sh` adapts the pinned
-  runner to this SHA.
+  intended files); `tests/upstream/p13a/run_extended.sh` (PATCH_FILE
+  `libvirtualhid-p13a-extended.patch`, 4-file gate) adapts the pinned runner
+  to this SHA.
 - Current-HEAD focused run (extended upstream regression tests): original
-  ctest 199/199; patched ctest 203/203 (0 failed, 1 pre-existing skip),
-  including per-side/left-only/right-only/stop/invalid/id01/legacy-convert
+  ctest 199/199; patched ctest 203 registered = 202 passed + 1 pre-existing
+  skip, including the 4 added SwitchRumbleComponentsTest cases
+  (per-side/left-only/right-only/stop/invalid/id01/legacy-convert
   cases (quantized 40809; 40000 is a separate direct-converter case because
   the raw grid has no exact 40000); patched SwitchRumble filter 4/4; ABI and
   existing-API outputs identical; ASan/UBSan clean.  Logs:

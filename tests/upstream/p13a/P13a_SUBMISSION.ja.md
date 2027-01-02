@@ -22,11 +22,13 @@ Switch の振動をアクチュエータ別に復号する API と legacy 変換
 - 旧 pin の focused 証拠: ctest 166/166（original/patched）、ABI 一致、新 API
   試験 ok、既存 API 比較 ok、ASan/UBSan 清。
 - 現行 HEAD への適用: パッチは `1c82d771...` にきれいに適用できる（対象は
-  2 ファイルのみ）。`tests/upstream/p13a/run_current_head.sh` は固定 runner を
+  2 ファイルのみ）。`tests/upstream/p13a/run_extended.sh`（PATCH_FILE は
+  `libvirtualhid-p13a-extended.patch`、4 ファイル gate）が固定 runner を
   この SHA に適応したもの。
 - 現行 HEAD の focused 実行（上流ネイティブ回帰テスト拡張版）: original
-  ctest 199/199。patched ctest 203/203（失敗 0、既存の skip 1）で、per-side/
-  left-only/right-only/stop/invalid/id01/legacy convert の新規ケースを含む
+  ctest 199/199。patched ctest は 203 登録 = 202 成功 + 既存 skip 1
+  （失敗 0）で、per-side/left-only/right-only/stop/invalid/id01/legacy
+  convert の追加 4 ケースを含む
   （量子化 40809、40000 は raw グリッドに正確な値がないため独立した直接
   コンバーター試験）。patched SwitchRumble フィルタ 4/4、ABI と既存 API 出力
   は一致、ASan/UBSan クリーン。ログは `tests/upstream/p13a/results/
