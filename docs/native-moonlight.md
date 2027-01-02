@@ -75,8 +75,8 @@ input/rumble hardware.
   binds only: 47984 -> 47984, 47989 -> 47989, 48010 -> 48010,
   47990 -> 47990, UDP 47998-48000 same, and Web 8080 on host 18096.  An
   earlier run used an incorrect mapping (47984/48010 -> 47989); that mapping
-  is retracted.  The corrected run confirmed all five host listeners (pasta
-  rootless forwarding); HTTP/HTTPS/RTSP application probes reset/inconclusive
+  is retracted.  The corrected run confirmed all five required listeners plus
+  the optional Web 18096 (pasta rootless forwarding); HTTP/HTTPS/RTSP application probes reset/inconclusive
   at that moment (not a pass).  Logs showed the AIO data layout, demo
   certificate, CPU/libx264 fallback, and unified stack start.  The
   container/volume were then stopped/removed; nothing was left running.
